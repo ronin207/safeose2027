@@ -1,0 +1,551 @@
+[
+  {
+    "check": "enrol interruption cred.json",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol interruption key.pem",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol interruption clear",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol interruption clear-after-request",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate interruption cred.json",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate interruption key.pem",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate interruption clear",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate interruption clear-after-request",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "recover interruption cred.json",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "recover interruption key.pem",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "recover interruption clear",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "recover interruption clear-after-request",
+    "actual": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "expected": {
+      "injected": true,
+      "first": "OSError",
+      "pending_is_issued": true,
+      "retry": "accepted",
+      "installed_issued_pair": true,
+      "new_server_keys": 1,
+      "pending_gone": true,
+      "recovery_old_revoked": true
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol repair missing",
+    "actual": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "expected": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol repair truncated",
+    "actual": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "expected": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol repair other-key",
+    "actual": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "expected": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate repair missing",
+    "actual": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "expected": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate repair truncated",
+    "actual": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "expected": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate repair other-key",
+    "actual": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "expected": {
+      "result": "accepted",
+      "calls": [
+        "credential"
+      ],
+      "same_key": true,
+      "correct_credential": true,
+      "new_keys": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol repair rejects unknown",
+    "actual": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "expected": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol repair rejects revoked",
+    "actual": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "expected": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol repair rejects wrong-identity",
+    "actual": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "expected": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate repair rejects unknown",
+    "actual": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "expected": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate repair rejects revoked",
+    "actual": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "expected": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate repair rejects wrong-identity",
+    "actual": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "expected": {
+      "refused": true,
+      "new_keys": 0,
+      "query_first": true
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol partial pending write",
+    "actual": {
+      "first": "accepted",
+      "retry": "code_used",
+      "retry_again": "code_used",
+      "new_keys": 1,
+      "network_calls": [
+        "enrol",
+        "enrol",
+        "credential",
+        "enrol"
+      ]
+    }
+  },
+  {
+    "check": "rotate partial pending write",
+    "actual": {
+      "first": "accepted",
+      "retry": "accepted",
+      "retry_again": "accepted",
+      "new_keys": 3,
+      "network_calls": [
+        "rotate",
+        "rotate",
+        "rotate"
+      ]
+    }
+  },
+  {
+    "check": "recover partial pending write",
+    "actual": {
+      "first": "accepted",
+      "retry": "code_used",
+      "retry_again": "code_used",
+      "new_keys": 1,
+      "network_calls": [
+        "enrol",
+        "enrol",
+        "credential",
+        "enrol"
+      ]
+    }
+  }
+]
+exit=0

@@ -1,0 +1,410 @@
+"""Third-plan evaluation: the whole key lifecycle across two organisations, as
+separate processes over certificate-checked TLS. Writes results/third_plan.md and
+results/third_plan.json.
+
+Serves plan.md tasks 3.1 to 3.3 and the work order's step 8. Every step states
+what was expected before it ran; a step whose observation differs is kept in the
+table and makes this script exit non-zero.
+
+Run:  .venv/bin/python evaluation/run_third_plan.py [LABEL]   (about 6 minutes, no AI model)
+
+With a LABEL the two result files are also copied to
+results/verification/LABEL/, so that a later run does not replace this one.
+"""
+
+import hashlib
+import json
+import platform
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from nlip_trail.core import Key  # noqa: E402
+from nlip_trail.lifecycle import enrol_request, renew_request  # noqa: E402
+from nlip_trail.lifecycle_cast import Cast, provision  # noqa: E402
+
+OUT = ROOT / "results" / "third_plan"
+SOURCE = ["nlip_trail/lifecycle.py", "nlip_trail/lifecycle_deploy.py",
+          "nlip_trail/lifecycle_cast.py", "nlip_trail/lifecycle_admin.py",
+          "nlip_trail/lifecycle_settings.py", "nlip_trail/lifecycle_app/models.py",
+          "nlip_trail/lifecycle_app/views.py", "nlip_trail/lifecycle_app/admin.py",
+          "nlip_trail/lifecycle_app/urls.py", "nlip_trail/lifecycle_app/apps.py",
+          "nlip_trail/lifecycle_app/migrations/0001_initial.py", "nlip_trail/durable.py",
+          "nlip_trail/login.py", "nlip_trail/extension.py", "nlip_trail/core.py",
+          "nlip_trail/deploy.py", "evaluation/run_third_plan.py",
+          "nlip_trail/lifecycle_app/migrations/0002_revoked_for_good.py"]
+steps: list[dict] = []
+
+
+def step(stage: str, what: str, expected: str, observed: str) -> bool:
+    ok = expected == observed
+    steps.append({"stage": stage, "step": what, "expected": expected, "observed": observed,
+                  "as_expected": ok})
+    print(("ok   " if ok else "DIFF ") + f"{stage}: {what} -> {observed}", flush=True)
+    return ok
+
+
+def verdict(answer: dict) -> str:
+    if answer.get("ok"):
+        return "accepted"
+    refused = str(answer.get("refused", answer))
+    for code in ("credential_revoked", "credential_expired", "untrusted_org", "code_used",
+                 "code_wrong_identity", "code_unknown", "code_expired", "recovery_required",
+                 "already_enrolled", "key_reused", "request_cancelled", "replayed",
+                 "status_unavailable", "not_permitted"):
+        if code in refused:
+            return code
+    return "refused: " + refused[:120]
+
+
+def asked(cast: Cast, text: str) -> str:
+    """One request, and whether the acting service acted on it. A refusal after
+    the action (the user's app refusing the reply) is never reported as a plain
+    refusal."""
+    before = len(cast.actions())
+    answer = cast.ask(text)
+    acted = len(cast.actions()) - before
+    if answer.get("ok"):
+        return "accepted"
+    return verdict(answer) + (", no action" if acted == 0 else ", ACTION TAKEN, reply refused")
+
+
+def lifecycle(state: Path) -> dict:
+    """Default settings: status answers remembered for 10 seconds."""
+    measured: dict = {}
+    cast = Cast(state, start=("gobetween", "service"))
+    try:
+        s = str(state)
+        # ---------------- enrolment
+        cast.do("forget", s, "assistant")
+        # No request is sent here: the assistant's server is not running yet, so a
+        # refusal would be a connection failure and no evidence about credentials.
+        step("enrol", "login server's record of the assistant before enrolment", "no keys",
+             "no keys" if cast.record("orga", "assistant@orga") == [] else "has keys")
+        code = cast.code("orga", "assistant@orga")
+        step("enrol", "code presented under another name (alice)", "code_wrong_identity",
+             verdict(cast.do("enrol", s, "alice", code)))
+        step("enrol", "code presented to the other organisation's login server", "code_unknown",
+             verdict(cast.do("enrol", s, "gobetween", code)))
+        forged = enrol_request(Key(), "assistant@orga", code)
+        forged["sig"] = enrol_request(Key(), "assistant@orga", code)["sig"]
+        reply = cast.lifecycle_post("orga", "enrol", forged)
+        step("enrol", "request not signed by the key it names", "403 bad_signature",
+             f"{reply.status_code} {reply.json().get('error')}")
+        step("enrol", "assistant enrols with the code", "accepted",
+             verdict(cast.do("enrol", s, "assistant", code)))
+        step("enrol", "the same code again", "code_used",
+             verdict(cast.do("enrol", s, "assistant", code)))
+        cast.start("assistant")
+        # ---------------- authentication
+        out = cast.ask("Order 2 boxes of A4 paper for the Tokyo office.")
+        step("authenticate", "request through the newly enrolled assistant", "accepted",
+             verdict(out))
+        step("authenticate", "path the user's app verified",
+             "alice@orga > assistant@orga > gobetween@orgb > service@orgb",
+             " > ".join(out.get("verified", {}).get("path", [])))
+        step("authenticate", "evidence stored before the action", "True",
+             str(out.get("verified", {}).get("audit_saved")))
+        for op in ("code", "recover", "revoke"):
+            step("authority", f"'{op}' asked of the login server over the network", "404",
+                 str(cast.lifecycle_post("orgb", op, {"identity": "service@orgb"}).status_code))
+        # ---------------- renewal
+        before = cast.record("orgb", "gobetween@orgb")[0]["credential"]
+        renewed = cast.do("renew", s, "gobetween")
+        step("renew", "go-between renews", "accepted", verdict(renewed))
+        step("renew", "same key, later expiry", "True",
+             str(renewed.get("kid") == before["kid"] and renewed.get("expires", 0) > before["exp"]))
+        cast.restart("gobetween")
+        step("renew", "request after the go-between restarts with the renewed credential",
+             "accepted", verdict(cast.ask("Also add one stapler.")))
+        # ---------------- rotation, with the delay measured three times
+        delays, switch = [], []
+        for round_ in range(3):
+            cast.ask(f"Warm-up {round_}.")  # receivers now remember the current key as good
+            rotated_at = time.time()
+            step("rotate", f"round {round_ + 1}: go-between rotates its key", "accepted",
+                 verdict(cast.do("rotate", s, "gobetween")))
+            acted_reply_ok, acted_reply_refused, first_refusal = 0, 0, None
+            while time.time() - rotated_at < 40:
+                sent_at, before = time.time(), len(cast.actions())
+                answer = cast.ask(f"In flight {round_}.")
+                acted = len(cast.actions()) - before
+                if answer.get("ok"):
+                    acted_reply_ok += 1
+                elif acted:
+                    acted_reply_refused += 1  # the service acted; Alice's app refused the reply
+                else:
+                    first_refusal = (sent_at - rotated_at, verdict(answer))
+                    break
+            step("rotate", f"round {round_ + 1}: requests through the old key end in a refusal "
+                 "before any action", "credential_revoked",
+                 first_refusal[1] if first_refusal else "never refused before the action")
+            delays.append({"seconds_until_a_request_was_refused_before_any_action":
+                           round(first_refusal[0], 2) if first_refusal else None,
+                           "acted_on_and_reply_accepted": acted_reply_ok,
+                           "acted_on_and_reply_refused_by_the_users_app": acted_reply_refused})
+            down_from = time.time()
+            cast.restart("gobetween")
+            answer = cast.ask(f"After switch {round_}.")
+            switch.append(round(time.time() - down_from, 2))
+            step("rotate", f"round {round_ + 1}: request after the restart with the new key",
+                 "accepted", verdict(answer))
+        measured["rotation"] = delays
+        measured["restart_and_first_accepted_request_seconds"] = switch
+        record = cast.record("orgb", "gobetween@orgb")
+        step("rotate", "login server's record of the go-between's keys",
+             "rotated, rotated, rotated, good",
+             ", ".join((r["event"] or {}).get("reason") or ("good" if r["good"] else "revoked")
+                       for r in record))
+        step("rotate", "old keys kept on the agent's machine", "3",
+             str(len(list((state / "gobetween" / "retired").iterdir()))))
+        # ---------------- existing guarantees with the lifecycle on
+        out = cast.ask("One box of envelopes.")
+        rid = out.get("verified", {}).get("rid", "")
+        done = subprocess.run([sys.executable, "-m", "nlip_trail.deploy", "cancel", s, rid],
+                              capture_output=True, text=True)
+        step("unchanged", "user cancels a request (after the action: it stands)",
+             "cancellation recorded", "cancellation recorded" if done.returncode == 0
+             else "refused: " + (done.stdout + done.stderr)[-120:])
+        # ---------------- revocation and recovery
+        ok, sent = cast.ask_recorded("One more box of pens.")
+        step("recover", "a request whose bytes the test keeps a copy of", "accepted",
+             "accepted" if ok else "refused")
+        acted = len(cast.actions())
+        recovery = cast.code("orgb", "service@orgb", "recover")
+        time.sleep(11)
+        step("revoke", "request after the service's keys were revoked for recovery",
+             "credential_revoked, no action", asked(cast, "And a ruler."))
+        plain = cast.code("orgb", "service@orgb")
+        step("recover", "an ordinary enrolment code for the revoked name", "recovery_required",
+             verdict(cast.do("enrol", s, "service", plain)))
+        step("recover", "service enrols a new key with the recovery code", "accepted",
+             verdict(cast.do("enrol", s, "service", recovery)))
+        for name in ("assistant", "gobetween", "service"):
+            cast.restart(name)
+        again = cast.post("assistant", sent[0])
+        step("recover", "the copied request sent again after every server restarted",
+             "403 replayed", f"{again.status_code} " + ("replayed" if "replayed" in again.text
+                                                         else again.text[:80]))
+        step("recover", "actions taken because of the copy", "0", str(len(cast.actions()) - acted))
+        step("recover", "request through the recovered service", "accepted",
+             verdict(cast.ask("And a ruler.")))
+        record = cast.record("orgb", "service@orgb")
+        step("recover", "login server's record of the service's keys", "recovered, good",
+             ", ".join((r["event"] or {}).get("reason") or ("good" if r["good"] else "revoked")
+                       for r in record))
+        old = next((state / "service" / "retired").iterdir())
+        lost = Key.from_pem((old / "key.pem").read_bytes())
+        reply = cast.lifecycle_post("orgb", "renew", renew_request(lost, "service@orgb"))
+        step("recover", "the lost key asks for a renewal", "403 credential_revoked",
+             f"{reply.status_code} {reply.json().get('error')}")
+        # ---------------- trust withdrawal still works
+        rules = state / "service" / "rules.json"
+        kept = json.loads(rules.read_text())
+        rules.write_text(json.dumps({org: r for org, r in kept.items() if org != "orga"}))
+        step("unchanged", "service stops trusting orga (rules file), next request",
+             "untrusted_org, no action", asked(cast, "And a pencil."))
+        step("unchanged", "renewal by orga's agents does not bring the trust back",
+             "untrusted_org, no action", (cast.do("renew", s, "assistant"),
+                                          cast.restart("assistant"),
+                                          asked(cast, "And a pencil."))[2])
+        # ---------------- time of one lifecycle operation, measured at the client
+        key = Key.from_pem((state / "gobetween" / "key.pem").read_bytes())
+        times = []
+        for _ in range(20):
+            started = time.perf_counter()
+            reply = cast.lifecycle_post("orgb", "renew", renew_request(key, "gobetween@orgb"))
+            times.append((time.perf_counter() - started) * 1000)
+            assert reply.status_code == 200, reply.text
+        measured["renewal_round_trip_ms"] = {"n": 20, "median": round(statistics.median(times), 1),
+                                             "min": round(min(times), 1),
+                                             "max": round(max(times), 1)}
+        # ---------------- last, because it revokes the go-between for good
+        stale = cast.code("orgb", "gobetween@orgb")  # issued, never used
+        cast.code("orgb", "gobetween@orgb", "revoke")
+        step("revoke", "an unused code presented after the name was revoked", "code_used",
+             verdict(cast.do("enrol", s, "gobetween", stale)))
+        gone = cast.record("orgb", "gobetween@orgb")[0]["credential"]
+        revived = subprocess.run([sys.executable, "-m", "nlip_trail.iam_admin", "enrol",
+                                  "gobetween@orgb", gone["pub"], gone["kid"]],
+                                 env=__import__("nlip_trail.deploy", fromlist=["x"]).login_env(
+                                     state, "orgb"), capture_output=True, text=True)
+        step("revoke", "second plan's administrator command re-enrols a revoked key",
+             "refused, all keys still revoked",
+             "refused, all keys still revoked" if revived.returncode != 0 and not any(
+                 r["good"] for r in cast.record("orgb", "gobetween@orgb")) else "key revived")
+        measured["commands"] = cast.commands
+    finally:
+        cast.stop()
+    return measured
+
+
+def expiry(state: Path) -> None:
+    started = time.time()
+    cast = Cast(state)
+    try:
+        s = str(state)
+        step("expire", "request with fresh 25-second credentials", "accepted",
+             verdict(cast.ask("Order 1 box of pens.")))
+        late = cast.code("orgb", "service@orgb")  # an ordinary code: nothing is revoked
+        time.sleep(1.3)
+        step("expire", "a one-second code presented after 1.3 seconds", "code_expired",
+             verdict(cast.do("enrol", s, "service", late)))
+        time.sleep(max(0.0, 26.0 - (time.time() - started)))
+        step("expire", "request after every credential's 25 seconds have passed",
+             "credential_expired, no action", asked(cast, "Also add one stapler."))
+        step("expire", "renewal asked with an expired credential", "credential_expired",
+             verdict(cast.do("renew", s, "assistant")))
+        # Policy 2: expired, never revoked, so each party enrols again with an ordinary code.
+        for name, org in (("alice", "orga"), ("assistant", "orga"), ("gobetween", "orgb"),
+                          ("service", "orgb")):
+            step("expire", f"{name} enrols again with an ordinary code", "accepted",
+                 verdict(cast.do("enrol", s, name, cast.code(org, f"{name}@{org}"))))
+        for name in ("assistant", "gobetween", "service"):
+            cast.restart(name)
+        step("expire", "request after all four enrolled again", "accepted",
+             asked(cast, "Also add one stapler."))
+        record = cast.record("orga", "assistant@orga")
+        step("expire", "login server's record of the assistant's keys", "expired, good",
+             ", ".join((r["event"] or {}).get("reason") or ("good" if r["good"] else "revoked")
+                       for r in record))
+        cast.code("orgb", "gobetween@orgb", "revoke")
+        time.sleep(26)  # also past expiry: a revoked name must not get back in that way
+        step("expire", "revoked and expired name uses an ordinary code", "recovery_required",
+             verdict(cast.do("enrol", s, "gobetween", cast.code("orgb", "gobetween@orgb"))))
+    finally:
+        cast.stop()
+
+
+def lost_reply(state: Path) -> None:
+    """Codex's finding R1. The request really reaches the login server and is
+    really committed; this script discards the answer, which leaves the agent's
+    files as a lost reply would. The retry is the real command."""
+    from nlip_trail import deploy
+    from nlip_trail.lifecycle import rotate_request
+
+    cast = Cast(state, start=("gobetween", "service"))
+    try:
+        s = str(state)
+        cast.do("forget", s, "assistant")
+        code = cast.code("orga", "assistant@orga")
+        key = Key()
+        deploy._write_private(state / "assistant" / "pending-key.pem", key.to_pem())  # noqa: SLF001
+        step("lost reply", "enrolment reaches the login server; the reply is discarded",
+             "200", str(cast.lifecycle_post("orga", "enrol",
+                                            enrol_request(key, "assistant@orga", code)).status_code))
+        retry = cast.do("enrol", s, "assistant", code)
+        step("lost reply", "the agent's retry keeps the key that was issued", "True",
+             str(retry.get("ok") is True and retry.get("kid") == key.kid))
+        step("lost reply", "keys the login server holds for the assistant", "1",
+             str(len(cast.record("orga", "assistant@orga"))))
+        cast.start("assistant")
+        step("lost reply", "request through the assistant", "accepted",
+             asked(cast, "Order 1 box of pens."))
+        old = Key.from_pem((state / "gobetween" / "key.pem").read_bytes())
+        new = Key()
+        deploy._write_private(state / "gobetween" / "pending-key.pem", new.to_pem())  # noqa: SLF001
+        step("lost reply", "rotation reaches the login server; the reply is discarded", "200",
+             str(cast.lifecycle_post("orgb", "rotate",
+                                     rotate_request(old, new, "gobetween@orgb")).status_code))
+        retry = cast.do("rotate", s, "gobetween")
+        step("lost reply", "the agent's retry keeps the new key that was issued", "True",
+             str(retry.get("ok") is True and retry.get("kid") == new.kid))
+        record = cast.record("orgb", "gobetween@orgb")
+        step("lost reply", "login server's record of the go-between's keys", "rotated, good",
+             ", ".join((r["event"] or {}).get("reason") or ("good" if r["good"] else "revoked")
+                       for r in record))
+        cast.restart("gobetween")
+        step("lost reply", "request through the go-between's new key", "accepted",
+             asked(cast, "Also add one stapler."))
+    finally:
+        cast.stop()
+
+
+def main() -> int:
+    began = datetime.now(timezone.utc)
+    with tempfile.TemporaryDirectory() as tmp:
+        provision(Path(tmp) / "a")
+        measured = lifecycle(Path(tmp) / "a")
+        provision(Path(tmp) / "b", credential_seconds=25.0, code_seconds=1.0)
+        expiry(Path(tmp) / "b")
+        provision(Path(tmp) / "c")
+        lost_reply(Path(tmp) / "c")
+    different = [s for s in steps if not s["as_expected"]]
+    record = {"date_utc": began.isoformat(timespec="seconds"),
+              "python": platform.python_version(), "machine": platform.machine(),
+              "system": platform.platform(),
+              "command": ".venv/bin/python evaluation/run_third_plan.py",
+              "setting": "seven processes on one machine over TLS on localhost: two login "
+                         "servers (nlip-iam 7b9fa9c with the agent-key and lifecycle apps), "
+                         "assistant, go-between, acting service, and Alice's app per request; "
+                         "scripted rewrites, no AI model; status answers remembered 10 seconds",
+              "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                                for name in SOURCE},
+              "steps": steps, "steps_total": len(steps),
+              "steps_not_as_expected": len(different), "measured": measured}
+    OUT.with_suffix(".json").write_text(json.dumps(record, indent=1))
+    lines = ["# Third-plan results: key lifecycle across two organisations", "",
+             f"Generated by `evaluation/run_third_plan.py` on {began:%Y-%m-%d %H:%M} UTC, "
+             f"Python {record['python']}, {record['machine']}. No AI model.", "",
+             record["setting"][0].upper() + record["setting"][1:] + ".", "",
+             f"{len(steps)} steps, {len(different)} not as expected. Expectations were written "
+             "in the script before it ran.", "",
+             "| Stage | Step | Expected | Observed |", "| --- | --- | --- | --- |"]
+    lines += [f"| {s['stage']} | {s['step']} | {s['expected']} | "
+              f"{s['observed'] if s['as_expected'] else '**' + s['observed'] + '**'} |"
+              for s in steps]
+    rotation = measured.get("rotation", [])
+    lines += ["", "## Cost of the hard cut-over at rotation", "",
+              "The go-between kept running with its old key after rotating, and Alice's app "
+              "sent one request after another, each from a new process. The parties that stay "
+              "running remember a status answer for 10 seconds. Alice's app starts with no "
+              "memory, so it asks afresh when the reply comes back.", "",
+              "| Round | Acted on, reply accepted | Acted on by the service, reply refused by "
+              "the user's app | Seconds from rotation to the first request refused before any "
+              "action | Seconds to restart with the new key and get a request accepted |",
+              "| --- | --- | --- | --- | --- |"]
+    lines += [f"| {i + 1} | {r['acted_on_and_reply_accepted']} | "
+              f"{r['acted_on_and_reply_refused_by_the_users_app']} | "
+              f"{r['seconds_until_a_request_was_refused_before_any_action']} | "
+              f"{measured['restart_and_first_accepted_request_seconds'][i]} |"
+              for i, r in enumerate(rotation)]
+    renewal = measured.get("renewal_round_trip_ms", {})
+    lines += ["", "Each request is a new process for Alice's app, about one second each, so the "
+              "counts are at that pace and are not rates. In the third column the action "
+              "happened and the user's app then refused the reply: that is the status delay "
+              "of the second plan (rule 8), seen from the user's side. A request in the "
+              "fourth column was not acted on and has to be sent again.", "",
+              "## Time of one renewal", "",
+              f"Round trip measured at the client over TLS, n = {renewal.get('n')}: median "
+              f"{renewal.get('median')} ms, range {renewal.get('min')} to {renewal.get('max')} ms. "
+              "One machine, one run.", "",
+              "## Limits of this run", "",
+              "- One machine; the two organisations are two login servers and two sets of "
+              "processes on localhost, not two networks.",
+              "- A running agent reads its key at start, so each agent was restarted after "
+              "enrolment or rotation. Switching keys without a restart was not built.",
+              "- A login server's own key was not rotated or recovered (policy 6).",
+              "- The enrolment code is a secret anyone holding it can use for its lifetime.",
+              "- Selective disclosure (privacy mode) was not run with the lifecycle on in "
+              "this script.",
+              ""]
+    OUT.with_suffix(".md").write_text("\n".join(lines))
+    if len(sys.argv) > 1:
+        keep = ROOT / "results" / "verification" / sys.argv[1]
+        keep.mkdir(parents=True, exist_ok=True)
+        for suffix in (".md", ".json"):
+            (keep / ("third_plan" + suffix)).write_bytes(OUT.with_suffix(suffix).read_bytes())
+    print(f"wrote {OUT}.md and .json; {len(different)} step(s) not as expected")
+    return 1 if different else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

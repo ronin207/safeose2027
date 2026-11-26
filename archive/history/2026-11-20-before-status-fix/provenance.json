@@ -1,0 +1,24 @@
+{
+  "recovered_on": "2026-11-21",
+  "status": "Historical pre-status-expiry-fix run; not evidence for current code. Two matching scratch copies recovered without modifying current results.",
+  "files": [
+    {
+      "file": "models_repeated.md",
+      "sha256": "afea8f62ee815e83d93646cf3e1d9c01fe592b0653ae733bd665f074eb892859",
+      "bytes": 1468,
+      "sources": [
+        "/private/tmp/claude-502/-Users-takumi-otsuka-Documents-hackathons-safeose/0b4a2e9f-82b8-483d-be91-e86e8faa8355/scratchpad/fresh3-1795144427/project/results/models_repeated.md",
+        "/private/tmp/claude-502/-Users-takumi-otsuka-Documents-hackathons-safeose/0b4a2e9f-82b8-483d-be91-e86e8faa8355/scratchpad/fresh-1795141375/safeose/results/models_repeated.md"
+      ]
+    },
+    {
+      "file": "models_repeated.json",
+      "sha256": "d4e8c389073fc35c1024737c2881642d1126f9a74f6c676dc32d5968c6c0b56a",
+      "bytes": 79982,
+      "sources": [
+        "/private/tmp/claude-502/-Users-takumi-otsuka-Documents-hackathons-safeose/0b4a2e9f-82b8-483d-be91-e86e8faa8355/scratchpad/fresh3-1795144427/project/results/models_repeated.json",
+        "/private/tmp/claude-502/-Users-takumi-otsuka-Documents-hackathons-safeose/0b4a2e9f-82b8-483d-be91-e86e8faa8355/scratchpad/fresh-1795141375/safeose/results/models_repeated.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-11-21T05:08:06.859516+00:00",
+  "command": "python3 evaluation/check_completion.py",
+  "observed_exit": 0,
+  "observed_output": "All recorded research criteria verified; evidence hashes unchanged. Submission is out of scope. This is not a security proof.",
+  "completion_manifest_sha256": "d1edd1d798343a684446ca6bfd17d5f8ca4de278061b92e5fd19c6c7adfd3354",
+  "final_source_snapshot_sha256": "3c42ef770d4f67181555698aff9d913670b08e35abb9c8962bb585edef082068"
+}

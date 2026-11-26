@@ -1,0 +1,1 @@
+First host-suite launch: automatic permission approval review timed out before process creation. No test attempt began. One retry authorised by the tool response.

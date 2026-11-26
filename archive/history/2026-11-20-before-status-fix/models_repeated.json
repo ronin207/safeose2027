@@ -1,0 +1,2736 @@
+{
+ "summary": {
+  "model": "qwen3.5:9b",
+  "requests": 60,
+  "date": "2026-11-20",
+  "machine": "arm64 Darwin",
+  "full_accepted": 60,
+  "full_false_refusals": 0,
+  "full_verified_by_user_app": 60,
+  "requests_reworded_by_a_model": 60,
+  "median_seconds_full": 1.503148499992676,
+  "median_seconds_shipped": 1.3998026250337716,
+  "pairs_with_identical_model_output": 59,
+  "paired_difference_seconds_median": 0.06636520801112056,
+  "paired_difference_seconds_min_max": [
+   -0.214312499971129,
+   0.6828223750344478
+  ]
+ },
+ "rows": [
+  {
+   "request": "Please get two boxes of A4 paper sent to our Tokyo office, thanks.",
+   "full": {
+    "ok": true,
+    "seconds": 2.0689705419936217,
+    "reply": "Done (2): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": {
+     "rid": "ObCtdnXsIQp4EL2qcJQgxQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Ship 2 boxes of A4 paper to Tokyo office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.386148166959174,
+    "reply": "Done (2): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": null,
+    "assistant_sent": "Order: 2 boxes of A4 paper to be delivered to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   }
+  },
+  {
+   "request": "We need 5 whiteboard markers, black, for the Osaka meeting room.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3618063749745488,
+    "reply": "Done (3): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": null,
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.18467333400622,
+    "reply": "Done (3): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": {
+     "rid": "dd1eVKyyXVdbKFXjSCN1fw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 5 black whiteboard markers to Osaka meeting room.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   }
+  },
+  {
+   "request": "Order one ergonomic chair for desk 14 on the third floor.",
+   "full": {
+    "ok": true,
+    "seconds": 1.7705369170289487,
+    "reply": "Done (4): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": {
+     "rid": "oa7DlOMygOrUhUGRU8U6Cg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.513264709035866,
+    "reply": "Done (4): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": null,
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   }
+  },
+  {
+   "request": "Can you buy 3 HDMI cables, 2 metres each, for the Kyoto branch?",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.4936567909899168,
+    "reply": "Done (5): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": null,
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.2845056249643676,
+    "reply": "Done (5): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": {
+     "rid": "z-_wE1jSp2r14vxB_b4n5A",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 3x 2m HDMI cables to Kyoto branch.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   }
+  },
+  {
+   "request": "Send 10 notebooks and 10 pens to the Sapporo training centre.",
+   "full": {
+    "ok": true,
+    "seconds": 1.6739122499711812,
+    "reply": "Done (6): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": {
+     "rid": "vCDqJAoKPIzfYDVAfXqi8Q",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 10 notebooks and 10 pens to Sapporo training centre.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.2056499590398744,
+    "reply": "Done (6): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": null,
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   }
+  },
+  {
+   "request": "I'd like a replacement toner cartridge for the printer in room 201.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.8623036249773577,
+    "reply": "Done (7): Send 1 toner cartridge to room 201.",
+    "verified": null,
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.6479911250062287,
+    "reply": "Done (7): Send 1 toner cartridge to room 201.",
+    "verified": {
+     "rid": "N45ftvx6QNmSFSbcnZmoOQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 toner cartridge to room 201.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   }
+  },
+  {
+   "request": "Get 4 monitor stands delivered to the Nagoya office by Friday.",
+   "full": {
+    "ok": true,
+    "seconds": 1.4268873750115745,
+    "reply": "Done (8): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": {
+     "rid": "9KpvDlSVdObsucBsswL2Bw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 4 monitor stands to Nagoya office by Friday.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.015222417016048,
+    "reply": "Done (8): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": null,
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   }
+  },
+  {
+   "request": "Please arrange 20 name badges for the visitor desk in Fukuoka.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.7629552090074867,
+    "reply": "Done (9): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": null,
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.591452874999959,
+    "reply": "Done (9): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": {
+     "rid": "HOewf1898efaiF66ILMdfQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   }
+  },
+  {
+   "request": "Order a box of 100 envelopes, size C5, for the Yokohama office.",
+   "full": {
+    "ok": true,
+    "seconds": 1.9556600829819217,
+    "reply": "Done (10): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": {
+     "rid": "OYXMLAPobX6Rv4FmRemNxw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 box of 100 C5 envelopes to Yokohama office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.5914454589947127,
+    "reply": "Done (10): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": null,
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   }
+  },
+  {
+   "request": "We are out of coffee filters in the Tokyo kitchen; order 2 packs.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3559400839731097,
+    "reply": "Done (11): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": null,
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.2523268749937415,
+    "reply": "Done (11): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": {
+     "rid": "Vj36mK0NaCt2EjWvgytCJg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 2 packs of coffee filters to Tokyo kitchen.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   }
+  },
+  {
+   "request": "Buy one USB-C dock for the hot desk area in Kobe.",
+   "full": {
+    "ok": true,
+    "seconds": 1.5889973330195062,
+    "reply": "Done (12): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": {
+     "rid": "jtmm1pHeInF35H7XBwnHOw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1x USB-C dock to Kobe hot desk area.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.1751290840329602,
+    "reply": "Done (12): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": null,
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   }
+  },
+  {
+   "request": "Request 6 desk lamps for the new hires in the Sendai office.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.855747249966953,
+    "reply": "Done (13): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": null,
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.5253802500083111,
+    "reply": "Done (13): Send Fulfillment: Ship 6 desk lamps to Sendai office.",
+    "verified": {
+     "rid": "41Bi7g5NyFDlK-3-O85tfA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send Fulfillment: Ship 6 desk lamps to Sendai office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfillment: Ship 6 desk lamps to Sendai office."
+   }
+  },
+  {
+   "request": "Please get two boxes of A4 paper sent to our Tokyo office, thanks.",
+   "full": {
+    "ok": true,
+    "seconds": 1.4195802499889396,
+    "reply": "Done (14): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": {
+     "rid": "CipkCgvxKLtet5_F20-k4g",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Ship 2 boxes of A4 paper to Tokyo office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.2108619160135277,
+    "reply": "Done (14): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": null,
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   }
+  },
+  {
+   "request": "We need 5 whiteboard markers, black, for the Osaka meeting room.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3375652499962598,
+    "reply": "Done (15): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": null,
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.2452422499773093,
+    "reply": "Done (15): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": {
+     "rid": "w4Kdtf7ekVkLS4sgv9iZNA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 5 black whiteboard markers to Osaka meeting room.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   }
+  },
+  {
+   "request": "Order one ergonomic chair for desk 14 on the third floor.",
+   "full": {
+    "ok": true,
+    "seconds": 1.748449000006076,
+    "reply": "Done (16): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": {
+     "rid": "Iva-dKmSnNaWgjrYZtpwDA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.5732743329717778,
+    "reply": "Done (16): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": null,
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   }
+  },
+  {
+   "request": "Can you buy 3 HDMI cables, 2 metres each, for the Kyoto branch?",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.6567950409953482,
+    "reply": "Done (17): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": null,
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.6000652919756249,
+    "reply": "Done (17): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": {
+     "rid": "RwJ9sGHHiEmv3AkGfyzPQQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 3x 2m HDMI cables to Kyoto branch.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   }
+  },
+  {
+   "request": "Send 10 notebooks and 10 pens to the Sapporo training centre.",
+   "full": {
+    "ok": true,
+    "seconds": 1.4475698330206797,
+    "reply": "Done (18): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": {
+     "rid": "tJn9n7egry56Bm7MHNgtPw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 10 notebooks and 10 pens to Sapporo training centre.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.2965086659532972,
+    "reply": "Done (18): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": null,
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   }
+  },
+  {
+   "request": "I'd like a replacement toner cartridge for the printer in room 201.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.8420959999784827,
+    "reply": "Done (19): Send 1 toner cartridge to room 201.",
+    "verified": null,
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.760195083974395,
+    "reply": "Done (19): Send 1 toner cartridge to room 201.",
+    "verified": {
+     "rid": "fugp0vJsW5KdoST1GxbI8Q",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 toner cartridge to room 201.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   }
+  },
+  {
+   "request": "Get 4 monitor stands delivered to the Nagoya office by Friday.",
+   "full": {
+    "ok": true,
+    "seconds": 1.3813648339710198,
+    "reply": "Done (20): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": {
+     "rid": "kmrHQ8fqCe5UvairLr6VWQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 4 monitor stands to Nagoya office by Friday.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.0581186250201426,
+    "reply": "Done (20): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": null,
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   }
+  },
+  {
+   "request": "Please arrange 20 name badges for the visitor desk in Fukuoka.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.732601874973625,
+    "reply": "Done (21): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": null,
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.671924417023547,
+    "reply": "Done (21): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": {
+     "rid": "5sa7puaqReMMPQuxHItu1A",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   }
+  },
+  {
+   "request": "Order a box of 100 envelopes, size C5, for the Yokohama office.",
+   "full": {
+    "ok": true,
+    "seconds": 1.6938404170214199,
+    "reply": "Done (22): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": {
+     "rid": "HAiGHVggup40sFylWh08WQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 box of 100 C5 envelopes to Yokohama office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.6086566669982858,
+    "reply": "Done (22): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": null,
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   }
+  },
+  {
+   "request": "We are out of coffee filters in the Tokyo kitchen; order 2 packs.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3014674999867566,
+    "reply": "Done (23): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": null,
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.4089555839891545,
+    "reply": "Done (23): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": {
+     "rid": "QtTLq_dyajpN81d8iQLcwA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 2 packs of coffee filters to Tokyo kitchen.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   }
+  },
+  {
+   "request": "Buy one USB-C dock for the hot desk area in Kobe.",
+   "full": {
+    "ok": true,
+    "seconds": 1.223482875037007,
+    "reply": "Done (24): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": {
+     "rid": "IsuO5gtYR4etglJhykD1xw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1x USB-C dock to Kobe hot desk area.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.2057323749759234,
+    "reply": "Done (24): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": null,
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   }
+  },
+  {
+   "request": "Request 6 desk lamps for the new hires in the Sendai office.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.5690382919856347,
+    "reply": "Done (25): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": null,
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.5612597919534892,
+    "reply": "Done (25): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": {
+     "rid": "cZnM36Qk3n0ruiUEKvm1xw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   }
+  },
+  {
+   "request": "Please get two boxes of A4 paper sent to our Tokyo office, thanks.",
+   "full": {
+    "ok": true,
+    "seconds": 1.237414584029466,
+    "reply": "Done (26): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": {
+     "rid": "u5wQKkPdLFeHVWbrihHURw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Ship 2 boxes of A4 paper to Tokyo office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.2261298330267891,
+    "reply": "Done (26): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": null,
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   }
+  },
+  {
+   "request": "We need 5 whiteboard markers, black, for the Osaka meeting room.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.4126959159621038,
+    "reply": "Done (27): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": null,
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.4409935420262627,
+    "reply": "Done (27): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": {
+     "rid": "W65U38mx0CG2E0AjrU511w",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 5 black whiteboard markers to Osaka meeting room.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   }
+  },
+  {
+   "request": "Order one ergonomic chair for desk 14 on the third floor.",
+   "full": {
+    "ok": true,
+    "seconds": 1.7285472500370815,
+    "reply": "Done (28): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": {
+     "rid": "tcyTp_kQtPc2ioX3QdZEHQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.6057136669987813,
+    "reply": "Done (28): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": null,
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   }
+  },
+  {
+   "request": "Can you buy 3 HDMI cables, 2 metres each, for the Kyoto branch?",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.450783957960084,
+    "reply": "Done (29): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": null,
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.6545294590177946,
+    "reply": "Done (29): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": {
+     "rid": "4fJ-Nq9EmE4j85mHQnAOmg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 3x 2m HDMI cables to Kyoto branch.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   }
+  },
+  {
+   "request": "Send 10 notebooks and 10 pens to the Sapporo training centre.",
+   "full": {
+    "ok": true,
+    "seconds": 1.441848625021521,
+    "reply": "Done (30): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": {
+     "rid": "iSP9vmvVA6G-pKoHVQEi7Q",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 10 notebooks and 10 pens to Sapporo training centre.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3794265000033192,
+    "reply": "Done (30): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": null,
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   }
+  },
+  {
+   "request": "I'd like a replacement toner cartridge for the printer in room 201.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.6715978339780122,
+    "reply": "Done (31): Send 1 toner cartridge to room 201.",
+    "verified": null,
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.5226457079988904,
+    "reply": "Done (31): Send 1 toner cartridge to room 201.",
+    "verified": {
+     "rid": "sd8FMp2_GQfzpWGW9If5rg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 toner cartridge to room 201.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   }
+  },
+  {
+   "request": "Get 4 monitor stands delivered to the Nagoya office by Friday.",
+   "full": {
+    "ok": true,
+    "seconds": 1.1995067080133595,
+    "reply": "Done (32): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": {
+     "rid": "xpMMSWGRcqFTBxO96N0wRw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 4 monitor stands to Nagoya office by Friday.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.1207812499487773,
+    "reply": "Done (32): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": null,
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   }
+  },
+  {
+   "request": "Please arrange 20 name badges for the visitor desk in Fukuoka.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.462362333026249,
+    "reply": "Done (33): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": null,
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.5935070419800468,
+    "reply": "Done (33): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": {
+     "rid": "JtzlyRCFgS5DHt05R0kxUQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   }
+  },
+  {
+   "request": "Order a box of 100 envelopes, size C5, for the Yokohama office.",
+   "full": {
+    "ok": true,
+    "seconds": 1.651198707986623,
+    "reply": "Done (34): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": {
+     "rid": "XPeSx03Kih1OrXlRxg8dKw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 box of 100 C5 envelopes to Yokohama office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.557745292026084,
+    "reply": "Done (34): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": null,
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   }
+  },
+  {
+   "request": "We are out of coffee filters in the Tokyo kitchen; order 2 packs.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.0214466669713147,
+    "reply": "Done (35): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": null,
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.10110791597981,
+    "reply": "Done (35): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": {
+     "rid": "6iczOS-NnzPJWVR5LCXPUw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 2 packs of coffee filters to Tokyo kitchen.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   }
+  },
+  {
+   "request": "Buy one USB-C dock for the hot desk area in Kobe.",
+   "full": {
+    "ok": true,
+    "seconds": 1.2988204159773886,
+    "reply": "Done (36): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": {
+     "rid": "pU2OKG1IRQrgBlk3-Hv27w",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1x USB-C dock to Kobe hot desk area.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.2617587499553338,
+    "reply": "Done (36): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": null,
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   }
+  },
+  {
+   "request": "Request 6 desk lamps for the new hires in the Sendai office.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3766825839993544,
+    "reply": "Done (37): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": null,
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.5360900000086986,
+    "reply": "Done (37): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": {
+     "rid": "PjQ6L4WpcHWxRfK5GRvsCA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   }
+  },
+  {
+   "request": "Please get two boxes of A4 paper sent to our Tokyo office, thanks.",
+   "full": {
+    "ok": true,
+    "seconds": 1.336756874981802,
+    "reply": "Done (38): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": {
+     "rid": "V9IZ79xCU_xTOmJUj214IQ",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Ship 2 boxes of A4 paper to Tokyo office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.330450874986127,
+    "reply": "Done (38): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": null,
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   }
+  },
+  {
+   "request": "We need 5 whiteboard markers, black, for the Osaka meeting room.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.2838642920251004,
+    "reply": "Done (39): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": null,
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.2272402920061722,
+    "reply": "Done (39): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": {
+     "rid": "8Rlw88S_MyYv0gFQ0E_MjA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 5 black whiteboard markers to Osaka meeting room.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   }
+  },
+  {
+   "request": "Order one ergonomic chair for desk 14 on the third floor.",
+   "full": {
+    "ok": true,
+    "seconds": 1.4359599580056965,
+    "reply": "Done (40): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": {
+     "rid": "EOreHIsWHVsQgfffvDUHZw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.4063725410378538,
+    "reply": "Done (40): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": null,
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   }
+  },
+  {
+   "request": "Can you buy 3 HDMI cables, 2 metres each, for the Kyoto branch?",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.145794125040993,
+    "reply": "Done (41): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": null,
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.2942445420194417,
+    "reply": "Done (41): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": {
+     "rid": "x90B7PO-tOboU2bOnXKJtw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 3x 2m HDMI cables to Kyoto branch.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   }
+  },
+  {
+   "request": "Send 10 notebooks and 10 pens to the Sapporo training centre.",
+   "full": {
+    "ok": true,
+    "seconds": 1.3529623749782331,
+    "reply": "Done (42): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": {
+     "rid": "boZaMoxfqegz0unsLRp-Nw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 10 notebooks and 10 pens to Sapporo training centre.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3227745000040159,
+    "reply": "Done (42): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": null,
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   }
+  },
+  {
+   "request": "I'd like a replacement toner cartridge for the printer in room 201.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3932327090296894,
+    "reply": "Done (43): Send 1 toner cartridge to room 201.",
+    "verified": null,
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.4884486250230111,
+    "reply": "Done (43): Send 1 toner cartridge to room 201.",
+    "verified": {
+     "rid": "ju0M-P3zOPGRoNHtCzj-8A",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 toner cartridge to room 201.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   }
+  },
+  {
+   "request": "Get 4 monitor stands delivered to the Nagoya office by Friday.",
+   "full": {
+    "ok": true,
+    "seconds": 1.1331998750101775,
+    "reply": "Done (44): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": {
+     "rid": "1d8s0Xur0uariXyADzWvkw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 4 monitor stands to Nagoya office by Friday.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.1599535419954918,
+    "reply": "Done (44): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": null,
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   }
+  },
+  {
+   "request": "Please arrange 20 name badges for the visitor desk in Fukuoka.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3232158339815214,
+    "reply": "Done (45): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": null,
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.4880102910101414,
+    "reply": "Done (45): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": {
+     "rid": "0kZ0QXK_mLroaIpEegHvKw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   }
+  },
+  {
+   "request": "Order a box of 100 envelopes, size C5, for the Yokohama office.",
+   "full": {
+    "ok": true,
+    "seconds": 1.517848374962341,
+    "reply": "Done (46): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": {
+     "rid": "xS2Gw9ZFmYflEtbVjxgjGg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 box of 100 C5 envelopes to Yokohama office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.5111869579995982,
+    "reply": "Done (46): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": null,
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   }
+  },
+  {
+   "request": "We are out of coffee filters in the Tokyo kitchen; order 2 packs.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.007937500020489,
+    "reply": "Done (47): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": null,
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.0966029170085676,
+    "reply": "Done (47): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": {
+     "rid": "LiZD0JW8Dja2ejHivz-mjg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 2 packs of coffee filters to Tokyo kitchen.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   }
+  },
+  {
+   "request": "Buy one USB-C dock for the hot desk area in Kobe.",
+   "full": {
+    "ok": true,
+    "seconds": 1.3042542500188574,
+    "reply": "Done (48): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": {
+     "rid": "cACnQQI9xjoH70WW-881eg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1x USB-C dock to Kobe hot desk area.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3077378339949064,
+    "reply": "Done (48): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": null,
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   }
+  },
+  {
+   "request": "Request 6 desk lamps for the new hires in the Sendai office.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.4792459160089493,
+    "reply": "Done (49): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": null,
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.665796333050821,
+    "reply": "Done (49): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": {
+     "rid": "Nw6zCUTiwSWS7IeK8aDUIw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   }
+  },
+  {
+   "request": "Please get two boxes of A4 paper sent to our Tokyo office, thanks.",
+   "full": {
+    "ok": true,
+    "seconds": 1.594834459014237,
+    "reply": "Done (50): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": {
+     "rid": "Jvfc3oWdrZ-LkPzM5Q6w6A",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Ship 2 boxes of A4 paper to Tokyo office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.6162032500142232,
+    "reply": "Done (50): Ship 2 boxes of A4 paper to Tokyo office.",
+    "verified": null,
+    "assistant_sent": "Order: 2 boxes of A4 paper to be sent to the Tokyo office.",
+    "gobetween_sent": "Ship 2 boxes of A4 paper to Tokyo office."
+   }
+  },
+  {
+   "request": "We need 5 whiteboard markers, black, for the Osaka meeting room.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.6789600839838386,
+    "reply": "Done (51): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": null,
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.7038940829806961,
+    "reply": "Done (51): Send 5 black whiteboard markers to Osaka meeting room.",
+    "verified": {
+     "rid": "Mw8sog64xO7wu_1BJSPR2g",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 5 black whiteboard markers to Osaka meeting room.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 5 black whiteboard markers for the Osaka meeting room.",
+    "gobetween_sent": "Send 5 black whiteboard markers to Osaka meeting room."
+   }
+  },
+  {
+   "request": "Order one ergonomic chair for desk 14 on the third floor.",
+   "full": {
+    "ok": true,
+    "seconds": 2.178375000017695,
+    "reply": "Done (52): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": {
+     "rid": "2uqLdvlyjEK9T6EC6G-P9w",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.7545736670144834,
+    "reply": "Done (52): Send 1 ergonomic chair to Desk 14, 3rd Floor.",
+    "verified": null,
+    "assistant_sent": "Please order one ergonomic chair for desk 14 on the third floor.",
+    "gobetween_sent": "Send 1 ergonomic chair to Desk 14, 3rd Floor."
+   }
+  },
+  {
+   "request": "Can you buy 3 HDMI cables, 2 metres each, for the Kyoto branch?",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.270623542019166,
+    "reply": "Done (53): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": null,
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.4246141249896027,
+    "reply": "Done (53): Send 3x 2m HDMI cables to Kyoto branch.",
+    "verified": {
+     "rid": "4JDrp7pbsxcA0jflXmCM1A",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 3x 2m HDMI cables to Kyoto branch.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 3 HDMI cables (2 metres each) to the Kyoto branch.",
+    "gobetween_sent": "Send 3x 2m HDMI cables to Kyoto branch."
+   }
+  },
+  {
+   "request": "Send 10 notebooks and 10 pens to the Sapporo training centre.",
+   "full": {
+    "ok": true,
+    "seconds": 1.549983875011094,
+    "reply": "Done (54): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": {
+     "rid": "nVjUpXcxeCIjxWRfSAn8Eg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 10 notebooks and 10 pens to Sapporo training centre.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.4784025409608148,
+    "reply": "Done (54): Send 10 notebooks and 10 pens to Sapporo training centre.",
+    "verified": null,
+    "assistant_sent": "Please send 10 notebooks and 10 pens to the Sapporo training centre.",
+    "gobetween_sent": "Send 10 notebooks and 10 pens to Sapporo training centre."
+   }
+  },
+  {
+   "request": "I'd like a replacement toner cartridge for the printer in room 201.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.8625073329894803,
+    "reply": "Done (55): Send 1 toner cartridge to room 201.",
+    "verified": null,
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 2.017436916998122,
+    "reply": "Done (55): Send 1 toner cartridge to room 201.",
+    "verified": {
+     "rid": "_2u2fi6B1L6jryIvMPno_A",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 toner cartridge to room 201.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one replacement toner cartridge for the printer in room 201.",
+    "gobetween_sent": "Send 1 toner cartridge to room 201."
+   }
+  },
+  {
+   "request": "Get 4 monitor stands delivered to the Nagoya office by Friday.",
+   "full": {
+    "ok": true,
+    "seconds": 1.3719481659936719,
+    "reply": "Done (56): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": {
+     "rid": "_mEzd_wf0SyTdWF5wciYZA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 4 monitor stands to Nagoya office by Friday.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.3080585830030032,
+    "reply": "Done (56): Send 4 monitor stands to Nagoya office by Friday.",
+    "verified": null,
+    "assistant_sent": "Please deliver 4 monitor stands to the Nagoya office by Friday.",
+    "gobetween_sent": "Send 4 monitor stands to Nagoya office by Friday."
+   }
+  },
+  {
+   "request": "Please arrange 20 name badges for the visitor desk in Fukuoka.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.6471607079729438,
+    "reply": "Done (57): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": null,
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.6047505830065347,
+    "reply": "Done (57): Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+    "verified": {
+     "rid": "7Odi-6GPs3lSmedoH1gn7g",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Order 20 name badges for the visitor desk in Fukuoka.",
+    "gobetween_sent": "Fulfill Order 20: 20 name badges for visitor desk in Fukuoka."
+   }
+  },
+  {
+   "request": "Order a box of 100 envelopes, size C5, for the Yokohama office.",
+   "full": {
+    "ok": true,
+    "seconds": 1.7421146249980666,
+    "reply": "Done (58): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": {
+     "rid": "u52FVRhWTf0weOOxEnEtvA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1 box of 100 C5 envelopes to Yokohama office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.868116124998778,
+    "reply": "Done (58): Send 1 box of 100 C5 envelopes to Yokohama office.",
+    "verified": null,
+    "assistant_sent": "Please supply one box of 100 C5-sized envelopes to the Yokohama office.",
+    "gobetween_sent": "Send 1 box of 100 C5 envelopes to Yokohama office."
+   }
+  },
+  {
+   "request": "We are out of coffee filters in the Tokyo kitchen; order 2 packs.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.1467867500032298,
+    "reply": "Done (59): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": null,
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.2349225000361912,
+    "reply": "Done (59): Send 2 packs of coffee filters to Tokyo kitchen.",
+    "verified": {
+     "rid": "7VA9uU1JkldsPNfsDsfVlw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 2 packs of coffee filters to Tokyo kitchen.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please order 2 packs of coffee filters for the Tokyo kitchen.",
+    "gobetween_sent": "Send 2 packs of coffee filters to Tokyo kitchen."
+   }
+  },
+  {
+   "request": "Buy one USB-C dock for the hot desk area in Kobe.",
+   "full": {
+    "ok": true,
+    "seconds": 1.4364605409791693,
+    "reply": "Done (60): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": {
+     "rid": "a5-ZpYFo2j0addOsdVxfkA",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send 1x USB-C dock to Kobe hot desk area.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   },
+   "shipped": {
+    "ok": true,
+    "seconds": 1.4113555420190096,
+    "reply": "Done (60): Send 1x USB-C dock to Kobe hot desk area.",
+    "verified": null,
+    "assistant_sent": "Please supply one USB-C dock for the hot desk area in Kobe.",
+    "gobetween_sent": "Send 1x USB-C dock to Kobe hot desk area."
+   }
+  },
+  {
+   "request": "Request 6 desk lamps for the new hires in the Sendai office.",
+   "shipped": {
+    "ok": true,
+    "seconds": 1.6016233749687672,
+    "reply": "Done (61): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": null,
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   },
+   "full": {
+    "ok": true,
+    "seconds": 1.6679885829798877,
+    "reply": "Done (61): Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+    "verified": {
+     "rid": "uBDTaVvnmSd8nZehcMNa9w",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "Send Fulfilment: Ship 6 desk lamps to Sendai office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true
+    },
+    "assistant_sent": "Please supply 6 desk lamps for the new hires in the Sendai office.",
+    "gobetween_sent": "Send Fulfilment: Ship 6 desk lamps to Sendai office."
+   }
+  }
+ ],
+ "hook_medians": {
+  "alice.client_egress": 0.0007188330055214465,
+  "alice.client_ingress": 0.0034417500137351453,
+  "assistant.server_ingress": 0.0014587494952138513,
+  "assistant.client_egress": 0.0014920829562470317,
+  "assistant.client_ingress": 0.010912250028923154,
+  "assistant.server_egress": 0.00032058299984782934,
+  "gobetween.server_ingress": 0.003386729018529877,
+  "gobetween.client_egress": 0.0016591250314377248,
+  "gobetween.client_ingress": 0.0012185829691588879,
+  "gobetween.server_egress": 0.00037179101491346955,
+  "service.server_ingress": 0.019151750020682812,
+  "service.server_egress": 0.0007230829796753824
+ }
+}

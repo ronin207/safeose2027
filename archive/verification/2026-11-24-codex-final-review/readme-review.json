@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-24 JST",
+  "decision_by": "Takumi",
+  "decision": "B — retain and newly verify the README",
+  "reviewer": "Codex",
+  "old_readme_sha256": "ff3a792cb34f1dd50fe342273a20243ffd1297873194616c0784ad04bdc9bdbc",
+  "current_readme_sha256": "8831a71858a5a883e1861e3459ccf60c11c46218e00acdc55b1b11bff48cdd6c",
+  "original_readme_preserved_at": "results/archive/2026-11-24-0915-before-policy-a-and-r4-completion/conformance/v1/README.md",
+  "rows": {
+    "S6b": "Clarifies revocation with zero live keys; tests cover it.",
+    "S6c": "Renewal and rotation leave codes unused; live key still prevents another enrolment.",
+    "S6d": "Same code can work at credential expiry if its own expiry is later.",
+    "S6e": "Accept as protocol rejection: no code/key/credential mutation caused by the rejected operation. Not a promise about lost replies, failed local installation or all replay bookkeeping."
+  },
+  "static_message_rules_unchanged": true,
+  "vector_json_unchanged": true,
+  "node_matches": 348,
+  "independent_checker_unchanged": true,
+  "scope": "New dated review of the clarified README and reaffirmation of independent static conformance. No claim that Node independently executes the live-server procedures."
+}

@@ -1,0 +1,6 @@
+{
+  "expired_identity_ordinary_reenrolment": "already_enrolled",
+  "lost_reply_key_preserved_initially": true,
+  "retry_refusal": "code_used",
+  "issued_key_still_preserved_after_retry": false
+}

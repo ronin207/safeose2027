@@ -1,0 +1,2576 @@
+[
+  {
+    "kind": "revocation",
+    "trial": 1,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1770.436006721,
+        "finished": 1770.450307431,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1770.504316159,
+        "finished": 1770.519271125,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1770.572773715,
+        "finished": 1770.586444044,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1770.641643042,
+        "finished": 1770.655305664,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1770.708851878,
+        "finished": 1770.722768943,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1770.774301352,
+        "finished": 1770.808945691,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1770.864468171,
+        "finished": 1770.896673979,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1770.952264288,
+        "finished": 1770.98462942,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.038979215,
+        "finished": 1771.068775238,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.119512899,
+        "finished": 1771.148324102,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.201757864,
+        "finished": 1771.230676727,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.283852795,
+        "finished": 1771.304774766,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.360214292,
+        "finished": 1771.381704357,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.433977725,
+        "finished": 1771.45872986,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.509573139,
+        "finished": 1771.535785986,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.587752079,
+        "finished": 1771.613785978,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.669303461,
+        "finished": 1771.697065056,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.751304818,
+        "finished": 1771.779588343,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.833573869,
+        "finished": 1771.862672099,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1771.918279244,
+        "finished": 1771.955789385,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.006811324,
+        "finished": 1772.03707674,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.089174953,
+        "finished": 1772.117787668,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.173306776,
+        "finished": 1772.204326484,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.258570078,
+        "finished": 1772.288105868,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.338964024,
+        "finished": 1772.366302768,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.421843958,
+        "finished": 1772.451317709,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.503283887,
+        "finished": 1772.524719956,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.580204066,
+        "finished": 1772.599936438,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.651087164,
+        "finished": 1772.674032151,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.727027567,
+        "finished": 1772.751757123,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.80724686,
+        "finished": 1772.833505456,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.889321717,
+        "finished": 1772.918472404,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1772.974213419,
+        "finished": 1773.014590446,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.06996719,
+        "finished": 1773.102769217,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.154387459,
+        "finished": 1773.184466387,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.239029175,
+        "finished": 1773.266647696,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.322080103,
+        "finished": 1773.350737151,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.406112436,
+        "finished": 1773.424164442,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.475936759,
+        "finished": 1773.509061352,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.55974552,
+        "finished": 1773.590456123,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.643402169,
+        "finished": 1773.661524256,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.717134322,
+        "finished": 1773.740618281,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.796262887,
+        "finished": 1773.822301997,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.873768624,
+        "finished": 1773.898706919,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1773.949866689,
+        "finished": 1773.986212273,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.039666334,
+        "finished": 1774.073538846,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.125492322,
+        "finished": 1774.154179494,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.209710231,
+        "finished": 1774.236719037,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.28947122,
+        "finished": 1774.315801313,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.367641254,
+        "finished": 1774.393149934,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.44515999,
+        "finished": 1774.471411671,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.525455991,
+        "finished": 1774.551927827,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.607179499,
+        "finished": 1774.634695278,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.68543524,
+        "finished": 1774.713239337,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.765780158,
+        "finished": 1774.792438319,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.84795206,
+        "finished": 1774.874450187,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1774.929962303,
+        "finished": 1774.957526747,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.01164669,
+        "finished": 1775.032475962,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.087996994,
+        "finished": 1775.117030899,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.167875938,
+        "finished": 1775.195786529,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.251349059,
+        "finished": 1775.282485473,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.338052961,
+        "finished": 1775.366693429,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.422182463,
+        "finished": 1775.450686564,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.501669387,
+        "finished": 1775.528135016,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.57922296,
+        "finished": 1775.604916341,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.660465625,
+        "finished": 1775.697335017,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.752858219,
+        "finished": 1775.778971326,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.834412574,
+        "finished": 1775.851017329,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.904999032,
+        "finished": 1775.920224988,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1775.976032715,
+        "finished": 1776.002023289,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.057815392,
+        "finished": 1776.084350852,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.135633828,
+        "finished": 1776.161929259,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.215456987,
+        "finished": 1776.241276819,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.297113962,
+        "finished": 1776.334760978,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.390673325,
+        "finished": 1776.414720672,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.470468236,
+        "finished": 1776.494523665,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.550288187,
+        "finished": 1776.576161976,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.629129154,
+        "finished": 1776.659130883,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.714841577,
+        "finished": 1776.748863127,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.804728979,
+        "finished": 1776.837597468,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.893270622,
+        "finished": 1776.922308196,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1776.977921562,
+        "finished": 1777.005957149,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.061600763,
+        "finished": 1777.090451847,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.145450247,
+        "finished": 1777.169619296,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.225258286,
+        "finished": 1777.253365702,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.308987735,
+        "finished": 1777.338868887,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.394567832,
+        "finished": 1777.423624946,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.479278518,
+        "finished": 1777.506416238,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.562080268,
+        "finished": 1777.589208239,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.641444751,
+        "finished": 1777.668876081,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.724692647,
+        "finished": 1777.753198501,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.80865667,
+        "finished": 1777.837532087,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.893110083,
+        "finished": 1777.911626193,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1777.967143192,
+        "finished": 1777.984631858,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.036040291,
+        "finished": 1778.055373023,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.108284081,
+        "finished": 1778.129431464,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.185437686,
+        "finished": 1778.207878581,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.263512365,
+        "finished": 1778.295698642,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.347401434,
+        "finished": 1778.381564436,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.437356087,
+        "finished": 1778.468038447,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.523794266,
+        "finished": 1778.5528288,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.608536416,
+        "finished": 1778.635886001,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.69154862,
+        "finished": 1778.718998117,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.774563657,
+        "finished": 1778.802769613,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.853718073,
+        "finished": 1778.882121809,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1778.936588118,
+        "finished": 1778.964373221,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1779.015859985,
+        "finished": 1779.041585618,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1779.097301859,
+        "finished": 1779.135322318,
+        "error": "HTTPStatusError: {\"detail\":\"assistant: trail blocked ingress: credential_revoked: gobetween@orgb\"}",
+        "actions_added": 1
+      },
+      {
+        "started": 1779.19097702,
+        "finished": 1779.214306576,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: credential_revoked: gobetween@orgb\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-u4fti0rt/state",
+    "control": {
+      "started": 1770.075473203,
+      "finished": 1770.183119261,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1770.183166384,
+    "command_returned": 1770.435935724,
+    "command_result": {
+      "exit": 0,
+      "stdout": "revoked 1 key(s) of gobetween@orgb\n",
+      "stderr": ""
+    },
+    "expected_reason": "credential_revoked",
+    "first_preaction_refusal_seconds": 8.778370851999853
+  },
+  {
+    "kind": "revocation",
+    "trial": 2,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1782.185671549,
+        "finished": 1782.200581568,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.255810134,
+        "finished": 1782.269333104,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.324681039,
+        "finished": 1782.34105952,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.391442143,
+        "finished": 1782.4051951,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.460427958,
+        "finished": 1782.473905222,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.524891853,
+        "finished": 1782.544900635,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.596373493,
+        "finished": 1782.63016769,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.685929272,
+        "finished": 1782.715061016,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.766888812,
+        "finished": 1782.794339564,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.845942623,
+        "finished": 1782.87168226,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1782.924767488,
+        "finished": 1782.951087259,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.001355808,
+        "finished": 1783.014623084,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.065518181,
+        "finished": 1783.085662373,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.140389512,
+        "finished": 1783.165562596,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.218220556,
+        "finished": 1783.253460716,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.308344971,
+        "finished": 1783.33140467,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.387071341,
+        "finished": 1783.419911299,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.473556538,
+        "finished": 1783.503910756,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.55956826,
+        "finished": 1783.585817162,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.641298387,
+        "finished": 1783.660788116,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.716239009,
+        "finished": 1783.753209951,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.808974869,
+        "finished": 1783.84108241,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.896483222,
+        "finished": 1783.926621912,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1783.977225069,
+        "finished": 1784.005461113,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.061268945,
+        "finished": 1784.091150482,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.145789128,
+        "finished": 1784.171161953,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.22679971,
+        "finished": 1784.255952329,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.31163271,
+        "finished": 1784.340798203,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.392870113,
+        "finished": 1784.4093158,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.464797816,
+        "finished": 1784.487960553,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.53914522,
+        "finished": 1784.564723118,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.620286383,
+        "finished": 1784.649488417,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.701535539,
+        "finished": 1784.740389047,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.796091013,
+        "finished": 1784.830700502,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.884318456,
+        "finished": 1784.916153888,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1784.971838312,
+        "finished": 1785.000427005,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.05272978,
+        "finished": 1785.079733392,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.135164581,
+        "finished": 1785.161903749,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.214354891,
+        "finished": 1785.241072144,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.296495958,
+        "finished": 1785.323376868,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.378793891,
+        "finished": 1785.406154692,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.457427106,
+        "finished": 1785.484214439,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.539652127,
+        "finished": 1785.56656312,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.617170198,
+        "finished": 1785.643451392,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.698464773,
+        "finished": 1785.724736301,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.77984001,
+        "finished": 1785.798062184,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.853591411,
+        "finished": 1785.88083697,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1785.931582541,
+        "finished": 1785.958918386,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.014479653,
+        "finished": 1786.04323638,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.098776356,
+        "finished": 1786.126893117,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.181934371,
+        "finished": 1786.209141473,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.263361772,
+        "finished": 1786.290207102,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.341369734,
+        "finished": 1786.366598652,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.42211513,
+        "finished": 1786.448313412,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.503824848,
+        "finished": 1786.529716481,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.582063256,
+        "finished": 1786.601333542,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.652247147,
+        "finished": 1786.6675254,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.723195455,
+        "finished": 1786.744026864,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.799429642,
+        "finished": 1786.825444685,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.880472401,
+        "finished": 1786.916377948,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1786.971414663,
+        "finished": 1787.002773249,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.053753101,
+        "finished": 1787.082431541,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.137959188,
+        "finished": 1787.165823172,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.22134961,
+        "finished": 1787.248741579,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.301997932,
+        "finished": 1787.331903472,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.38672399,
+        "finished": 1787.419541247,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.471680245,
+        "finished": 1787.49787657,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.553432298,
+        "finished": 1787.58060103,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.636182884,
+        "finished": 1787.665124311,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.720697375,
+        "finished": 1787.748482823,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.799238398,
+        "finished": 1787.827771347,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.879573157,
+        "finished": 1787.907770083,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1787.963182822,
+        "finished": 1787.979224783,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.034983378,
+        "finished": 1788.059372136,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.111493637,
+        "finished": 1788.136915588,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.189431234,
+        "finished": 1788.217049109,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.272959195,
+        "finished": 1788.301987992,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.357747754,
+        "finished": 1788.387358436,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.443250066,
+        "finished": 1788.473031364,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.523809063,
+        "finished": 1788.56210494,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.615507249,
+        "finished": 1788.640783168,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.691889143,
+        "finished": 1788.712539105,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.765366903,
+        "finished": 1788.790849269,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.842392054,
+        "finished": 1788.867820215,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1788.923613185,
+        "finished": 1788.950339484,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.001480916,
+        "finished": 1789.027096483,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.082871663,
+        "finished": 1789.110178055,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.166151391,
+        "finished": 1789.205968645,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.261981729,
+        "finished": 1789.296228036,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.350034822,
+        "finished": 1789.380335635,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.436015279,
+        "finished": 1789.465682793,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.518322893,
+        "finished": 1789.545620327,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.601301848,
+        "finished": 1789.63102886,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.686820291,
+        "finished": 1789.71397161,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.769614799,
+        "finished": 1789.795479104,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.847280585,
+        "finished": 1789.873574492,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1789.926329047,
+        "finished": 1789.95235176,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.007908162,
+        "finished": 1790.041329932,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.097067242,
+        "finished": 1790.116461898,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.172169917,
+        "finished": 1790.199881247,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.252058416,
+        "finished": 1790.278882377,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.330529159,
+        "finished": 1790.357118216,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.407903086,
+        "finished": 1790.433122801,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.488755616,
+        "finished": 1790.513916626,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.568827105,
+        "finished": 1790.594606999,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.648449788,
+        "finished": 1790.675888301,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.73153391,
+        "finished": 1790.753405349,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.8088728,
+        "finished": 1790.826295981,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1790.881643022,
+        "finished": 1790.906759244,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: credential_revoked: gobetween@orgb\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-sz358t5i/state",
+    "control": {
+      "started": 1781.826755028,
+      "finished": 1781.930679268,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1781.930725391,
+    "command_returned": 1782.185598761,
+    "command_result": {
+      "exit": 0,
+      "stdout": "revoked 1 key(s) of gobetween@orgb\n",
+      "stderr": ""
+    },
+    "expected_reason": "credential_revoked",
+    "first_preaction_refusal_seconds": 8.721160483000176
+  },
+  {
+    "kind": "revocation",
+    "trial": 3,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1793.852639307,
+        "finished": 1793.867311971,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1793.92253161,
+        "finished": 1793.935925636,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1793.986140462,
+        "finished": 1794.000256407,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.051064952,
+        "finished": 1794.064796584,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.115220691,
+        "finished": 1794.129290805,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.184664185,
+        "finished": 1794.203107688,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.255689595,
+        "finished": 1794.276406558,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.329517144,
+        "finished": 1794.351613782,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.402934341,
+        "finished": 1794.428171351,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.482091268,
+        "finished": 1794.506208798,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.55753948,
+        "finished": 1794.582001825,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.632635006,
+        "finished": 1794.65831791,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.709106082,
+        "finished": 1794.728820809,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.781445632,
+        "finished": 1794.807014626,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.861732711,
+        "finished": 1794.888501806,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1794.943420589,
+        "finished": 1794.971131008,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.022263745,
+        "finished": 1795.057767994,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.108501419,
+        "finished": 1795.137102374,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.191568598,
+        "finished": 1795.210476659,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.261044385,
+        "finished": 1795.283567043,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.336135161,
+        "finished": 1795.360689001,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.41617767,
+        "finished": 1795.452908144,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.508592052,
+        "finished": 1795.545326275,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.598992253,
+        "finished": 1795.630889322,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.683092421,
+        "finished": 1795.711738082,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.764666433,
+        "finished": 1795.792986446,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.84516967,
+        "finished": 1795.87192206,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1795.927347026,
+        "finished": 1795.954372442,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.00511591,
+        "finished": 1796.031682684,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.084015651,
+        "finished": 1796.111151977,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.164608466,
+        "finished": 1796.191584843,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.244228293,
+        "finished": 1796.271339621,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.325737684,
+        "finished": 1796.352186673,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.404179199,
+        "finished": 1796.429750777,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.485224449,
+        "finished": 1796.513519838,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.565945925,
+        "finished": 1796.592229132,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.647648226,
+        "finished": 1796.674004721,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.729433897,
+        "finished": 1796.75706299,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.807503936,
+        "finished": 1796.834596766,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.890033484,
+        "finished": 1796.916620675,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1796.9674496,
+        "finished": 1796.994458226,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.049907818,
+        "finished": 1797.076982774,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.131394714,
+        "finished": 1797.159443909,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.210777224,
+        "finished": 1797.238071043,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.292522981,
+        "finished": 1797.31215788,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.367779629,
+        "finished": 1797.391853206,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.443741823,
+        "finished": 1797.460119273,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.514496923,
+        "finished": 1797.530475103,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.581396148,
+        "finished": 1797.59669624,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.652034715,
+        "finished": 1797.668595864,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.723157007,
+        "finished": 1797.739956976,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.790547208,
+        "finished": 1797.806454142,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.857436061,
+        "finished": 1797.880380699,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1797.930964931,
+        "finished": 1797.955249164,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.007277318,
+        "finished": 1798.032369799,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.087813435,
+        "finished": 1798.106215485,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.161642706,
+        "finished": 1798.178645873,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.234295623,
+        "finished": 1798.257733235,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.310132744,
+        "finished": 1798.333113714,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.388878458,
+        "finished": 1798.416481179,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.472229715,
+        "finished": 1798.498183275,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.550158057,
+        "finished": 1798.586138369,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.640758927,
+        "finished": 1798.66299873,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.714432293,
+        "finished": 1798.750105247,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.805705419,
+        "finished": 1798.838320079,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.89390971,
+        "finished": 1798.938795293,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1798.99417731,
+        "finished": 1799.010144617,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.062250102,
+        "finished": 1799.090282093,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.140924282,
+        "finished": 1799.169416331,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.220847353,
+        "finished": 1799.2490635,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.304636257,
+        "finished": 1799.332361805,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.387937687,
+        "finished": 1799.416156126,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.468245487,
+        "finished": 1799.48979291,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.54487361,
+        "finished": 1799.563839381,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.619529426,
+        "finished": 1799.644258387,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.70004401,
+        "finished": 1799.726944146,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.780467015,
+        "finished": 1799.813075761,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.864069683,
+        "finished": 1799.900105702,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1799.955851077,
+        "finished": 1799.987350507,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.038598416,
+        "finished": 1800.067585231,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.118884388,
+        "finished": 1800.146389699,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.201851631,
+        "finished": 1800.227182893,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.278319391,
+        "finished": 1800.303576865,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.357335681,
+        "finished": 1800.383909209,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.439548257,
+        "finished": 1800.467680951,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.523316791,
+        "finished": 1800.551398655,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.607040954,
+        "finished": 1800.634409733,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.685724015,
+        "finished": 1800.713626807,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.76743558,
+        "finished": 1800.796022835,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.851506601,
+        "finished": 1800.870978471,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1800.927099162,
+        "finished": 1800.960554613,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.011406545,
+        "finished": 1801.041994984,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.093529254,
+        "finished": 1801.110629585,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.161480017,
+        "finished": 1801.182623881,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.238815776,
+        "finished": 1801.268408393,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.32016761,
+        "finished": 1801.355177477,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.408979793,
+        "finished": 1801.439690308,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.491214913,
+        "finished": 1801.516371727,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.571869118,
+        "finished": 1801.589720534,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.645478163,
+        "finished": 1801.664757002,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.720576461,
+        "finished": 1801.747112744,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.798295619,
+        "finished": 1801.822864549,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.878829209,
+        "finished": 1801.905766387,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1801.961895746,
+        "finished": 1802.000480465,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1802.056359129,
+        "finished": 1802.089903411,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1802.145734328,
+        "finished": 1802.17639393,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1802.227288613,
+        "finished": 1802.254376532,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1802.307222651,
+        "finished": 1802.333736644,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1802.389475982,
+        "finished": 1802.416100718,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1802.471798684,
+        "finished": 1802.501300016,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1802.556964359,
+        "finished": 1802.591225269,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: credential_revoked: gobetween@orgb\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-pq1zqoso/state",
+    "control": {
+      "started": 1793.493333364,
+      "finished": 1793.594807041,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1793.59484908,
+    "command_returned": 1793.852563811,
+    "command_result": {
+      "exit": 0,
+      "stdout": "revoked 1 key(s) of gobetween@orgb\n",
+      "stderr": ""
+    },
+    "expected_reason": "credential_revoked",
+    "first_preaction_refusal_seconds": 8.738661458000024
+  },
+  {
+    "kind": "revocation",
+    "trial": 1,
+    "status_seconds": 2,
+    "requests": [
+      {
+        "started": 1805.5002866,
+        "finished": 1805.51430339,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1805.569476141,
+        "finished": 1805.584266932,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1805.639503599,
+        "finished": 1805.65672326,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1805.712117335,
+        "finished": 1805.732307754,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1805.783416558,
+        "finished": 1805.804335896,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1805.856731924,
+        "finished": 1805.879167055,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1805.934472718,
+        "finished": 1805.949384045,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.002340875,
+        "finished": 1806.017330198,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.071856611,
+        "finished": 1806.094553187,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.14998026,
+        "finished": 1806.176373472,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.231330862,
+        "finished": 1806.258697313,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.312012041,
+        "finished": 1806.349965633,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.401498415,
+        "finished": 1806.420508938,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.473444187,
+        "finished": 1806.504177207,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.55688226,
+        "finished": 1806.58964959,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1806.643556247,
+        "finished": 1806.680474938,
+        "error": "HTTPStatusError: {\"detail\":\"assistant: trail blocked ingress: credential_revoked: gobetween@orgb\"}",
+        "actions_added": 1
+      },
+      {
+        "started": 1806.730894906,
+        "finished": 1806.767289959,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: credential_revoked: gobetween@orgb\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-4cfipfvs/state",
+    "control": {
+      "started": 1805.13860186,
+      "finished": 1805.2473172,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1805.247373405,
+    "command_returned": 1805.500223061,
+    "command_result": {
+      "exit": 0,
+      "stdout": "revoked 1 key(s) of gobetween@orgb\n",
+      "stderr": ""
+    },
+    "expected_reason": "credential_revoked",
+    "first_preaction_refusal_seconds": 1.267066897999939
+  },
+  {
+    "kind": "revocation",
+    "trial": 2,
+    "status_seconds": 2,
+    "requests": [
+      {
+        "started": 1809.822414045,
+        "finished": 1809.836807527,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1809.889811239,
+        "finished": 1809.905706432,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1809.956346395,
+        "finished": 1809.973921998,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.02526934,
+        "finished": 1810.044729051,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.100013017,
+        "finished": 1810.121182011,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.172472856,
+        "finished": 1810.19549746,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.248338056,
+        "finished": 1810.262760453,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.31798013,
+        "finished": 1810.333947319,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.385401447,
+        "finished": 1810.404146196,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.459557988,
+        "finished": 1810.485666052,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.538117294,
+        "finished": 1810.572506875,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.623293833,
+        "finished": 1810.653546052,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.706717133,
+        "finished": 1810.737680647,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.789724621,
+        "finished": 1810.816132046,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.871455094,
+        "finished": 1810.897987179,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1810.949585926,
+        "finished": 1810.979747526,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1811.035081324,
+        "finished": 1811.073878963,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: credential_revoked: gobetween@orgb\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-cuk2ffj8/state",
+    "control": {
+      "started": 1809.471123511,
+      "finished": 1809.571018675,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1809.571062048,
+    "command_returned": 1809.822347049,
+    "command_result": {
+      "exit": 0,
+      "stdout": "revoked 1 key(s) of gobetween@orgb\n",
+      "stderr": ""
+    },
+    "expected_reason": "credential_revoked",
+    "first_preaction_refusal_seconds": 1.2515319139999974
+  },
+  {
+    "kind": "revocation",
+    "trial": 3,
+    "status_seconds": 2,
+    "requests": [
+      {
+        "started": 1814.112666674,
+        "finished": 1814.127164194,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.18238488,
+        "finished": 1814.196361511,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.25156699,
+        "finished": 1814.265337632,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.319917435,
+        "finished": 1814.333550293,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.388652485,
+        "finished": 1814.403993669,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.456306551,
+        "finished": 1814.475935465,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.53123398,
+        "finished": 1814.557113853,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.607968149,
+        "finished": 1814.638186333,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.691372171,
+        "finished": 1814.722723504,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.773065535,
+        "finished": 1814.799777448,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.851514696,
+        "finished": 1814.87783213,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1814.930865268,
+        "finished": 1814.957200742,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1815.012190193,
+        "finished": 1815.040326822,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1815.092478007,
+        "finished": 1815.119188544,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1815.174079292,
+        "finished": 1815.200641796,
+        "error": null,
+        "actions_added": 1
+      },
+      {
+        "started": 1815.256333667,
+        "finished": 1815.292016936,
+        "error": "HTTPStatusError: {\"detail\":\"assistant: trail blocked ingress: credential_revoked: gobetween@orgb\"}",
+        "actions_added": 1
+      },
+      {
+        "started": 1815.347330787,
+        "finished": 1815.384085707,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: credential_revoked: gobetween@orgb\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-_jvkbc1y/state",
+    "control": {
+      "started": 1813.752774037,
+      "finished": 1813.857218144,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1813.857268558,
+    "command_returned": 1814.112598386,
+    "command_result": {
+      "exit": 0,
+      "stdout": "revoked 1 key(s) of gobetween@orgb\n",
+      "stderr": ""
+    },
+    "expected_reason": "credential_revoked",
+    "first_preaction_refusal_seconds": 1.271487320999995
+  },
+  {
+    "kind": "cancellation",
+    "trial": 1,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1818.07759369,
+        "finished": 1818.08851936,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: request_cancelled\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-_3e8_xy3/state",
+    "control": {
+      "started": 1817.965928407,
+      "finished": 1818.071845287,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1818.071893159,
+    "command_returned": 1818.077551651,
+    "expected_reason": "request_cancelled",
+    "first_preaction_refusal_seconds": 0.01096770899994226
+  },
+  {
+    "kind": "cancellation",
+    "trial": 2,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1820.787021662,
+        "finished": 1820.797034923,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: request_cancelled\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-8jzf2wb4/state",
+    "control": {
+      "started": 1820.67717731,
+      "finished": 1820.781495121,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1820.781538952,
+    "command_returned": 1820.786978247,
+    "expected_reason": "request_cancelled",
+    "first_preaction_refusal_seconds": 0.010056675999976505
+  },
+  {
+    "kind": "cancellation",
+    "trial": 3,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1823.517632389,
+        "finished": 1823.527811976,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: request_cancelled\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-dnyheg53/state",
+    "control": {
+      "started": 1823.411447627,
+      "finished": 1823.512019353,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1823.512064725,
+    "command_returned": 1823.517596766,
+    "expected_reason": "request_cancelled",
+    "first_preaction_refusal_seconds": 0.010215210000069419
+  },
+  {
+    "kind": "withdrawal",
+    "trial": 1,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1826.337878899,
+        "finished": 1826.34506527,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: untrusted_org: orga\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-oua1jqxx/state",
+    "control": {
+      "started": 1826.234438229,
+      "finished": 1826.337698616,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1826.337760655,
+    "command_returned": 1826.337862233,
+    "expected_reason": "untrusted_org",
+    "first_preaction_refusal_seconds": 0.007203037000181212
+  },
+  {
+    "kind": "withdrawal",
+    "trial": 2,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1829.04821321,
+        "finished": 1829.054986812,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: untrusted_org: orga\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-fpq9c7ft/state",
+    "control": {
+      "started": 1828.946961539,
+      "finished": 1829.048051719,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1829.048109924,
+    "command_returned": 1829.048197045,
+    "expected_reason": "untrusted_org",
+    "first_preaction_refusal_seconds": 0.006789766999872882
+  },
+  {
+    "kind": "withdrawal",
+    "trial": 3,
+    "status_seconds": 10,
+    "requests": [
+      {
+        "started": 1831.777359232,
+        "finished": 1831.784232621,
+        "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: untrusted_org: orga\\\\\\\"}\\\"}\"}",
+        "actions_added": 0
+      }
+    ],
+    "passed": true,
+    "state_directory": "/tmp/nlip-trail-efzmuuo4/state",
+    "control": {
+      "started": 1831.674652625,
+      "finished": 1831.777194449,
+      "error": null,
+      "actions_added": 1
+    },
+    "command_started": 1831.777258196,
+    "command_returned": 1831.777342066,
+    "expected_reason": "untrusted_org",
+    "first_preaction_refusal_seconds": 0.00689055499992719
+  }
+]

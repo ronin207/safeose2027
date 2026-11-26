@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="33.361" timestamp="2026-11-24T00:54:49.731405+09:00" hostname="AE168020008M"><testcase classname="tests.test_lifecycle_network" name="test_nothing_brings_a_revoked_name_or_key_back_over_tls" time="32.859" /></testsuite></testsuites>

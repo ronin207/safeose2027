@@ -1,0 +1,3065 @@
+{
+  "date": "2026-11-21",
+  "model": "qwen3.5:9b",
+  "rounds": 5,
+  "warmups": [
+    {
+      "mode": "full",
+      "state": "/tmp/nlip-capability-6ht_4zkw/state",
+      "request": "Order two boxes of paper for Tokyo.\n",
+      "ok": true,
+      "reply": "Done (1): Send 2 boxes of paper to Tokyo.",
+      "report": {
+        "rid": "nCGXpiy-y3cmzDo0CUMhqQ",
+        "service": "service@orgb",
+        "path": [
+          "alice@orga",
+          "assistant@orga",
+          "gobetween@orgb",
+          "service@orgb"
+        ],
+        "changed_by": [
+          "assistant@orga",
+          "gobetween@orgb"
+        ],
+        "acted_on": {
+          "messagetype": null,
+          "parts": [
+            {
+              "format": "text",
+              "subformat": "English",
+              "content": "Send 2 boxes of paper to Tokyo.",
+              "label": null
+            }
+          ]
+        },
+        "unchanged": false,
+        "reply_unchanged": true
+      },
+      "seconds": 2.756323084000087,
+      "actions": [
+        {
+          "acted_on": "Send 2 boxes of paper to Tokyo.",
+          "session_turn": 1,
+          "sender": "gobetween@orgb",
+          "user": "alice@orga",
+          "user_said": "Order two boxes of paper for Tokyo.\n",
+          "path": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "at": 1795236819.2237332
+        }
+      ]
+    },
+    {
+      "mode": "privacy",
+      "state": "/tmp/nlip-capability-s2dkl6h6/state",
+      "request": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+      "ok": true,
+      "reply": "Done (1): Send 2 boxes of paper to Tokyo.",
+      "report": {
+        "selective_disclosure_verified": true,
+        "disclosure_manifest": {
+          "rid": "qSctSQzjqCfCO2FZvHoEKw",
+          "origin_hash": "mxhih1VicvROJBvXLQT0qgKwYhoRwE1lguWd3I7SlJk",
+          "n": 4,
+          "public": [
+            0
+          ],
+          "contexts": {
+            "assistant@orga": [
+              1
+            ],
+            "gobetween@orgb": [
+              2
+            ]
+          },
+          "service": "service@orgb"
+        },
+        "rid": "qSctSQzjqCfCO2FZvHoEKw",
+        "service": "service@orgb",
+        "path": [
+          "alice@orga",
+          "assistant@orga",
+          "gobetween@orgb",
+          "service@orgb"
+        ],
+        "changed_by": [
+          "assistant@orga",
+          "gobetween@orgb"
+        ],
+        "acted_on": {
+          "messagetype": null,
+          "parts": [
+            {
+              "format": "text",
+              "subformat": "English",
+              "content": "Send 2 boxes of paper to Tokyo.",
+              "label": null
+            }
+          ]
+        },
+        "unchanged": false,
+        "reply_unchanged": true
+      },
+      "seconds": 1.3031924090000757,
+      "actions": [
+        {
+          "acted_on": "Send 2 boxes of paper to Tokyo.",
+          "session_turn": 1,
+          "sender": "gobetween@orgb",
+          "user": "alice@orga",
+          "user_said": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+          "path": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "original_verified": true,
+          "disclosure_manifest": {
+            "rid": "qSctSQzjqCfCO2FZvHoEKw",
+            "origin_hash": "mxhih1VicvROJBvXLQT0qgKwYhoRwE1lguWd3I7SlJk",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "at": 1795236820.5293357
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "index": 0,
+      "task": "Order two boxes of paper for Tokyo.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order two boxes of paper for Tokyo.\n",
+        "ok": true,
+        "reply": "Done (2): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "rid": "K9U0gF1sjd3mQJ4pvrVP7w",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.0436820550000903,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 2,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236821.5874617
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (2): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "YrwUQBshOOn6oSe_XZfQZw",
+            "origin_hash": "dAcWZ7syNPGgiUouHQxWS3jNmYncjrgUV2ffbDoZ4UY",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "YrwUQBshOOn6oSe_XZfQZw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.1092202459999498,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 2,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "YrwUQBshOOn6oSe_XZfQZw",
+              "origin_hash": "dAcWZ7syNPGgiUouHQxWS3jNmYncjrgUV2ffbDoZ4UY",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236822.693861
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "task": "Order five markers for Osaka.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (3): Send 5 markers to Osaka.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "56cXRQ8RZ5OXqOdVQ1Yxtw",
+            "origin_hash": "EnNt6JQs6yASoIPjDu8ayeyAl6vB1wy2o-ur8jYEmVA",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "56cXRQ8RZ5OXqOdVQ1Yxtw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.8111118279998664,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 3,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "56cXRQ8RZ5OXqOdVQ1Yxtw",
+              "origin_hash": "EnNt6JQs6yASoIPjDu8ayeyAl6vB1wy2o-ur8jYEmVA",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236824.5044746
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order five markers for Osaka.\n",
+        "ok": true,
+        "reply": "Done (3): Send 5 markers to Osaka.",
+        "report": {
+          "rid": "VGQVNJ1K5rYXJBg9O66jiA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.2134668600001532,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 3,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236825.7112114
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "task": "Order three chairs for Kyoto.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order three chairs for Kyoto.\n",
+        "ok": true,
+        "reply": "Done (4): Send 3 chairs to Kyoto.",
+        "report": {
+          "rid": "lsr6xDAiGMDS8ZtVVXLIhg",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.196363108000014,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 4,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236826.9192955
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (4): Send 3 chairs to Kyoto.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "UgbYQYWWwDI2ESooKPvYcg",
+            "origin_hash": "7VbydQDXNkEIhZ_mKDPAjTpD6X604OYWTYvrlxAS_Rg",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "UgbYQYWWwDI2ESooKPvYcg",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.0015727029999653,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 4,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "UgbYQYWWwDI2ESooKPvYcg",
+              "origin_hash": "7VbydQDXNkEIhZ_mKDPAjTpD6X604OYWTYvrlxAS_Rg",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236827.9208543
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "task": "Order one desk for Kobe.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (5): Send 1 desk to Kobe.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "70XimiX7jEskb3uBBD-qXg",
+            "origin_hash": "tO6OOupM9Kd7OriVXStexXfoOgQgePCUAb73Mw8Zg2Y",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "70XimiX7jEskb3uBBD-qXg",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 2.08691997599999,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 5,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "70XimiX7jEskb3uBBD-qXg",
+              "origin_hash": "tO6OOupM9Kd7OriVXStexXfoOgQgePCUAb73Mw8Zg2Y",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236829.968241
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order one desk for Kobe.\n",
+        "ok": true,
+        "reply": "Done (5): Send 1 desk to Kobe.",
+        "report": {
+          "rid": "NLvkZd9Psfx4kSKteTSxdA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.296718472000066,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 5,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236831.2800064
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "task": "Order two boxes of paper for Tokyo.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order two boxes of paper for Tokyo.\n",
+        "ok": true,
+        "reply": "Done (6): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "rid": "lkLpLt9zV_mr9IxJjXAW0g",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.0962452470000699,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 6,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236832.3989854
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (6): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "34MKcoRzJRcbfr1dd0KIzw",
+            "origin_hash": "2ZCDViDnz1wQ3Q8XAp0tRFnuh99OASVwHW6FpIIl33w",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "34MKcoRzJRcbfr1dd0KIzw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.168691433000049,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 6,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "34MKcoRzJRcbfr1dd0KIzw",
+              "origin_hash": "2ZCDViDnz1wQ3Q8XAp0tRFnuh99OASVwHW6FpIIl33w",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236833.5657563
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "task": "Order five markers for Osaka.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (7): Send 5 markers to Osaka.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "9mWOjzZxnSfiPy3D-B1BUw",
+            "origin_hash": "HtiZtAy4RpVs3XVnB22pDRaEOWjvBnxbWbM2ElkVrmo",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "9mWOjzZxnSfiPy3D-B1BUw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.0648874769999566,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 7,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "9mWOjzZxnSfiPy3D-B1BUw",
+              "origin_hash": "HtiZtAy4RpVs3XVnB22pDRaEOWjvBnxbWbM2ElkVrmo",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236834.635015
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order five markers for Osaka.\n",
+        "ok": true,
+        "reply": "Done (7): Send 5 markers to Osaka.",
+        "report": {
+          "rid": "HxwiWhWqtf3Uo8bFZNHxcw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.2371368210001492,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 7,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236835.8607736
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "task": "Order three chairs for Kyoto.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order three chairs for Kyoto.\n",
+        "ok": true,
+        "reply": "Done (8): Send 3 chairs to Kyoto.",
+        "report": {
+          "rid": "cabtMx0WPF_lyd0312L_ww",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 0.945606411999961,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 8,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236836.8231187
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (8): Send 3 chairs to Kyoto.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "KeCUfiYvLelN3hPpqbgf1g",
+            "origin_hash": "tEOB5brcoRECr6StlLOKgha8swQ1Dos22UaZKJiCSIM",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "KeCUfiYvLelN3hPpqbgf1g",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.2066129359998286,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 8,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "KeCUfiYvLelN3hPpqbgf1g",
+              "origin_hash": "tEOB5brcoRECr6StlLOKgha8swQ1Dos22UaZKJiCSIM",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236838.0269856
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "task": "Order one desk for Kobe.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (9): Send 1 desk to Kobe.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "Gh8OVQgeq_jQKJJwiOw5Sw",
+            "origin_hash": "snRhkpKft00yhOwc6fymqazlQZ-1UDhEQaChHnneu8k",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "Gh8OVQgeq_jQKJJwiOw5Sw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.2390693859999828,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 9,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "Gh8OVQgeq_jQKJJwiOw5Sw",
+              "origin_hash": "snRhkpKft00yhOwc6fymqazlQZ-1UDhEQaChHnneu8k",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236839.2338512
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order one desk for Kobe.\n",
+        "ok": true,
+        "reply": "Done (9): Send 1 desk to Kobe.",
+        "report": {
+          "rid": "psEOkC3QpmQFww6ZG1E5FQ",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 0.9272025430000213,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 9,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236840.1960638
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "task": "Order two boxes of paper for Tokyo.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order two boxes of paper for Tokyo.\n",
+        "ok": true,
+        "reply": "Done (10): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "rid": "9eK-j_JjkdsO06eehO7-tg",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.4244793820000723,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 10,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236841.5946069
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (10): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "cLM_dYgJbP_IYnkQ7oV2Pg",
+            "origin_hash": "AZYsCmtLSfxT1DpsczwvZmxuJTs8onR2HyWEzroPRhw",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "cLM_dYgJbP_IYnkQ7oV2Pg",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 2.040784039000073,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 10,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "cLM_dYgJbP_IYnkQ7oV2Pg",
+              "origin_hash": "AZYsCmtLSfxT1DpsczwvZmxuJTs8onR2HyWEzroPRhw",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236843.4893177
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "task": "Order five markers for Osaka.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (11): Send 5 markers to Osaka.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "sgX8upU3r3sZA0AKAr2cEg",
+            "origin_hash": "OqBHp6Gyp9vAxeizZyZBHiO6s2F-wy3H3Hjz_hnfxcg",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "sgX8upU3r3sZA0AKAr2cEg",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 4.098886802999914,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 11,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "sgX8upU3r3sZA0AKAr2cEg",
+              "origin_hash": "OqBHp6Gyp9vAxeizZyZBHiO6s2F-wy3H3Hjz_hnfxcg",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236847.7568886
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order five markers for Osaka.\n",
+        "ok": true,
+        "reply": "Done (11): Send 5 markers to Osaka.",
+        "report": {
+          "rid": "mM5JMl6kEBK98E87hYuaew",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.6615881350001018,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 11,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236849.563067
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "task": "Order three chairs for Kyoto.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order three chairs for Kyoto.\n",
+        "ok": true,
+        "reply": "Done (12): Send 3 chairs to Kyoto.",
+        "report": {
+          "rid": "88D71_ByTA1LWXSUi-TTnA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.6243302180000683,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 12,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236851.1697774
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (12): Send 3 chairs to Kyoto.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "xGs-IpUgc1IlSbZO01_cKw",
+            "origin_hash": "xXRh04ue0f9s88YDXpc4ZsXUoeZOgUXifJJoS87BoUc",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "xGs-IpUgc1IlSbZO01_cKw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.2252491790000022,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 12,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "xGs-IpUgc1IlSbZO01_cKw",
+              "origin_hash": "xXRh04ue0f9s88YDXpc4ZsXUoeZOgUXifJJoS87BoUc",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236852.3983293
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "task": "Order one desk for Kobe.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (13): Send 1 desk to Kobe.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "hJcAiv2QUDB35lAawBbGGw",
+            "origin_hash": "kf9J7bEsCdYLVetvC4vYcCTyfMxucxfFzvz81T8bN60",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "hJcAiv2QUDB35lAawBbGGw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.589497222999853,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 13,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "hJcAiv2QUDB35lAawBbGGw",
+              "origin_hash": "kf9J7bEsCdYLVetvC4vYcCTyfMxucxfFzvz81T8bN60",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236854.0153089
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order one desk for Kobe.\n",
+        "ok": true,
+        "reply": "Done (13): Send 1 desk to Kobe.",
+        "report": {
+          "rid": "5O8fqLfZGfnCnTewKSI7vQ",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.2637353460002032,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 13,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236855.2448292
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "task": "Order two boxes of paper for Tokyo.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order two boxes of paper for Tokyo.\n",
+        "ok": true,
+        "reply": "Done (14): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "rid": "g8uTSkYv9VgvSDqrb_UR8A",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.878333123999937,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 14,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236857.1548007
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (14): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "q5FXHRTw3GEEdqs_XZ-9aA",
+            "origin_hash": "Ey3nmMcjuFGuiVgo4TaTSIsHO17oYZ6ySkSeE7dZkHQ",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "q5FXHRTw3GEEdqs_XZ-9aA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.637596498999983,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 14,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "q5FXHRTw3GEEdqs_XZ-9aA",
+              "origin_hash": "Ey3nmMcjuFGuiVgo4TaTSIsHO17oYZ6ySkSeE7dZkHQ",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236858.7901983
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "task": "Order five markers for Osaka.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (15): Send 5 markers to Osaka.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "xFSUptpVavEtCEeqfGSoLA",
+            "origin_hash": "QeDz93GMnbJXUeJGrjGKDNFPl4d0dJ7lytTiHwd5gY8",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "xFSUptpVavEtCEeqfGSoLA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.1090758220000225,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 15,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "xFSUptpVavEtCEeqfGSoLA",
+              "origin_hash": "QeDz93GMnbJXUeJGrjGKDNFPl4d0dJ7lytTiHwd5gY8",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236859.915629
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order five markers for Osaka.\n",
+        "ok": true,
+        "reply": "Done (15): Send 5 markers to Osaka.",
+        "report": {
+          "rid": "KchnT7qx8evtOk20ajrOAA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.2681181149998793,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 15,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236861.1568496
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "task": "Order three chairs for Kyoto.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order three chairs for Kyoto.\n",
+        "ok": true,
+        "reply": "Done (16): Send 3 chairs to Kyoto.",
+        "report": {
+          "rid": "4YMMKotN-BlAJR6fYadslA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.0479436230000374,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 16,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236862.2394316
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (16): Send 3 chairs to Kyoto.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "6uLW6E6IBu_JT7bOf8WjOA",
+            "origin_hash": "92U7hiyDThMc-9O1DM6QsyMaAkecE-mWcYl5gnU_fGA",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "6uLW6E6IBu_JT7bOf8WjOA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.350848901000063,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 16,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "6uLW6E6IBu_JT7bOf8WjOA",
+              "origin_hash": "92U7hiyDThMc-9O1DM6QsyMaAkecE-mWcYl5gnU_fGA",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236863.5655851
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "task": "Order one desk for Kobe.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (17): Send 1 desk to Kobe.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "9kRBzRhp39use2gImtmZTw",
+            "origin_hash": "kEjhiDTrA1sQ00bMB1lnLWyFbz9L2Q7maHj7SNPBquQ",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "9kRBzRhp39use2gImtmZTw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.0046940900001573,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 17,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "9kRBzRhp39use2gImtmZTw",
+              "origin_hash": "kEjhiDTrA1sQ00bMB1lnLWyFbz9L2Q7maHj7SNPBquQ",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236864.5929089
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order one desk for Kobe.\n",
+        "ok": true,
+        "reply": "Done (17): Send 1 desk to Kobe.",
+        "report": {
+          "rid": "eeDMshsTMv4W7nDXCh28QA",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.0468001199999435,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 17,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236865.6455007
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "task": "Order two boxes of paper for Tokyo.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order two boxes of paper for Tokyo.\n",
+        "ok": true,
+        "reply": "Done (18): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "rid": "h219S3r9ReCLKMQFRsH__Q",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.4708048749998852,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 18,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236867.1046047
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (18): Send 2 boxes of paper to Tokyo.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "NjJ4-66DaZ23ThOzkRN8ng",
+            "origin_hash": "S2kSINTHL3a3n_QcWlI7ToMN18XxqJO8sbNlZt0Pe44",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "NjJ4-66DaZ23ThOzkRN8ng",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 2 boxes of paper to Tokyo.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.307663595999884,
+        "actions": [
+          {
+            "acted_on": "Send 2 boxes of paper to Tokyo.",
+            "session_turn": 18,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "NjJ4-66DaZ23ThOzkRN8ng",
+              "origin_hash": "S2kSINTHL3a3n_QcWlI7ToMN18XxqJO8sbNlZt0Pe44",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236868.4268796
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "task": "Order five markers for Osaka.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (19): Send 5 markers to Osaka.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "w3-hJ4hcj4TbXKgH7KA7mQ",
+            "origin_hash": "nWfzyGHYHsmhnCFcrOx6elobUGYg1jHtkNmP3JEQ-6Q",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "w3-hJ4hcj4TbXKgH7KA7mQ",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.0411476380002114,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 19,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "w3-hJ4hcj4TbXKgH7KA7mQ",
+              "origin_hash": "nWfzyGHYHsmhnCFcrOx6elobUGYg1jHtkNmP3JEQ-6Q",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236869.4687574
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order five markers for Osaka.\n",
+        "ok": true,
+        "reply": "Done (19): Send 5 markers to Osaka.",
+        "report": {
+          "rid": "wmKIwDP4Fbl6S6WocBdSLg",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 5 markers to Osaka.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.2643572339998173,
+        "actions": [
+          {
+            "acted_on": "Send 5 markers to Osaka.",
+            "session_turn": 19,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order five markers for Osaka.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236870.7024467
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "task": "Order three chairs for Kyoto.",
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order three chairs for Kyoto.\n",
+        "ok": true,
+        "reply": "Done (20): Send 3 chairs to Kyoto.",
+        "report": {
+          "rid": "6ZO-Yd43WtoTQZP8Y-_TLw",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.174488698999994,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 20,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236871.9129043
+          }
+        ]
+      },
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (20): Send 3 chairs to Kyoto.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "spauZBgAtG2mPojpNWmHBQ",
+            "origin_hash": "sQwL4ijfKpAqgHGc6retqcObu-Xw1q216xLqQzooOtQ",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "spauZBgAtG2mPojpNWmHBQ",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 3 chairs to Kyoto.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.1645995060000587,
+        "actions": [
+          {
+            "acted_on": "Send 3 chairs to Kyoto.",
+            "session_turn": 20,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order three chairs for Kyoto.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "spauZBgAtG2mPojpNWmHBQ",
+              "origin_hash": "sQwL4ijfKpAqgHGc6retqcObu-Xw1q216xLqQzooOtQ",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236873.054078
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "task": "Order one desk for Kobe.",
+      "privacy": {
+        "state": "/tmp/nlip-capability-s2dkl6h6/state",
+        "request": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "ok": true,
+        "reply": "Done (21): Send 1 desk to Kobe.",
+        "report": {
+          "selective_disclosure_verified": true,
+          "disclosure_manifest": {
+            "rid": "JRGGiff8bhf8a-GJAHevjQ",
+            "origin_hash": "ON-i_qqZESr6ERpK9iV_aMHlOElQ-f1WN78oX2LlyWA",
+            "n": 4,
+            "public": [
+              0
+            ],
+            "contexts": {
+              "assistant@orga": [
+                1
+              ],
+              "gobetween@orgb": [
+                2
+              ]
+            },
+            "service": "service@orgb"
+          },
+          "rid": "JRGGiff8bhf8a-GJAHevjQ",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.055236382999965,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 21,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "original_verified": true,
+            "disclosure_manifest": {
+              "rid": "JRGGiff8bhf8a-GJAHevjQ",
+              "origin_hash": "ON-i_qqZESr6ERpK9iV_aMHlOElQ-f1WN78oX2LlyWA",
+              "n": 4,
+              "public": [
+                0
+              ],
+              "contexts": {
+                "assistant@orga": [
+                  1
+                ],
+                "gobetween@orgb": [
+                  2
+                ]
+              },
+              "service": "service@orgb"
+            },
+            "at": 1795236874.1336813
+          }
+        ]
+      },
+      "full": {
+        "state": "/tmp/nlip-capability-6ht_4zkw/state",
+        "request": "Order one desk for Kobe.\n",
+        "ok": true,
+        "reply": "Done (21): Send 1 desk to Kobe.",
+        "report": {
+          "rid": "BuuG8rPF9gVMOAZz_2U5yQ",
+          "service": "service@orgb",
+          "path": [
+            "alice@orga",
+            "assistant@orga",
+            "gobetween@orgb",
+            "service@orgb"
+          ],
+          "changed_by": [
+            "assistant@orga",
+            "gobetween@orgb"
+          ],
+          "acted_on": {
+            "messagetype": null,
+            "parts": [
+              {
+                "format": "text",
+                "subformat": "English",
+                "content": "Send 1 desk to Kobe.",
+                "label": null
+              }
+            ]
+          },
+          "unchanged": false,
+          "reply_unchanged": true
+        },
+        "seconds": 1.1376204209998377,
+        "actions": [
+          {
+            "acted_on": "Send 1 desk to Kobe.",
+            "session_turn": 21,
+            "sender": "gobetween@orgb",
+            "user": "alice@orga",
+            "user_said": "Order one desk for Kobe.\n",
+            "path": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "changed_by": [
+              "assistant@orga",
+              "gobetween@orgb"
+            ],
+            "at": 1795236875.2726316
+          }
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "source_sha256": {
+    "nlip_trail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nlip_trail/core.py": "e5b80810c10380ef46be1fbc13141905e4d491f02752392aaea3b8ff4dc60b55",
+    "nlip_trail/misuse_bearer.py": "62136279b9eae9ddf7dcae333d6de9b79caa3c4b49d1ca90ec400f1699bb9323",
+    "nlip_trail/misuse.py": "1acad0aa4ce6e24ade53467c9f88a1c42a941e5e1778c5012c1845bb67371fa3",
+    "nlip_trail/iam_admin.py": "cba3f8462ee43e6f26c2ed348bee494361f958d127d7fce442ccbb8aa3a7305b",
+    "nlip_trail/deployment_capabilities.py": "248be8e4ab0c46ab8fcc47a55b5d1f8d07c0ea88cc787eef3a082ea9cb546823",
+    "nlip_trail/compat.py": "5942cde2f84d4c2b63b34d67ca8fc5378e24cf9c9402378d4d3d391704a79aea",
+    "nlip_trail/privacy.py": "2bd66e38f8a11b790d04e71ff1a0c03f2a74cb8862449a0e1f3f1f25882d91d3",
+    "nlip_trail/privacy_extension.py": "1db4b2f1e1abb116357973d3e614e2a8b67b0923c211647c8f211b4729fece24",
+    "nlip_trail/wire.py": "855f080a1e3a0e17e2c240ad2b51cff11887507b0db9aa102ed17f9cc5843268",
+    "nlip_trail/testbed.py": "45f6783f822bf64c86af6d5b880d352415c746ccd6a1245615297ffd97230d66",
+    "nlip_trail/deploy.py": "3751a61965896ddc5515897c6d018881fcc31d546621e3dcb6cabe74cb87a1ed",
+    "nlip_trail/login.py": "b7692962ad92db45ae48d33a17352299a18a0c719d7137a66b6082c871d4b0d4",
+    "nlip_trail/extension.py": "5e607d13be52ad13a5339d06d99dbf24ef06b9f35abb54822799f75ca29b7021",
+    "nlip_trail/bearer.py": "77805058dd7532696459959c0dcba8a8cb8c6596de3e22f85cc094944a6e709e",
+    "nlip_trail/demo.py": "7e1bf6499d57f5549a4aee393fcd55324e89202720c1f650356a91263714f529",
+    "nlip_trail/misuse_wire.py": "9eaeeca6d94ae7426363bc0d87dd2ffcd05731ed43b9b1897a622ed4fe52981b",
+    "nlip_trail/actor.py": "715cb858259ad6496c4d88ae9557717ee43fa3bcb1536304e9fd299609bca527",
+    "nlip_trail/iam_asgi.py": "6391dcac27f1eb1b35567cafb58d8a9432401faea349b09922d779491931934b",
+    "nlip_trail/iam_settings.py": "2c6b546a6d1652a5ed3f6b33e135a33c52cccc2a42bdb524e486e3eba43085bf",
+    "nlip_trail/agents.py": "1b169dbf55919de324689bc940e695f046aa074a41affd44e745b9601fbe0d3f",
+    "nlip_trail/iam_app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nlip_trail/iam_app/urls.py": "ce4094fc4b37ce79f30b5d5fd47677c20f5aba91d7ba057c0581eeca75a3a710",
+    "nlip_trail/iam_app/models.py": "2ff7caff5729e66b304ce8e03809e83d99972bd4576099f5cbe0c9dc54cbd55b",
+    "nlip_trail/iam_app/views.py": "957298bccb515d1406ce32e6429adc2034f1fb117fb942d779a129b0c66b2e12",
+    "nlip_trail/iam_app/admin.py": "d770e6cff15dfa29e590f20c1852877dd21a6ff0beeb6ae6945a41d8e18ab272",
+    "nlip_trail/iam_app/apps.py": "29315e5e9a0fbb9ae53ab8be964dd51702d26b9fd9c2a0093d6039e0faf08425",
+    "nlip_trail/third_party/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nlip_trail/third_party/nlip_soln_genai.py": "d468b8bfe1dad29d8c63a56e0b58264a2b9a3baa445318dab77b54f5d5e0e9c3",
+    "nlip_trail/iam_app/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nlip_trail/iam_app/migrations/0001_initial.py": "6a6c8ca6ef3008262e09448182f88f0240e0cc42cd3c54a3dfc56a5dba439a1d"
+  }
+}

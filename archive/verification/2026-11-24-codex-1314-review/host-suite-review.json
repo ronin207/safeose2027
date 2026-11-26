@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "counts": {
+    "tests": 813,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "seconds": 541.99,
+  "source_files": 130,
+  "changed": []
+}

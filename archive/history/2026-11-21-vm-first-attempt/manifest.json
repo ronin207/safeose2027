@@ -1,0 +1,16 @@
+{
+  "outcome": "Environment guard failed before project setup: findmnt returned success without listing matching mounts. No tests were run in this attempt and no fresh-machine success is claimed. The next guard reads /proc/mounts directly.",
+  "sha256": {
+    "vm-work-directory.txt": "2ac867d9fe29545b27b4cba5a28579d8790c954c7a888048dd4714fc2cec9a49",
+    "vm-config-note.txt": "49faf238165f89b716c4989a23cc1b31d5effb5a6ef3a830ce0c40a70ee43708",
+    "vm-toolchain.json": "4fe8f648107b1d5c9ebc2fd6a2fcae7488fa0e844941c4a8cd10d95159bb7835",
+    "vm-start.log": "3f676c098cc388517e70b5f397ad10f237cbc7856f9d3fa06248b6340852d3fa",
+    "vm-stop.log": "d8d9e2b1a92d7537195fbc3a73bb8a153046f7f90d8735758ba75e814de57b91",
+    "vm-environment.log": "da4ef88088aac56695bd9288097d1fe64fbe83e00b37a01791eeafd79b7bad60",
+    "vm-used.yaml": "c78b8962e23d0623f30f5cde9ca5a625fe2b3f7a59444ee6bd47e7057deec362",
+    "vm-source.json": "50f3616612b54fcde2a19116fd0b8f48f27da4b80edecdb5d2918de5b49214a6",
+    "fresh-vm-driver.log": "711acd473b65a80ceb9693427a4d28db4c0e63a56af1727e479851c2429f0f5b",
+    "fresh_vm.md": "1ef97d4eebf714b36751d0b20d231044269eca8c5199756c4308c48cc51e31d2",
+    "fresh_vm_check.sh": "5010135df6887190d1862aaab40a3352729ea5d5f53431fa39b1fbd1520636e8"
+  }
+}

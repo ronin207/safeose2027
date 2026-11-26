@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-24 JST",
+  "protected_report_and_spec_files_unchanged": 21,
+  "historical_engineering_requirement_records_unchanged": 35,
+  "specification_hashes_unchanged": true,
+  "submission_requirements": {
+    "S.report": "pending",
+    "S.repository": "pending"
+  },
+  "gate_implementation_changed": false,
+  "engineering_gate_exit": 1,
+  "third_plan_pins_still_valid": true,
+  "gate_does_not_assess_submission_list": true,
+  "readme_command_syntax": [
+    {
+      "block": 1,
+      "bash_n_exit": 0,
+      "executed": false
+    },
+    {
+      "block": 2,
+      "bash_n_exit": 0,
+      "executed": false
+    },
+    {
+      "block": 3,
+      "bash_n_exit": 0,
+      "executed": false
+    }
+  ],
+  "evaluation_or_model_runs": 0,
+  "tests_run": 0,
+  "report_builds": 0,
+  "licence_commit_publication_actions": 0,
+  "changed_or_added_documents_sha256": {
+    "README.md": "8256900b10b3adfe0e889045d56ab2f51799c0b2055c0c5e9f31fed8ac8401fa",
+    "STATE.md": "e1d90ff6639316fb4465ec27584b126da5e60f654901def4e3213f899b3de144",
+    "docs/completion.json": "3fd6aaa1c28ccc5bf1f532ba6135a7b80049a159b2e1ba5e8d010acc32b59ff5",
+    "docs/evidence-ledger.md": "ddf5e9a8f89036c98b40aaf4f30eeca707f5c1c5c7a8137c43798213b43645e7",
+    "docs/codex-report-review-2026-11-24.md": "d00be91c72226955432d5524254143b1030973017f9d2cc4b117d27baf386c3d",
+    "docs/report-source-metadata-2026-11-24.md": "8ef308d8249ebbc8a2fb751bc91dfacd151dd731f1bae44d575a8ee16a6a110e"
+  }
+}

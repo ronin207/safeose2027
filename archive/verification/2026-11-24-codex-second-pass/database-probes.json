@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "check": "HTTP credential valid",
+      "actual": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "check": "HTTP credential valid body",
+      "actual": "xXS8XWvWKl7gN0Y5K50TBLRUIN7C4eibyMZThu_HGSk",
+      "expected": "xXS8XWvWKl7gN0Y5K50TBLRUIN7C4eibyMZThu_HGSk",
+      "passed": true
+    },
+    {
+      "check": "HTTP credential unknown",
+      "actual": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "check": "HTTP credential unknown body",
+      "actual": "no_credential",
+      "expected": "no_credential",
+      "passed": true
+    },
+    {
+      "check": "HTTP credential wrong-name",
+      "actual": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "check": "HTTP credential wrong-name body",
+      "actual": "no_credential",
+      "expected": "no_credential",
+      "passed": true
+    },
+    {
+      "check": "HTTP credential questions leave database unchanged",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "check": "HTTP revoked credential",
+      "actual": "credential_revoked",
+      "expected": "credential_revoked",
+      "passed": true
+    },
+    {
+      "check": "direct ORM resurrection",
+      "actual": "IntegrityError",
+      "expected": "IntegrityError",
+      "passed": true
+    },
+    {
+      "check": "iam_admin enrol resurrection",
+      "actual": "IntegrityError",
+      "expected": "IntegrityError",
+      "passed": true
+    },
+    {
+      "check": "admin page GET",
+      "actual": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "check": "admin excludes editable good field",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "check": "admin crafted good POST status",
+      "actual": 302,
+      "expected": 302,
+      "passed": true
+    },
+    {
+      "check": "all three paths leave revoked key revoked",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "check": "database expiry -0.001 None",
+      "actual": "already_enrolled",
+      "expected": "already_enrolled",
+      "passed": true
+    },
+    {
+      "check": "database expiry 0 None",
+      "actual": "accepted",
+      "expected": "accepted",
+      "passed": true
+    },
+    {
+      "check": "database expired reason",
+      "actual": "expired",
+      "expected": "expired",
+      "passed": true
+    },
+    {
+      "check": "database expiry 0 before",
+      "actual": "recovery_required",
+      "expected": "recovery_required",
+      "passed": true
+    },
+    {
+      "check": "database expiry 1 after",
+      "actual": "recovery_required",
+      "expected": "recovery_required",
+      "passed": true
+    }
+  ],
+  "database": "/private/tmp/safeose-codex-db-oyza850z/db.sqlite3"
+}

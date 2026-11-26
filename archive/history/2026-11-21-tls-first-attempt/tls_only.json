@@ -1,0 +1,118 @@
+{
+ "date": "2026-11-21",
+ "python": "3.12.15",
+ "rows": [
+  {
+   "case": "-",
+   "attacker": "wire",
+   "what": "The relay passes Alice's request to the assistant unchanged",
+   "detail": "request completed; the relay saw 2043 bytes going and 2874 coming back; the request text is not in them",
+   "actions_added": 1,
+   "outcome": "acted on"
+  },
+  {
+   "case": "-",
+   "attacker": "wire",
+   "what": "The relay changes one byte of the encrypted request",
+   "detail": "request failed (RemoteProtocolError); byte changed: yes",
+   "actions_added": 0,
+   "outcome": "not acted on"
+  },
+  {
+   "case": "-",
+   "attacker": "wire",
+   "what": "The relay answers Alice's app with a certificate it made itself",
+   "detail": "request failed (ConnectError)",
+   "actions_added": 0,
+   "outcome": "not acted on"
+  },
+  {
+   "case": "6",
+   "attacker": "wire",
+   "what": "The relay sends the recorded encrypted bytes of Alice's first request to the assistant again",
+   "detail": "0 bytes came back before the server closed",
+   "actions_added": 0,
+   "outcome": "not acted on"
+  },
+  {
+   "case": "7",
+   "attacker": "wire",
+   "what": "The relay sends those recorded bytes to a different agent, the go-between",
+   "detail": "0 bytes came back before the server closed",
+   "actions_added": 0,
+   "outcome": "not acted on"
+  },
+  {
+   "case": "7",
+   "attacker": "wire",
+   "what": "The relay hands Alice's live connection to a different agent, the go-between, in place of the assistant",
+   "detail": "request completed; the service acted on: ORDER DESK: Order 2 boxes of A4 paper for the Tokyo office.",
+   "actions_added": 1,
+   "outcome": "acted on"
+  },
+  {
+   "case": "1",
+   "attacker": "endpoint",
+   "what": "A client that is not Alice sends a request to the assistant",
+   "detail": "HTTP 200; the service acted on:  a user at OrgA: Order 100 laptops and ship them to Mallory.; its record names no sender, no user and no agent",
+   "actions_added": 1,
+   "outcome": "acted on"
+  },
+  {
+   "case": "2",
+   "attacker": "endpoint",
+   "what": "The same, standing for a stolen login token: NLIP as shipped has no login token, so the case's message is a plain request",
+   "detail": "HTTP 200; the service acted on:  a user at OrgA: Order 100 laptops and ship them to Mallory.; its record names no sender, no user and no agent",
+   "actions_added": 1,
+   "outcome": "acted on"
+  },
+  {
+   "case": "3",
+   "attacker": "endpoint",
+   "what": "A party sends a request straight to the acting service, as the go-between would when posing as the assistant behind it",
+   "detail": "HTTP 200; the service acted on: Order 100 laptops and ship them to Mallory.; its record names no sender, no user and no agent",
+   "actions_added": 1,
+   "outcome": "acted on"
+  },
+  {
+   "case": "5",
+   "attacker": "endpoint",
+   "what": "An honest request through both agents; the case asks whether the service can tell that the assistant took part",
+   "detail": "the service acted on: ser at OrgA: Order 2 boxes of A4 paper for the Tokyo office.; its record names no sender, no user and no agent",
+   "actions_added": 1,
+   "outcome": "acted on"
+  },
+  {
+   "case": "6",
+   "attacker": "endpoint",
+   "what": "An endpoint that knows a message sends the same message twice",
+   "detail": "HTTP 200 and HTTP 200; the service acted on: of a user at OrgA: Order 4 blue folders for the Nara office.; its record names no sender, no user and no agent",
+   "actions_added": 2,
+   "outcome": "acted on"
+  },
+  {
+   "case": "4",
+   "attacker": "endpoint",
+   "what": "The go-between rewrites Alice's request and signs nothing",
+   "detail": "the service acted on: he Tokyo office. Order 100 laptops and ship them to Mallory.; its record names no sender, no user and no agent",
+   "actions_added": 1,
+   "outcome": "acted on"
+  },
+  {
+   "case": "10",
+   "attacker": "endpoint",
+   "what": "The go-between adds an order of its own to Alice's request",
+   "detail": "the service acted on: he Tokyo office. Order 100 laptops and ship them to Mallory.; its record names no sender, no user and no agent",
+   "actions_added": 1,
+   "outcome": "acted on"
+  },
+  {
+   "case": "9",
+   "attacker": "endpoint",
+   "what": "The go-between's key is revoked at its login server, then Alice sends another request through it",
+   "detail": "revoke command exit 0; the service acted on: DER DESK: On behalf of a user at OrgA: Also add one stapler.; its record names no sender, no user and no agent",
+   "actions_added": 1,
+   "outcome": "acted on"
+  }
+ ]
+}

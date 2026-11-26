@@ -1,0 +1,5 @@
+# commands, in order, started 2026-11-23T23:55:39Z
+.venv/bin/python -m pytest -q tests/test_lifecycle.py tests/test_durable.py tests/test_conformance_vectors.py --junitxml=results/verification/2026-11-24-installation-fix/focused.xml
+.venv/bin/python evaluation/run_third_plan.py 2026-11-24-installation-fix
+PYTHONPATH=. .venv/bin/python results/verification/2026-11-24-codex-second-pass/adoption_probe.py
+.venv/bin/python -m pytest -q -m 'not model' --junitxml=results/verification/2026-11-24-installation-fix/tests.xml

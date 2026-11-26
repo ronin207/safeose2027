@@ -1,0 +1,21 @@
+# Codex independent review, 24 November 2026 JST; no protected-source edits
+# Every command below ran from the safeose workspace.
+.venv/bin/python -m pytest -q -m "not model" --junitxml=results/verification/2026-11-24-codex-final-review/tests.xml
+# exit 0; 797 passed
+.venv/bin/python evaluation/run_third_plan.py 2026-11-24-codex-final-review
+# exit 0; 71/71 steps
+node conformance/independent-node/check.mjs
+node --test conformance/independent-node/check.test.mjs
+.venv/bin/python conformance/v1/check_static.py
+# exits 0; both 348/348, Node tests 3/3
+PYTHONPATH=. .venv/bin/python results/verification/2026-11-24-codex-final-review/independent_probes.py
+PYTHONPATH=. .venv/bin/python results/verification/2026-11-24-codex-final-review/retirement_probe.py
+PYTHONPATH=. .venv/bin/python results/verification/2026-11-24-codex-final-review/cli_probe.py
+PYTHONPATH=. .venv/bin/python results/verification/2026-11-24-codex-second-pass/code_event_probe.py
+# exits 0 mean observations were saved, NOT that injected fault scenarios all passed.
+bash results/verification/2026-11-24-codex-final-review/fresh_third_plan.sh
+# exit 1; missing historical test fixture in Codex's source transfer; retained.
+bash results/verification/2026-11-24-codex-final-review/fresh_third_plan_run2.sh
+# exit 0; new VM, complete hashed input set; 797 tests, 71 steps, both checkers 348/348.
+python3 evaluation/check_completion.py
+# exit 1; incomplete lifecycle criteria and unchanged historical stale pins.

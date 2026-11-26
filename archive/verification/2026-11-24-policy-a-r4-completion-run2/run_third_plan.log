@@ -1,0 +1,73 @@
+ok   enrol: login server's record of the assistant before enrolment -> no keys
+ok   enrol: code presented under another name (alice) -> code_wrong_identity, no key or credential changed
+ok   enrol: code presented to the other organisation's login server -> code_unknown, no key or credential changed
+ok   enrol: request not signed by the key it names -> 403 bad_signature, no key or credential changed
+ok   enrol: assistant enrols with the code -> accepted, credential issued for a new key
+ok   enrol: the same code again -> code_used, no key or credential changed
+ok   authenticate: request through the newly enrolled assistant -> accepted, action taken
+ok   authenticate: path the user's app verified -> alice@orga > assistant@orga > gobetween@orgb > service@orgb
+ok   authenticate: evidence stored before the action -> True
+ok   authority: 'code' asked of the login server over the network -> 404 unknown operation, no key or credential changed
+ok   authority: 'recover' asked of the login server over the network -> 404 unknown operation, no key or credential changed
+ok   authority: 'revoke' asked of the login server over the network -> 404 unknown operation, no key or credential changed
+ok   renew: go-between renews -> accepted, credential renewed for the same key
+ok   renew: same key, later expiry -> True
+ok   renew: request after the go-between restarts with the renewed credential -> accepted, action taken
+ok   rotate: round 1: go-between rotates its key -> accepted, credential issued for a new key
+ok   rotate: round 1: requests through the old key that the service acted on while the user's app refused the reply (a cost, counted) -> counted
+ok   rotate: round 1: the first request through the old key that was refused before the service acted -> credential_revoked, no action
+ok   rotate: round 1: request after the restart with the new key -> accepted, action taken
+ok   rotate: round 2: go-between rotates its key -> accepted, credential issued for a new key
+ok   rotate: round 2: requests through the old key that the service acted on while the user's app refused the reply (a cost, counted) -> counted
+ok   rotate: round 2: the first request through the old key that was refused before the service acted -> credential_revoked, no action
+ok   rotate: round 2: request after the restart with the new key -> accepted, action taken
+ok   rotate: round 3: go-between rotates its key -> accepted, credential issued for a new key
+ok   rotate: round 3: requests through the old key that the service acted on while the user's app refused the reply (a cost, counted) -> counted
+ok   rotate: round 3: the first request through the old key that was refused before the service acted -> credential_revoked, no action
+ok   rotate: round 3: request after the restart with the new key -> accepted, action taken
+ok   rotate: login server's record of the go-between's keys -> rotated, rotated, rotated, good
+ok   rotate: old keys kept on the agent's machine -> 3
+ok   unchanged: user cancels a request (after the action: it stands) -> cancellation recorded
+ok   recover: a request whose bytes the test keeps a copy of -> accepted, action taken
+ok   revoke: request after the service's keys were revoked for recovery -> credential_revoked, no action
+ok   recover: an ordinary enrolment code for the revoked name -> recovery_required, no key or credential changed
+ok   recover: service enrols a new key with the recovery code -> accepted, credential issued for a new key
+ok   recover: the copied request sent again after every server restarted -> 403 replayed, no action
+ok   recover: request through the recovered service -> accepted, action taken
+ok   recover: login server's record of the service's keys -> recovered, good
+ok   recover: the lost key asks for a renewal -> 403 credential_revoked, no key or credential changed
+ok   unchanged: service stops trusting orga (rules file), next request -> untrusted_org, no action
+ok   unchanged: renewal by orga's agents does not bring the trust back -> untrusted_org, no action
+ok   revoke: an unused code presented after the name was revoked -> code_used, no key or credential changed
+ok   revoke: second plan's administrator command re-enrols a revoked key -> refused by the database, no key or credential changed
+ok   expire: request with fresh 45-second credentials -> accepted, action taken
+DIFF expire: a one-second code presented after 1.3 seconds -> refused: command failed without an answer, no key or credential changed
+ok   expire: request after every credential's 45 seconds have passed -> credential_expired, no action
+ok   expire: renewal asked with an expired credential -> credential_expired, no key or credential changed
+ok   expire: alice enrols again with an ordinary code -> accepted, credential issued for a new key
+ok   expire: assistant enrols again with an ordinary code -> accepted, credential issued for a new key
+ok   expire: gobetween enrols again with an ordinary code -> accepted, credential issued for a new key
+ok   expire: service enrols again with an ordinary code -> accepted, credential issued for a new key
+ok   expire: request after all four enrolled again -> accepted, action taken
+ok   expire: login server's record of the assistant's keys -> expired, good
+ok   expire: revoked and expired name uses an ordinary code -> recovery_required, no key or credential changed
+ok   lost reply: enrolment reaches the login server; the reply is discarded -> 200, credential issued for a new key
+ok   lost reply: the agent's retry installs the key that was already issued -> same key, no key or credential changed
+ok   lost reply: keys the login server holds for the assistant -> 1
+ok   lost reply: request through the assistant -> accepted, action taken
+ok   lost reply: rotation reaches the login server; the reply is discarded -> 200, credential issued for a new key
+ok   lost reply: the agent's retry installs the new key that was already issued -> same key, no key or credential changed
+ok   lost reply: login server's record of the go-between's keys -> rotated, good
+ok   lost reply: request through the go-between's new key -> accepted, action taken
+ok   interrupted: rotation by assistant: process stopped at 'write credential' after the login server answered -> process failed, credential issued for a new key
+ok   interrupted: rotation by assistant: pending key still on disk and is the issued one -> True
+ok   interrupted: rotation by assistant: a new process retries -> same key and its credential installed, pending files gone, no key or credential changed
+ok   interrupted: rotation by gobetween: process stopped at 'write key' after the login server answered -> process failed, credential issued for a new key
+ok   interrupted: rotation by gobetween: pending key still on disk and is the issued one -> True
+ok   interrupted: rotation by gobetween: a new process retries -> same key and its credential installed, pending files gone, no key or credential changed
+ok   interrupted: recovery by service: process stopped at 'clear pending' after the login server answered -> process failed, credential issued for a new key
+ok   interrupted: recovery by service: pending key still on disk and is the issued one -> True
+ok   interrupted: recovery by service: a new process retries -> same key and its credential installed, pending files gone, no key or credential changed
+ok   interrupted: request through all three re-keyed parties -> accepted, action taken
+wrote /Users/takumi.otsuka/Documents/hackathons/safeose/results/third_plan.md and .json; 1 step(s) not as expected
+exit=1

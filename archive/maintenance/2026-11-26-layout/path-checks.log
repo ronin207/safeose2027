@@ -1,0 +1,7 @@
+src/nlip_trail: 49 Python sources compile
+src/tests: 27 Python sources compile
+src/evaluation: 29 Python sources compile
+src/conformance: 1 Python sources compile
+Actual fresh-VM tar command: 203 entries; required sources and conformance fixture present; no environment/vendor
+Actual fresh-VM manifest: 116 entries; every source exists
+Vendored IAM checkout matches the pinned commit, without modifications

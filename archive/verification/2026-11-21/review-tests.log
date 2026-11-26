@@ -1,0 +1,30 @@
+........................................................................ [ 12%]
+..F..................................................................... [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 49%]
+........................................................................ [ 61%]
+........................................................................ [ 73%]
+........................................................................ [ 86%]
+........................................................................ [ 98%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+___________ test_the_whole_demo_passes_and_leaves_no_server_running ____________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x10b2f68d0>
+
+    @pytest.mark.network
+    def test_the_whole_demo_passes_and_leaves_no_server_running(capsys) -> None:
+        before = servers()
+        assert demo.main([]) == 0
+        out = capsys.readouterr().out
+        assert "FAILED" not in out and out.count("   ok ") == 4
+>       assert servers() == before
+E       AssertionError: assert '' == '99690\n99693\n'
+E         
+E         - 99690
+E         - 99693
+
+tests/test_demo.py:64: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_demo.py::test_the_whole_demo_passes_and_leaves_no_server_running
+1 failed, 585 passed in 82.24s (0:01:22)

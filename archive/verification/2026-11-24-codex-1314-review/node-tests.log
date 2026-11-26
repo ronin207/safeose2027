@@ -1,0 +1,11 @@
+✔ canonical serialization uses ECMAScript numbers and UTF-16 key order (0.754125ms)
+✔ expected answers cannot affect the verifier (4.092625ms)
+✔ message verification is independent of labels and rejects alias collisions (4.281542ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 423.377958

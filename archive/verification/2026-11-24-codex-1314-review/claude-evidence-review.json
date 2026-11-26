@@ -1,0 +1,40 @@
+{
+  "test_counts": {
+    "tests": 813,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "evaluation_steps": 87,
+  "not_as_expected": 0,
+  "hashes_before": 32,
+  "hashes_after": 32,
+  "shared_hashes_identical": 32,
+  "current_snapshot_mismatches": [],
+  "node_counts": {
+    "objects": {
+      "total": 178,
+      "matched": 178,
+      "different": 0
+    },
+    "lifecycle": {
+      "total": 40,
+      "matched": 40,
+      "different": 0
+    },
+    "messages": {
+      "total": 101,
+      "matched": 101,
+      "different": 0
+    },
+    "messages-signed-by-sender": {
+      "total": 29,
+      "matched": 29,
+      "different": 0
+    }
+  },
+  "python_checker": {
+    "checked": 348,
+    "disagreements": []
+  }
+}

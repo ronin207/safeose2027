@@ -1,0 +1,26 @@
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+________________ test_expiry_of_codes_and_credentials_over_tls _________________
+
+tmp_path = PosixPath('/private/var/folders/8s/xqjp4g5j14jdwtxpg6n8q0gc0000gp/T/pytest-of-takumi.otsuka/pytest-98/test_expiry_of_codes_and_crede0')
+
+    def test_expiry_of_codes_and_credentials_over_tls(tmp_path: Path) -> None:
+        state = state_dir(tmp_path, credential_seconds=20.0, code_seconds=1.0)
+        started = time.time()
+        cast = Cast(state)
+        try:
+            out = cast.ask(ASK)
+            assert out["ok"], out
+            late = cast.code("orgb", "service@orgb")  # an ordinary code: nothing is revoked
+            time.sleep(1.2)
+            assert cast.do("enrol", str(state), "service", late) == {"ok": False,
+                                                                     "refused": "code_expired"}
+            # The go-between renews in time; the others let their 20-second credentials run out.
+>           assert cast.do("renew", str(state), "gobetween")["ok"]
+E           assert False
+
+tests/test_lifecycle_network.py:203: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_lifecycle_network.py::test_expiry_of_codes_and_credentials_over_tls
+1 failed, 5 passed in 288.10s (0:04:48)
+exit=1

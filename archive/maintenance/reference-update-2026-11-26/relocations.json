@@ -1,0 +1,59 @@
+{
+  "moved_files_verified": 1124,
+  "relocations": [
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-21-capability-first-attempt/manifest.json",
+      "new": "archive/results/archive/2026-11-21-capability-first-attempt/manifest.json",
+      "sha256": "95e04f24d0f2efe6664e3750df143f1ce4439059c841fbee717e52fb0546e3b0"
+    },
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-21-before-privacy-adoption/manifest.json",
+      "new": "archive/results/archive/2026-11-21-before-privacy-adoption/manifest.json",
+      "sha256": "18500dd29d25d926eb321b0bae5f26140f105ce24bca26c83bf10a8a7983ee7d"
+    },
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-21-vm-first-attempt/manifest.json",
+      "new": "archive/results/archive/2026-11-21-vm-first-attempt/manifest.json",
+      "sha256": "4a19130e7a0c8afc01638f161f461b93ba25ea6a329854ec08120b92302d0b6b"
+    },
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-21-before-review-fixes/manifest.json",
+      "new": "archive/results/archive/2026-11-21-before-review-fixes/manifest.json",
+      "sha256": "386b1805804433fa6caf750e53f2609afff168f6dfee1480af5350f31fb44370"
+    },
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-21-before-completion/manifest.json",
+      "new": "archive/results/archive/2026-11-21-before-completion/manifest.json",
+      "sha256": "f770b55875d4745abecbddb37017c8eed963fb11be20e4bba7004e59bb16918e"
+    },
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-21-before-vm-results/manifest.json",
+      "new": "archive/results/archive/2026-11-21-before-vm-results/manifest.json",
+      "sha256": "0807fbb7e97d5653482820d2e9065c7a7a31e4c5f67785e9974895dcb1bcaced"
+    },
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-21-native-reproduction-reporting-failure/manifest.json",
+      "new": "archive/results/archive/2026-11-21-native-reproduction-reporting-failure/manifest.json",
+      "sha256": "7667d93f506f51d2d84d128e51302f2a5863582f63c43f3651897a37652414c1"
+    },
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-20-before-status-fix/provenance.json",
+      "new": "archive/results/archive/2026-11-20-before-status-fix/provenance.json",
+      "sha256": "d2f35c2b2caabf250a8ba4560a48d023bcaf108090748710162a87667e16b0bc"
+    },
+    {
+      "criterion": "E.all_runs",
+      "old": "results/archive/2026-11-22-before-final-audit-results/manifest.json",
+      "new": "archive/results/archive/2026-11-22-before-final-audit-results/manifest.json",
+      "sha256": "e4bf02e844603a087865923ed820778e04380a1e7c5383e369fb78766f2f6fe4"
+    }
+  ]
+}

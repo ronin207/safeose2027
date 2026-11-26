@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-22 JST",
+  "method": "Read retained bytes and recompute hashes and acceptance counts; no experiments rerun",
+  "per_agent": [
+    {
+      "agents": 1,
+      "runtime_root": "nlip-trail-1-djb1qqsq",
+      "full_actions": 26,
+      "shipped_actions": 25,
+      "full_user_audit_records_with_receipts": 26,
+      "measured_full_actions_and_user_audit_records": 24,
+      "excluded": "one initial pencil warmup in each cast; one final eraser flush in full only",
+      "measured_originals_match_exact_request_order": true
+    },
+    {
+      "agents": 2,
+      "runtime_root": "nlip-trail-2-7i6gvfs3",
+      "full_actions": 26,
+      "shipped_actions": 25,
+      "full_user_audit_records_with_receipts": 26,
+      "measured_full_actions_and_user_audit_records": 24,
+      "excluded": "one initial pencil warmup in each cast; one final eraser flush in full only",
+      "measured_originals_match_exact_request_order": true
+    },
+    {
+      "agents": 3,
+      "runtime_root": "nlip-trail-3-5yplextd",
+      "full_actions": 26,
+      "shipped_actions": 25,
+      "full_user_audit_records_with_receipts": 26,
+      "measured_full_actions_and_user_audit_records": 24,
+      "excluded": "one initial pencil warmup in each cast; one final eraser flush in full only",
+      "measured_originals_match_exact_request_order": true
+    }
+  ],
+  "files": 13426,
+  "uncompressed_bytes": 42707472,
+  "all_hashes_match": true,
+  "passed": true
+}

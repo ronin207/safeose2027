@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-24 JST",
+  "completion_gate_exit": 1,
+  "review_verdicts": {
+    "3.1": "still failing",
+    "3.2": "still failing",
+    "3.3": "still failing",
+    "3.4": "verified",
+    "E.third_reproduction": "verified"
+  },
+  "current_third_plan_pins_valid": true,
+  "protected_source_input_files_unchanged": 129,
+  "archive_integrity_valid": true,
+  "approved_specifications_unchanged": true,
+  "historical_30_requirement_objects_unchanged": true,
+  "vm_attempts_retained": 2,
+  "both_vms_stopped": true,
+  "no_model_or_paid_calls": true
+}

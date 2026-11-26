@@ -1,0 +1,110 @@
+{
+  "host_suite": {
+    "exit": 0,
+    "tests": 797,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_files": 129,
+  "changed_after_host_tests": [],
+  "node_counts": {
+    "objects": {
+      "total": 178,
+      "matched": 178,
+      "different": 0
+    },
+    "lifecycle": {
+      "total": 40,
+      "matched": 40,
+      "different": 0
+    },
+    "messages": {
+      "total": 101,
+      "matched": 101,
+      "different": 0
+    },
+    "messages-signed-by-sender": {
+      "total": 29,
+      "matched": 29,
+      "different": 0
+    }
+  },
+  "node_suite_exit": 0,
+  "python_checker_exit": 0,
+  "evaluation": {
+    "exit": 0,
+    "steps": 71,
+    "not_as_expected": 0,
+    "measured": {
+      "rotation": [
+        {
+          "seconds_until_a_request_was_refused_before_any_action": 6.78,
+          "acted_on_and_reply_accepted": 0,
+          "acted_on_and_reply_refused_by_the_users_app": 1
+        },
+        {
+          "seconds_until_a_request_was_refused_before_any_action": 6.88,
+          "acted_on_and_reply_accepted": 0,
+          "acted_on_and_reply_refused_by_the_users_app": 1
+        },
+        {
+          "seconds_until_a_request_was_refused_before_any_action": 6.92,
+          "acted_on_and_reply_accepted": 0,
+          "acted_on_and_reply_refused_by_the_users_app": 1
+        }
+      ],
+      "restart_and_first_accepted_request_seconds": [
+        2.42,
+        2.24,
+        2.57
+      ],
+      "renewal_round_trip_ms": {
+        "n": 20,
+        "median": 13.4,
+        "min": 12.4,
+        "max": 19.7
+      },
+      "commands": [
+        "python -m nlip_trail.lifecycle_deploy forget STATE assistant",
+        "python -m nlip_trail.lifecycle_deploy admin STATE orga code assistant@orga",
+        "python -m nlip_trail.lifecycle_deploy enrol STATE alice H2Zd5NOEm5kp-iq3M0XYk2wtYYU83oxTDfGcB8ykS58",
+        "python -m nlip_trail.lifecycle_deploy enrol STATE gobetween H2Zd5NOEm5kp-iq3M0XYk2wtYYU83oxTDfGcB8ykS58",
+        "python -m nlip_trail.lifecycle_deploy enrol STATE assistant H2Zd5NOEm5kp-iq3M0XYk2wtYYU83oxTDfGcB8ykS58",
+        "python -m nlip_trail.lifecycle_deploy enrol STATE assistant H2Zd5NOEm5kp-iq3M0XYk2wtYYU83oxTDfGcB8ykS58",
+        "python -m nlip_trail.deploy ask STATE \"Order 2 boxes of A4 paper for the Tokyo office.\" --mode full",
+        "python -m nlip_trail.lifecycle_deploy renew STATE gobetween",
+        "python -m nlip_trail.deploy ask STATE \"Also add one stapler.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"Warm-up 0.\" --mode full",
+        "python -m nlip_trail.lifecycle_deploy rotate STATE gobetween",
+        "python -m nlip_trail.deploy ask STATE \"In flight 0.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"In flight 0.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"After switch 0.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"Warm-up 1.\" --mode full",
+        "python -m nlip_trail.lifecycle_deploy rotate STATE gobetween",
+        "python -m nlip_trail.deploy ask STATE \"In flight 1.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"In flight 1.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"After switch 1.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"Warm-up 2.\" --mode full",
+        "python -m nlip_trail.lifecycle_deploy rotate STATE gobetween",
+        "python -m nlip_trail.deploy ask STATE \"In flight 2.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"In flight 2.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"After switch 2.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"One box of envelopes.\" --mode full",
+        "python -m nlip_trail.lifecycle_deploy admin STATE orgb recover service@orgb",
+        "python -m nlip_trail.deploy ask STATE \"And a ruler.\" --mode full",
+        "python -m nlip_trail.lifecycle_deploy admin STATE orgb code service@orgb",
+        "python -m nlip_trail.lifecycle_deploy enrol STATE service YAtRxp7j44NWOCKxnA01FmX3vYedBBB6MO1x9N9XwvI",
+        "python -m nlip_trail.lifecycle_deploy enrol STATE service 2ImxmYkDw4qb113E28MczU1Cz4tWIX_P5XyH7iQz044",
+        "python -m nlip_trail.deploy ask STATE \"And a ruler.\" --mode full",
+        "python -m nlip_trail.deploy ask STATE \"And a pencil.\" --mode full",
+        "python -m nlip_trail.lifecycle_deploy renew STATE assistant",
+        "python -m nlip_trail.deploy ask STATE \"And a pencil.\" --mode full",
+        "python -m nlip_trail.lifecycle_deploy admin STATE orgb code gobetween@orgb",
+        "python -m nlip_trail.lifecycle_deploy admin STATE orgb revoke gobetween@orgb",
+        "python -m nlip_trail.lifecycle_deploy enrol STATE gobetween WQsn44Jnz3M5tJFXfxHVuJ0HRA2P-LnJ4TcCMAco8GU"
+      ]
+    }
+  },
+  "source_unchanged_after_host": true
+}

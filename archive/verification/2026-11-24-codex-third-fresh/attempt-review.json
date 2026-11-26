@@ -1,0 +1,10 @@
+{
+  "setup_exit": 1,
+  "cause": "Codex packaging omitted required historical conformance-first.json fixture. No protected source defect inferred from this failure.",
+  "failures": [
+    {
+      "test": "test_the_files_codex_read_were_not_regenerated",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/safeose/results/verification/2026-11-24-codex-third-plan/conformance-first.json'"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+ "suite": "nlip-trail conformance",
+ "version": "v1",
+ "signing_prefix": "nlip-trail/v1/",
+ "canonical_form": "RFC 8785 (JCS)",
+ "signature": "Ed25519",
+ "digest": "SHA-256",
+ "encoding": "base64url, no padding",
+ "schemas": {
+  "cred": {
+   "sub": [
+    "string"
+   ],
+   "org": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "pub": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ],
+   "exp": [
+    "integer",
+    "number"
+   ],
+   "iss_kid": [
+    "string"
+   ]
+  },
+  "proof": {
+   "sender": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "aud": [
+    "string"
+   ],
+   "jti": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ],
+   "wire_hash": [
+    "string"
+   ],
+   "env_hash": [
+    "string"
+   ],
+   "reply_to": [
+    "null",
+    "string"
+   ]
+  },
+  "origin": {
+   "rid": [
+    "string"
+   ],
+   "iss": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "aud": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ],
+   "exp": [
+    "integer",
+    "number"
+   ],
+   "content": [
+    "object"
+   ]
+  },
+  "note": {
+   "rid": [
+    "string"
+   ],
+   "i": [
+    "integer"
+   ],
+   "signer": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "recv_from": [
+    "string"
+   ],
+   "in_hash": [
+    "string"
+   ],
+   "out_hash": [
+    "string"
+   ],
+   "out_aud": [
+    "string"
+   ],
+   "changed": [
+    "boolean"
+   ],
+   "prev": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ]
+  },
+  "receipt": {
+   "rid": [
+    "string"
+   ],
+   "service": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "origin_hash": [
+    "string"
+   ],
+   "trail_hash": [
+    "string"
+   ],
+   "n_notes": [
+    "integer"
+   ],
+   "acted": [
+    "object"
+   ],
+   "result_hash": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ]
+  },
+  "status": {
+   "org": [
+    "string"
+   ],
+   "subject": [
+    "string"
+   ],
+   "state": [
+    "string"
+   ],
+   "nonce": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ],
+   "iss_kid": [
+    "string"
+   ]
+  },
+  "cancel": {
+   "rid": [
+    "string"
+   ],
+   "iss": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ]
+  },
+  "hello": {
+   "id": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "nonce": [
+    "string"
+   ],
+   "endpoint": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ]
+  },
+  "grant": {
+   "iss": [
+    "string"
+   ],
+   "iss_kid": [
+    "string"
+   ],
+   "sub": [
+    "string"
+   ],
+   "act": [
+    "array"
+   ],
+   "holder": [
+    "string"
+   ],
+   "holder_kid": [
+    "string"
+   ],
+   "aud": [
+    "string"
+   ],
+   "txn": [
+    "string"
+   ],
+   "jti": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ],
+   "exp": [
+    "integer",
+    "number"
+   ]
+  },
+  "xreq": {
+   "requester": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "want_aud": [
+    "string"
+   ],
+   "subject": [
+    "null",
+    "object"
+   ],
+   "txn": [
+    "string"
+   ],
+   "jti": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ]
+  },
+  "enrol": {
+   "identity": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "pub": [
+    "string"
+   ],
+   "code": [
+    "string"
+   ],
+   "jti": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ]
+  },
+  "renew": {
+   "identity": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "jti": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ]
+  },
+  "rotate_new": {
+   "identity": [
+    "string"
+   ],
+   "old_kid": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "pub": [
+    "string"
+   ],
+   "jti": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ]
+  },
+  "rotate": {
+   "identity": [
+    "string"
+   ],
+   "kid": [
+    "string"
+   ],
+   "jti": [
+    "string"
+   ],
+   "iat": [
+    "integer",
+    "number"
+   ],
+   "new": [
+    "object"
+   ]
+  }
+ }
+}

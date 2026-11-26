@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/takumi.otsuka/Documents/hackathons/safeose/evaluation/run_later_audit.py", line 172, in <module>
+    raise SystemExit(asyncio.run(main()))
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/takumi.otsuka/Documents/hackathons/safeose/evaluation/run_later_audit.py", line 84, in main
+    cast = Cast(2, status_seconds=1, credential_lifetime=40)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/takumi.otsuka/Documents/hackathons/safeose/evaluation/run_second_plan.py", line 111, in __init__
+    deploy.provision(self.state, free_base_port(), plan,
+                                 ^^^^^^^^^^^^^^^^
+  File "/Users/takumi.otsuka/Documents/hackathons/safeose/evaluation/run_second_plan.py", line 95, in free_base_port
+    probe.bind(("127.0.0.1", 0))
+PermissionError: [Errno 1] Operation not permitted

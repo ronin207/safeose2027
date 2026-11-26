@@ -1,0 +1,20 @@
+# started 2026-11-24T03:45:27Z; corrections after Codex's final review (pending-key creation, retirement copying, cancellation ids). Setting: one Mac, all parties on localhost over TLS, status answers remembered 10 s (2 s in tests/test_lifecycle_network.py), no AI model
+$ .venv/bin/python results/verification/2026-11-24-pending-retire-cancel-fixes/hash_sources.py results/verification/2026-11-24-pending-retire-cancel-fixes/source-sha256-before.txt
+  exit 0 -> hash-before.log
+$ .venv/bin/python -m pytest -q tests/test_lifecycle.py tests/test_durable.py tests/test_conformance_vectors.py --junitxml=results/verification/2026-11-24-pending-retire-cancel-fixes/focused.xml
+  exit 0 -> focused.log
+$ .venv/bin/python -m pytest -q tests/test_lifecycle_network.py --junitxml=results/verification/2026-11-24-pending-retire-cancel-fixes/focused-network.xml
+  exit 0 -> focused-network.log
+$ .venv/bin/python -m pytest -q -m not model --junitxml=results/verification/2026-11-24-pending-retire-cancel-fixes/tests.xml
+  exit 0 -> tests.log
+$ .venv/bin/python evaluation/run_third_plan.py 2026-11-24-pending-retire-cancel-fixes
+  exit 0 -> run_third_plan.log
+$ .venv/bin/python conformance/v1/check_static.py
+  exit 0 -> check_static.log
+$ node conformance/independent-node/check.mjs
+  exit 0 -> node-checker.log
+$ python3 evaluation/check_completion.py
+  exit 1 -> gate.log
+$ .venv/bin/python results/verification/2026-11-24-pending-retire-cancel-fixes/hash_sources.py results/verification/2026-11-24-pending-retire-cancel-fixes/source-sha256-after.txt
+  exit 0 -> hash-after.log
+source files identical before and after the run (32 files)

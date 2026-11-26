@@ -1,0 +1,18 @@
+Repository layout validation, 26 November 2026 (JST)
+
+uv sync --frozen --offline
+.venv/bin/python -m pytest -q src/tests/test_completion_gate.py src/tests/test_fresh_check.py src/tests/test_conformance_vectors.py src/tests/test_enforcement_measurement.py src/tests/test_plan_table_evidence.py
+.venv/bin/python -m pytest -q -m 'not model' --junitxml=archive/maintenance/2026-11-26-layout/tests.xml
+node src/conformance/independent-node/check.mjs
+node --test src/conformance/independent-node/check.test.mjs
+.venv/bin/python src/conformance/v1/check_static.py
+bash -n src/evaluation/fresh_check.sh src/evaluation/fresh_vm_check.sh
+sh -n setup.sh
+.venv/bin/python src/evaluation/run_reproduction.py --help
+python3 src/evaluation/check_completion.py
+python3 archive/maintenance/2026-11-26-layout/check_integrity.py
+
+path-checks.log also records in-memory compilation, execution of the actual VM
+source-transfer tar command into a disposable temporary directory, generation of
+its source hash manifest, and verification of the existing IAM checkout.
+No VM, model, lifecycle evaluation campaign, paper build, commit or publication.

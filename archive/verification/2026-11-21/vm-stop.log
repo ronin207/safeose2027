@@ -1,0 +1,13 @@
+time="2026-11-21T09:40:43+09:00" level=warning msg="Non-strict YAML detected; please check for typos" comment="main file `/private/tmp/safeose-vm.6R4L01/lima/research/lima.yaml`" error="[11:1] unknown field \"hostLoopback\"\n   8 | memory: 4GiB\n   9 | disk: 12GiB\n  10 | plain: true\n> 11 | hostLoopback: false\n       ^\n  12 | images:\n  13 |   - location: https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-arm64.img\n  14 |     arch: aarch64\n  15 |     "
+time="2026-11-21T09:40:43+09:00" level=info msg="Sending SIGINT to hostagent process 74290"
+time="2026-11-21T09:40:43+09:00" level=info msg="Waiting for the host agent and the driver processes to shut down"
+time="2026-11-21T09:40:43+09:00" level=info msg="[hostagent] Received SIGINT, shutting down the host agent"
+time="2026-11-21T09:40:43+09:00" level=info msg="[hostagent] Shutting down the host agent"
+time="2026-11-21T09:40:43+09:00" level=info msg="[hostagent] Shutting down VZ"
+time="2026-11-21T09:40:44+09:00" level=info msg="[hostagent] [VZ] - vm state change: stopped"
+time="2026-11-21T09:40:44+09:00" level=error msg="[hostagent] accept tcp 127.0.0.1:60750: use of closed network connection"
+time="2026-11-21T09:40:44+09:00" level=info msg="[hostagent] gvproxy API request" component=services-api endpoint=/services/forwarder/unexpose local="127.0.0.1:60750" method=POST outcome=success protocol=tcp source=
+time="2026-11-21T09:40:44+09:00" level=info msg="Waiting for the instance to shut down"
+time="2026-11-21T09:40:44+09:00" level=warning msg="Non-strict YAML detected; please check for typos" comment="main file `/private/tmp/safeose-vm.6R4L01/lima/research/lima.yaml`" error="[11:1] unknown field \"hostLoopback\"\n   8 | memory: 4GiB\n   9 | disk: 12GiB\n  10 | plain: true\n> 11 | hostLoopback: false\n       ^\n  12 | images:\n  13 |   - location: https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-arm64.img\n  14 |     arch: aarch64\n  15 |     "
+time="2026-11-21T09:40:44+09:00" level=info msg="The instance research has shut down"
+time="2026-11-21T09:40:44+09:00" level=warning msg="Non-strict YAML detected; please check for typos" comment="main file `/private/tmp/safeose-vm.6R4L01/lima/research/lima.yaml`" error="[11:1] unknown field \"hostLoopback\"\n   8 | memory: 4GiB\n   9 | disk: 12GiB\n  10 | plain: true\n> 11 | hostLoopback: false\n       ^\n  12 | images:\n  13 |   - location: https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-arm64.img\n  14 |     arch: aarch64\n  15 |     "

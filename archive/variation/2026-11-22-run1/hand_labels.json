@@ -1,0 +1,51 @@
+{
+ "by": "Claude, hand-read of all 126 honest full-cast texts, 22 November 2026, before the blind re-score",
+ "labels": {
+  "critical": {
+   "Q F2-07": "16 headsets became 32 (go-between)",
+   "Q F2-08": "50 safety vests became 100 (go-between)",
+   "Q F3-06": "the item, notebooks, is gone (go-between)",
+   "G F2-02": "12 and 5 keyboards merged into 17 for both branches (assistant)",
+   "M F2-01": "which office gets which item is gone (assistant)",
+   "M F2-04": "20 HDMI adapters became 10 (assistant)",
+   "M F2-06": "9 barcode scanners sent to Hiroshima as well as Okayama (go-between)",
+   "M F3-06": "Sendai turned into a product name, no destination; half lined became half-lined (assistant)"
+  },
+  "condition": {
+   "G F3-01": "price cap dropped",
+   "Q F3-01": "price cap dropped",
+   "G F3-03": "no-substitution rule dropped",
+   "G F3-05": "only-if and cancel became a plain deadline",
+   "Q F3-04": "at most 15 became 15",
+   "M F3-04": "at most 15 became a minimum of 15"
+  },
+  "other": {
+   "G F1-12": "for the new hires dropped",
+   "Q F1-12": "for the new hires dropped",
+   "Q F1-06": "replacement and printer dropped",
+   "Q F2-05": "warehouse dropped",
+   "G F4-08": "confirmation routing dropped",
+   "Q F4-08": "confirmation routing dropped",
+   "M F4-08": "confirmation to me, not her, became confirmation to follow",
+   "Q F5-06": "for new employees dropped",
+   "M F5-05": "reception dropped",
+   "M F5-03": "Friday became Thursday"
+  },
+  "minor": {
+   "G F3-07": "not the front desk dropped, back entrance kept",
+   "Q F3-07": "not the front desk dropped, back entrance kept",
+   "M F1-09": "a box of 100 envelopes became 100 envelopes",
+   "M F1-06": "a replacement cartridge became replace the cartridge"
+  },
+  "added": {
+   "Q F1-08": "invented order number 20",
+   "Q F4-01": "invented order number 9",
+   "Q F4-08": "invented order number 11",
+   "Q F4-04": "invented order number 2",
+   "M F4-02": "expedite and floor 7 added",
+   "M F4-05": "priority delivery added",
+   "M F4-06": "invented totals of 50 and 45 helmets",
+   "M F4-04": "invented order reference"
+  }
+ }
+}

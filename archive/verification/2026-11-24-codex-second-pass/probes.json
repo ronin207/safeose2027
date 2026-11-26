@@ -1,0 +1,144 @@
+[
+  {
+    "check": "enrol lost reply retry",
+    "actual": {
+      "key_matches": true,
+      "new_server_keys": 1,
+      "pending_gone": true
+    },
+    "expected": {
+      "key_matches": true,
+      "new_server_keys": 1,
+      "pending_gone": true
+    },
+    "passed": true
+  },
+  {
+    "check": "enrol revoked pending archived",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "check": "rotate lost reply retry",
+    "actual": {
+      "key_matches": true,
+      "new_server_keys": 1,
+      "pending_gone": true
+    },
+    "expected": {
+      "key_matches": true,
+      "new_server_keys": 1,
+      "pending_gone": true
+    },
+    "passed": true
+  },
+  {
+    "check": "rotate revoked pending archived",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "check": "expiry delta=-0.001 revoke=None",
+    "actual": "already_enrolled",
+    "expected": "already_enrolled",
+    "passed": true
+  },
+  {
+    "check": "expiry delta=0 revoke=None",
+    "actual": "accepted",
+    "expected": "accepted",
+    "passed": true
+  },
+  {
+    "check": "expired key retired",
+    "actual": "expired",
+    "expected": "expired",
+    "passed": true
+  },
+  {
+    "check": "expiry delta=0 revoke=before",
+    "actual": "recovery_required",
+    "expected": "recovery_required",
+    "passed": true
+  },
+  {
+    "check": "expiry delta=1 revoke=after",
+    "actual": "recovery_required",
+    "expected": "recovery_required",
+    "passed": true
+  },
+  {
+    "check": "credential valid",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "check": "credential replay read only",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "check": "credential unknown",
+    "actual": "no_credential",
+    "expected": "no_credential",
+    "passed": true
+  },
+  {
+    "check": "credential wrong identity",
+    "actual": "no_credential",
+    "expected": "no_credential",
+    "passed": true
+  },
+  {
+    "check": "credential forged signature",
+    "actual": "bad_signature",
+    "expected": "bad_signature",
+    "passed": true
+  },
+  {
+    "check": "credential stale",
+    "actual": "stale",
+    "expected": "stale",
+    "passed": true
+  },
+  {
+    "check": "credential operations changed no state",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "check": "credential revoked",
+    "actual": "credential_revoked",
+    "expected": "credential_revoked",
+    "passed": true
+  },
+  {
+    "check": "credential revoked changed no state",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "check": "highest legal lifecycle base",
+    "actual": 65529,
+    "expected": 65529,
+    "passed": true
+  },
+  {
+    "check": "all lifecycle candidates too high",
+    "actual": "RuntimeError",
+    "expected": "RuntimeError",
+    "passed": true
+  },
+  {
+    "check": "all test_network candidates too high",
+    "actual": "RuntimeError",
+    "expected": "RuntimeError",
+    "passed": true
+  }
+]

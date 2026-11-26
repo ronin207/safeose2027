@@ -1,0 +1,5 @@
+# commands, in order, run 2026-11-23T22:59:48Z
+.venv/bin/python evaluation/run_third_plan.py 2026-11-24-review-fixes
+.venv/bin/python conformance/v1/check_static.py
+PYTHONPATH=. .venv/bin/python results/verification/2026-11-24-codex-third-plan/reproduce_review.py
+.venv/bin/python -m pytest -q -m 'not model' --junitxml=results/verification/2026-11-24-review-fixes/tests.xml
