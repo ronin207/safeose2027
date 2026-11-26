@@ -49,7 +49,7 @@ out.write_text(json.dumps({str(p.relative_to(root)):hashlib.sha256(p.read_bytes(
 PY
 COPYFILE_DISABLE=1 tar --exclude __pycache__ --exclude results/archive --exclude results/verification \
   -czf "$WORK/source.tar.gz" -C "$ROOT" src/nlip_trail src/tests src/evaluation src/conformance setup.sh pyproject.toml \
-  uv.lock .python-version memo.md plan.md docs README.md AGENTS.md results .gitignore \
+  uv.lock .python-version memo.md plan.md docs README.md results .gitignore \
   archive/verification/2026-11-24-codex-third-plan/conformance-first.json
 "$LIMA" copy "$WORK/source.tar.gz" research:/tmp/source.tar.gz
 "$LIMA" copy "$PROOF/vm-source.json" research:/tmp/source.json

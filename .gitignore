@@ -15,3 +15,10 @@ vendor/
 /acmart-primary/*.fdb_latexmk
 /acmart-primary/*.fls
 /acmart-primary/*.synctex.gz
+
+# Local agent instructions and working state, including archived copies
+AGENTS.md
+STATE.md
+# Historical source bundles containing these local instructions
+/archive/history/2026-11-22-before-acceptance-record/source-and-results.tar.gz
+/archive/verification/2026-11-22-audit-final/frozen-source.tar.gz

@@ -13,4 +13,4 @@ The approved [memo](../memo.md) and [plan](../plan.md) are at the repository roo
 Pinned documents retain their original path text and describe dated verification,
 not automatic verification of later source changes. Resolve historical paths using
 [the archive index](../archive/README.md). Completed implementation reviews are
-under `archive/reviews/`; current status is in [STATE.md](../STATE.md).
+under `archive/reviews/`; acceptance records are in [completion.json](completion.json).

@@ -46,7 +46,7 @@ For individual server commands, model runs and result reproduction, see
 
 The latest layout check passed 813 Python tests, 348 vectors in each conformance
 checker and three Node tests. Current status and outstanding verification are in
-[STATE.md](STATE.md); detailed measurements are in [results/](results/).
+[the completion ledger](docs/completion.json); detailed measurements are in [results/](results/).
 
 This is an engineering demonstration. It does not establish research novelty or
 extra attribution security over signed HTTP with retained logs. Signatures do not
