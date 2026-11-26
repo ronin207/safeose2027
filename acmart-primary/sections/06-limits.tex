@@ -1,0 +1,16 @@
+\section{Limitations and Trade-offs}
+% Budget: 0.4 page. Bullet draft. Area 02 asks for the four trade-offs.
+
+\begin{itemize}
+  \item \textbf{What a signature does not show.} The trail shows what each signer claimed. It does not show that a rewrite was right, and it cannot reveal an agent that never recorded itself.
+  \item \textbf{Late detection.} A note left out of an otherwise consistent trail is caught by the user's app only after the service has acted.
+  \item \textbf{Revocation delay.} A revoked or rotated key keeps working for up to the remembered time of 10 seconds. A shorter time means more calls to the login server.
+  \item \textbf{Availability.} The acting service asks the user's login server about every request. If that server cannot be reached, nothing is acted on.
+  % source: docs/acceptance-rules.md, rules 8, 9, 11
+  \item \textbf{Scope of the tests.} Requests follow a single chain. Both organisations ran on one machine. Dates in signed objects are the signer's own statement. The key lifecycle was not run together with the privacy mode.
+  \item \textbf{Privacy.} In the privacy mode each agent receives only the lines configured for it, and the exact original is encrypted to the acting service. Every agent still learns who the user is, and one request identifier links the request across agents.
+  \item \textbf{Usability.} The user does nothing extra. No study with people was run.
+  \item \textbf{Deployment.} Agents can adopt the extension one at a time inside NLIP's message format. A path that is only partly adopted gives assurance for the adopted hops only.
+  \item \textbf{Accountability.} A note shows what its signer claimed. It does not by itself decide who is to blame.
+  % source: docs/trade-offs.md; results/capabilities.md; plan.md "Trade-offs"
+\end{itemize}

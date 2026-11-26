@@ -1,0 +1,27 @@
+\section{Problem Statement}
+% Budget: 0.5 page. Bullet draft.
+
+\begin{itemize}
+  \item \textbf{Setting.} Alice's app sends a request to an assistant agent in organisation A. The assistant sends its own request to a go-between server in organisation B, which sends its own request to the service that acts. Each agent's model writes the request it sends. Each organisation runs a login server.
+  \item \textbf{Six issues.}
+  \begin{enumerate}
+    \item A sender states its own name in the message, and UIUC's code never records who sent a request.
+    \item A login token works for whoever holds it. A copied session code takes over another user's session.
+    \item Nothing marks a message as new, so an old message can be sent again.
+    \item Identity is checked only at the first agent. Behind a go-between, the user's side meets only the go-between.
+    \item Each agent's model rewrites the request, so the user's own words are lost after the first agent.
+    \item NLIP's standards give no way to find an agent's keys across organisations. The guidelines name rotation, status and revocation, but not how they work across forwarding agents.
+  \end{enumerate}
+  % source: memo.md, Issues (with the 22 November correction)
+  \item \textbf{Attacker.} The attacker may control the network between two parties, hold a stolen login token or session code, be one of the forwarding agents, or be an agent whose key was revoked. The attacker does not hold the user's signing key.
+  \item \textbf{What an accepted action must guarantee.}
+  \begin{enumerate}
+    \item The requester and the acting service are authenticated.
+    \item The request is fresh, and its session belongs to the authenticated caller.
+    \item Every note in the declared trail is verified, with no broken link.
+    \item Every key is vouched for by a login server the service trusts, and is reported as not revoked when checked.
+  \end{enumerate}
+  % source: plan.md, Evaluation, "What an accepted action should guarantee"
+  \item \textbf{Outside the guarantee.} An accepted action does not show that a rewrite was correct. A note left out of an otherwise consistent trail is found only later, by the user's check. An agent that never recorded itself cannot be found from signatures. Deciding whether an action is allowed, and blocking harmful content, are other focus areas.
+  \item \textbf{Deciding question.} If sender-bound tokens and signed requests, configured as the guidelines recommend, give the same guarantees under the same assumptions, do the forwarding notes add anything in attribution, interoperability or cost?
+\end{itemize}

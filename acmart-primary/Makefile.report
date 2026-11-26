@@ -1,0 +1,10 @@
+# Builds the hackathon report only. The template's own Makefile is left as it was.
+#   make -f Makefile.report report   builds report.pdf
+#   make -f Makefile.report clean    removes the report's build files
+report:
+	latexmk -pdf -bibtex report.tex
+
+clean:
+	latexmk -C report.tex
+
+.PHONY: report clean

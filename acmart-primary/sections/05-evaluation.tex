@@ -1,0 +1,72 @@
+\section{Evaluation}
+% Budget: 1.5 pages. Bullet draft. Two tables planned: Table 1 (ten misuse cases by design) and
+% Table 2 (cost). Every run is reported, including those where our design loses.
+
+\begin{itemize}
+  \item \textbf{Purpose.} We test whether each check in the design holds, what the notes add over the guidelines' protections, and what the design costs.
+  \item \textbf{Metrics.} For each misuse case we record whether it was refused, acted on and credited to the responsible agent, or missed. We also measure false refusals of honest rewrites, bytes added, time added per agent, and the time from a revocation or cancellation to the first refusal.
+\end{itemize}
+
+\subsection{Settings}
+\begin{itemize}
+  \item \textbf{Two kinds of run, reported separately.} Scripted runs use fixed rewrites and no model, so model behaviour cannot hide a failed check. Real-model runs use \texttt{qwen3.5:9b} through Ollama at temperature 0.
+  \item \textbf{Cast.} Alice's app, an assistant, a go-between, the acting service and two login servers run as separate processes over TLS.
+  \item \textbf{Scope.} All processes run on one machine, so both organisations are on localhost. No hosted model or paid service was used.
+  \item \textbf{Compared designs.} We run NLIP as shipped, TLS only, a bearer token in NLIP's token field, and the guidelines configuration (DPoP with a detached signature, and DPoP with RFC 9421). We compare signed delegation ancestry and OAuth Transaction Tokens by analysis.
+  % source: results/plan_cases.md (header); results/models_repeated.md; plan.md "Compared against (6)"
+\end{itemize}
+
+\subsection{Misuse Cases}
+\begin{itemize}
+  \item Table~1 will list the ten cases of the plan by design. % source: results/plan_cases.md
+  \item \textbf{Ours.} 8 refused, 1 acted on and credited to the agent (case 10, an agent widens the request), 1 acted on and caught by the user's app afterwards (case 8, a note removed from the returned trail).
+  \item \textbf{NLIP as shipped.} 9 missed, and 1 that cannot be posed because there is no trail.
+  \item \textbf{Guidelines configuration.} 6 refused, 1 credited, 2 missed (cases 4 and 10, where an agent rewrites the request), 1 cannot be posed.
+  \item \textbf{Bearer token without encryption.} 4 refused, 5 missed.
+  \item \textbf{What no design catches.} A helper that rewrites the request and never records itself is missed by every configuration, including ours.
+  % source: results/plan_cases.md (totals); results/scripted.md (case 12)
+  \item \textbf{Reading.} Most cells follow from how each design is built. The table shows that the checks run as designed on NLIP. It does not rank the designs on evidence kept for later audit, which the next comparison tests.
+\end{itemize}
+
+\subsection{What the Notes Add over the Guidelines Configuration}
+\begin{itemize}
+  \item \textbf{Method.} We give our design and both guidelines variants the same four parties' disclosed evidence, and ask a later auditor which signer first added a fixed test sentence.
+  \item \textbf{Result.} Each design handles 15 requests (three cases, five rounds each), 45 in all. In the 30 requests with an addition, every design names the same agent as the other two. In the 15 without, no design names an agent.
+  \item \textbf{Bytes kept.} The parties' audit files total a median of 17,440 bytes with the trail and 35,602 and 37,204 bytes with the two guidelines variants.
+  \item \textbf{Bytes sent.} The NLIP messages of one request total a median of 20,931 bytes with the trail and 7,270 and 7,657 bytes with the two variants. The trail sends about three times as much.
+  \item \textbf{Answer to the deciding question.} The notes add no attribution security over signed HTTP requests when every party keeps its signed logs. They change where the evidence is. The user receives the original, the notes and the receipt with the reply, whereas the guidelines configuration needs each party's logs to be collected.
+  % source: results/audit_comparison.md and .json (45 records = 3 designs x 3 cases x 5 rounds)
+  \item \textbf{Other designs.} By analysis, signed delegation ancestry gives comparable forwarding evidence, and we claim no advantage over it.
+  % source: docs/analysis-delegation-ancestry.md  TODO(fact-check): re-read before prose
+\end{itemize}
+
+\subsection{Honest Rewrites and Cost}
+\begin{itemize}
+  \item \textbf{False refusals.} A model reworded all 24 honest requests. All 24 were accepted and verified by the user's app.
+  % source: results/models_repeated.md
+  \item \textbf{Time per agent, real model.} With one, two and three forwarding agents, 24 of 24 requests are accepted at each length. Each agent adds 135\,ms end to end (95\% interval 9 to 262\,ms). The time inside our checks is 9.6 to 29.1\,ms per agent.
+  % source: results/per_agent.md
+  \item \textbf{Time of the checks, scripted.} Verifying a whole trail takes a median of 0.20\,ms with one forwarding agent and 1.77\,ms with sixteen.
+  \item \textbf{Bytes.} The first message grows from 212 to 1,549 bytes and the reply from 364 to 4,426 bytes. The trail takes 2,085 bytes with one forwarding agent and 14,758 with sixteen.
+  % source: results/scripted.md
+\end{itemize}
+
+\subsection{Revocation, Cancellation and Key Lifecycle}
+\begin{itemize}
+  \item \textbf{Revocation.} With status remembered for 10 seconds, the first refusal comes 8.74 to 8.78 seconds after the revocation, and 110 or 111 requests sent at 50\,ms intervals are acted on in between. With 2 seconds, the first refusal comes after 1.20 to 1.27 seconds and 15 or 16 requests are acted on.
+  \item \textbf{Cancellation and withdrawal of trust.} A request cancelled before it is sent is refused within 11.4 to 12.1\,ms. A request that depends on a withdrawn organisation is refused within 8.5 to 8.6\,ms. No action is taken in either case.
+  % source: results/enforcement.md (three trials each)
+  \item \textbf{Lifecycle.} A deployed run of enrolment, renewal, rotation, expiry and recovery gives the expected outcome in 87 of 87 steps.
+  \item \textbf{Cost of rotation.} The old key is revoked at rotation, but receivers still remember it as good. In three rounds, 2, 2 and 1 requests through the old key were acted on, and the user's app refused each reply. The first request refused before any action came 6.9 to 7.8 seconds after rotation.
+  \item \textbf{Renewal.} One renewal takes a median of 13.8\,ms over TLS ($n = 20$).
+  % source: results/third_plan.md (run of 24 November 2026)
+  \item \textbf{Later audit.} With all servers stopped, a separate offline verifier checks the stored evidence after the credentials have expired and one key was revoked. All nine checks pass.
+  % source: results/later_audit.md
+\end{itemize}
+
+\subsection{Reproducibility}
+\begin{itemize}
+  \item A new Ubuntu virtual machine with no project files ran the setup script alone: 813 tests passed, the lifecycle run gave 87 of 87 expected steps, and both checkers matched 348 of 348 vectors.
+  % source: docs/codex-third-plan-1314-review.md; results/verification/2026-11-24-codex-1314-fresh/
+  \item Every number in this report is produced by a script in the repository. % TODO(fact-check): confirm line by line against the source comments before submission
+\end{itemize}

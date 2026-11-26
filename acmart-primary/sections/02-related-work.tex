@@ -1,0 +1,14 @@
+\section{Related Work}
+% Budget: 0.5 page. Bullet draft.
+% TODO(fact-check): every statement about another design below is taken from plan.md and the
+% project's two analysis documents. Re-read each source before this section becomes prose.
+
+\begin{itemize}
+  \item \textbf{Three groups.} Existing work falls into (1) protections on one connection, (2) records that follow a message across several parties, and (3) NLIP's own standards and code.
+  \item \textbf{One connection.} TLS protects each connection. ECMA-430 defines a token field and leaves the meaning of the credential to the endpoints~\cite{ecma430}. DPoP ties a token to a key held by the sender~\cite{rfc9449}, and HTTP Message Signatures sign a request~\cite{rfc9421}. NLIP's guidelines recommend these~\cite{nlip-guidelines}. All of them end at the next server.
+  \item \textbf{Across parties.} ARC adds a signed record at each server that forwards an email~\cite{rfc8617}. Signed delegation ancestry has both organisations sign each link between them~\cite{ancestry}. OAuth Transaction Tokens carry the context of one request through the services of a single trust domain~\cite{transaction-tokens}.
+  % source: docs/analysis-delegation-ancestry.md; docs/analysis-transaction-tokens.md
+  \item \textbf{NLIP.} ECMA-434 defines security profiles~\cite{ecma434}. UIUC's extensions cover a message entering and leaving an agent, and do not cover what the agent does in between~\cite{uiuc-extensions}. NLIP's development login server issues login tokens~\cite{nlip-iam}.
+  \item \textbf{Position of this work.} We do not add a new kind of record. We keep the user's exact words and refuse resent messages across agents that rewrite the request, inside NLIP's message format, and we measure what that adds over group (1) used as recommended.
+  \item \textbf{Comparison table.} Table~1 in the evaluation lists the six designs we compare against and whether each was run or analysed.
+\end{itemize}
