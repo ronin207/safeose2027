@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-21",
+  "method": "Exact serialized request sizes for the tested selective-disclosure chain.\n\nUses the same in-process, real-hook fixture as test_privacy_integration.py. This\nmeasures message bytes, not TLS framing or latency. Full-trail control forwards\nthe same common task, without private context. Run: python evaluation/run_capability_bytes.py\n",
+  "rows": [
+    {
+      "private_chars_per_line": 32,
+      "mode": "full",
+      "forwarders_so_far": 0,
+      "sender": "alice",
+      "message_bytes": 1506,
+      "envelope_bytes": 1228
+    },
+    {
+      "private_chars_per_line": 32,
+      "mode": "full",
+      "forwarders_so_far": 1,
+      "sender": "assistant",
+      "message_bytes": 2373,
+      "envelope_bytes": 2083
+    },
+    {
+      "private_chars_per_line": 32,
+      "mode": "full",
+      "forwarders_so_far": 2,
+      "sender": "gobetween",
+      "message_bytes": 3232,
+      "envelope_bytes": 2934
+    },
+    {
+      "private_chars_per_line": 32,
+      "mode": "privacy",
+      "forwarders_so_far": 0,
+      "sender": "alice",
+      "message_bytes": 5314,
+      "envelope_bytes": 5036
+    },
+    {
+      "private_chars_per_line": 32,
+      "mode": "privacy",
+      "forwarders_so_far": 1,
+      "sender": "assistant",
+      "message_bytes": 6180,
+      "envelope_bytes": 5890
+    },
+    {
+      "private_chars_per_line": 32,
+      "mode": "privacy",
+      "forwarders_so_far": 2,
+      "sender": "gobetween",
+      "message_bytes": 7039,
+      "envelope_bytes": 6741
+    },
+    {
+      "private_chars_per_line": 256,
+      "mode": "full",
+      "forwarders_so_far": 0,
+      "sender": "alice",
+      "message_bytes": 1501,
+      "envelope_bytes": 1223
+    },
+    {
+      "private_chars_per_line": 256,
+      "mode": "full",
+      "forwarders_so_far": 1,
+      "sender": "assistant",
+      "message_bytes": 2369,
+      "envelope_bytes": 2079
+    },
+    {
+      "private_chars_per_line": 256,
+      "mode": "full",
+      "forwarders_so_far": 2,
+      "sender": "gobetween",
+      "message_bytes": 3228,
+      "envelope_bytes": 2930
+    },
+    {
+      "private_chars_per_line": 256,
+      "mode": "privacy",
+      "forwarders_so_far": 0,
+      "sender": "alice",
+      "message_bytes": 7696,
+      "envelope_bytes": 7418
+    },
+    {
+      "private_chars_per_line": 256,
+      "mode": "privacy",
+      "forwarders_so_far": 1,
+      "sender": "assistant",
+      "message_bytes": 8561,
+      "envelope_bytes": 8271
+    },
+    {
+      "private_chars_per_line": 256,
+      "mode": "privacy",
+      "forwarders_so_far": 2,
+      "sender": "gobetween",
+      "message_bytes": 9421,
+      "envelope_bytes": 9123
+    },
+    {
+      "private_chars_per_line": 1024,
+      "mode": "full",
+      "forwarders_so_far": 0,
+      "sender": "alice",
+      "message_bytes": 1509,
+      "envelope_bytes": 1231
+    },
+    {
+      "private_chars_per_line": 1024,
+      "mode": "full",
+      "forwarders_so_far": 1,
+      "sender": "assistant",
+      "message_bytes": 2375,
+      "envelope_bytes": 2085
+    },
+    {
+      "private_chars_per_line": 1024,
+      "mode": "full",
+      "forwarders_so_far": 2,
+      "sender": "gobetween",
+      "message_bytes": 3234,
+      "envelope_bytes": 2936
+    },
+    {
+      "private_chars_per_line": 1024,
+      "mode": "privacy",
+      "forwarders_so_far": 0,
+      "sender": "alice",
+      "message_bytes": 15895,
+      "envelope_bytes": 15617
+    },
+    {
+      "private_chars_per_line": 1024,
+      "mode": "privacy",
+      "forwarders_so_far": 1,
+      "sender": "assistant",
+      "message_bytes": 16759,
+      "envelope_bytes": 16469
+    },
+    {
+      "private_chars_per_line": 1024,
+      "mode": "privacy",
+      "forwarders_so_far": 2,
+      "sender": "gobetween",
+      "message_bytes": 17615,
+      "envelope_bytes": 17317
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "date": "2026-11-21T15:44:31+0000",
+  "raw": "results/verification/later-audit-1795275871345606199",
+  "predictions": "Offline signed claims verify after expiry/revocation; live policy refuses.",
+  "source_sha256": {
+    "nlip_trail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nlip_trail/core.py": "e5b80810c10380ef46be1fbc13141905e4d491f02752392aaea3b8ff4dc60b55",
+    "nlip_trail/misuse_bearer.py": "62136279b9eae9ddf7dcae333d6de9b79caa3c4b49d1ca90ec400f1699bb9323",
+    "nlip_trail/misuse.py": "1acad0aa4ce6e24ade53467c9f88a1c42a941e5e1778c5012c1845bb67371fa3",
+    "nlip_trail/iam_admin.py": "e14c3a6d7edaf8b4ecce8306bc6590c64ea74d0990603303f04cc4deea686302",
+    "nlip_trail/deployment_capabilities.py": "248be8e4ab0c46ab8fcc47a55b5d1f8d07c0ea88cc787eef3a082ea9cb546823",
+    "nlip_trail/audit.py": "8e4f38ec2bca5afdc7983dc4f5040e01355fac943854f3c2a1e3eb3af19e9a51",
+    "nlip_trail/compat.py": "5942cde2f84d4c2b63b34d67ca8fc5378e24cf9c9402378d4d3d391704a79aea",
+    "nlip_trail/privacy.py": "2bd66e38f8a11b790d04e71ff1a0c03f2a74cb8862449a0e1f3f1f25882d91d3",
+    "nlip_trail/privacy_extension.py": "2c44324961ae743764d691cd3d2bc2bdce20138704189f03cbf1d11c0714950e",
+    "nlip_trail/wire.py": "89d7cb04766bfe03c2fc2d95e7f30cd15a9dfa033a227417f7cb8d636c233462",
+    "nlip_trail/testbed.py": "45f6783f822bf64c86af6d5b880d352415c746ccd6a1245615297ffd97230d66",
+    "nlip_trail/deploy.py": "7bde540eff66176aac32764955419ae91b35fef6c00eb4715d8ec69ed64c16d8",
+    "nlip_trail/login.py": "a20f735ccec63596a92f6f09271986c887fb155dd7095520cf39314950c207dd",
+    "nlip_trail/extension.py": "0f476e1869b9da413703a9ddde33a8399ea1b1e1ffacd031ae6dd384a15208a0",
+    "nlip_trail/bearer.py": "77805058dd7532696459959c0dcba8a8cb8c6596de3e22f85cc094944a6e709e",
+    "nlip_trail/audit_store.py": "f454f2a1b30b57398c9ecd834e1f63698e9895c64f55356ab9c0babb3533858e",
+    "nlip_trail/demo.py": "7e1bf6499d57f5549a4aee393fcd55324e89202720c1f650356a91263714f529",
+    "nlip_trail/misuse_wire.py": "6182a130a30a125336c5ed18b94bbe6d4b13d7c0f0b0f8b769d48c4ed02f3193",
+    "nlip_trail/actor.py": "715cb858259ad6496c4d88ae9557717ee43fa3bcb1536304e9fd299609bca527",
+    "nlip_trail/wire_audit.py": "e187326747eac617b8baeb516d8d111fbe52bbf7f9509c6a0a2b9a817889090c",
+    "nlip_trail/iam_asgi.py": "6391dcac27f1eb1b35567cafb58d8a9432401faea349b09922d779491931934b",
+    "nlip_trail/iam_settings.py": "2c6b546a6d1652a5ed3f6b33e135a33c52cccc2a42bdb524e486e3eba43085bf",
+    "nlip_trail/agents.py": "1b169dbf55919de324689bc940e695f046aa074a41affd44e745b9601fbe0d3f",
+    "nlip_trail/iam_app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nlip_trail/iam_app/urls.py": "ce4094fc4b37ce79f30b5d5fd47677c20f5aba91d7ba057c0581eeca75a3a710",
+    "nlip_trail/iam_app/models.py": "2ff7caff5729e66b304ce8e03809e83d99972bd4576099f5cbe0c9dc54cbd55b",
+    "nlip_trail/iam_app/views.py": "69573ca6dec811ddb17338590db0edf210f7ae779315b68c70a26f4752c74394",
+    "nlip_trail/iam_app/admin.py": "d770e6cff15dfa29e590f20c1852877dd21a6ff0beeb6ae6945a41d8e18ab272",
+    "nlip_trail/iam_app/apps.py": "29315e5e9a0fbb9ae53ab8be964dd51702d26b9fd9c2a0093d6039e0faf08425",
+    "nlip_trail/third_party/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nlip_trail/third_party/nlip_soln_genai.py": "d468b8bfe1dad29d8c63a56e0b58264a2b9a3baa445318dab77b54f5d5e0e9c3",
+    "nlip_trail/iam_app/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nlip_trail/iam_app/migrations/0001_initial.py": "6a6c8ca6ef3008262e09448182f88f0240e0cc42cd3c54a3dfc56a5dba439a1d"
+  },
+  "checks": {
+    "retained_before_stop": true,
+    "live_revocation_refused": true,
+    "servers_stopped": true,
+    "live_expiry_refused": true,
+    "offline_after_expiry_and_revocation": true,
+    "later_revocation_signature": true,
+    "private_original_verified_offline": true,
+    "recipient_openings_verified_offline": true,
+    "public_record_excludes_private_markers": true
+  },
+  "passed": true,
+  "revocation_command": {
+    "exit": 0,
+    "stdout": "revoked 1 key(s) of gobetween@orgb\n",
+    "stderr": ""
+  },
+  "live_revocation": {
+    "started": 448.254422248,
+    "finished": 448.33061457,
+    "error": "HTTPStatusError: {\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"trail blocked ingress: credential_revoked: gobetween@orgb\\\\\\\"}\\\"}\"}",
+    "actions_added": 0
+  },
+  "audited_at": 1795275913.287876,
+  "latest_credential_expiry": 1795275913.2635157,
+  "live_expiry_refusal": "credential_expired",
+  "offline": {
+    "exit": 0,
+    "verdict": {
+      "outcome": "VALID",
+      "accepted": true,
+      "signatures": {
+        "ok": true,
+        "verified": [
+          {
+            "typ": "origin",
+            "signer": "alice@orga",
+            "kid": "DdfZ3k79VcuSIHxvi5qZa0izhapFhjhQlTCT4uJix3U",
+            "dated_by_signer": 1795275873.8227062
+          },
+          {
+            "typ": "receipt",
+            "signer": "service@orgb",
+            "kid": "yDUcBW7oYZD1H6r4Q8Ftf903H-DrNvU0_EvHSYSbkRc",
+            "dated_by_signer": 1795275873.9019203
+          },
+          {
+            "typ": "note",
+            "signer": "assistant@orga",
+            "kid": "o_pm23a5bmuX-JCwWbD9TDW7C98-1b3F-emdSDQSJ1c",
+            "dated_by_signer": 1795275873.845223
+          },
+          {
+            "typ": "note",
+            "signer": "gobetween@orgb",
+            "kid": "LNsOfMXOETpflpJjPhrzH0e9d5poX1FceIut4oTNtRg",
+            "dated_by_signer": 1795275873.8710678
+          },
+          {
+            "typ": "a.acceptance",
+            "signer": "service@orgb",
+            "kid": "yDUcBW7oYZD1H6r4Q8Ftf903H-DrNvU0_EvHSYSbkRc",
+            "dated_by_signer": 1795275873.8998108
+          }
+        ]
+      },
+      "chain": {
+        "ok": true
+      },
+      "status": {
+        "required": true,
+        "ok": true,
+        "judged_against": "acceptance",
+        "answers": [
+          {
+            "signer": "alice@orga",
+            "kid": "DdfZ3k79VcuSIHxvi5qZa0izhapFhjhQlTCT4uJix3U",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275873.884773
+            ]
+          },
+          {
+            "signer": "assistant@orga",
+            "kid": "o_pm23a5bmuX-JCwWbD9TDW7C98-1b3F-emdSDQSJ1c",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275873.888323
+            ]
+          },
+          {
+            "signer": "gobetween@orgb",
+            "kid": "LNsOfMXOETpflpJjPhrzH0e9d5poX1FceIut4oTNtRg",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275873.8936844
+            ]
+          },
+          {
+            "signer": "service@orgb",
+            "kid": "yDUcBW7oYZD1H6r4Q8Ftf903H-DrNvU0_EvHSYSbkRc",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275873.896366
+            ]
+          }
+        ]
+      },
+      "acceptance": {
+        "present": true,
+        "required": true,
+        "ok": true
+      },
+      "policy": {
+        "ok": true,
+        "refused": []
+      },
+      "disclosures": {
+        "ok": null,
+        "contents_matched": 0,
+        "contents_unmatched": 0,
+        "original_verified": null,
+        "original_text": null,
+        "original_signed_only": null,
+        "lines": []
+      },
+      "claims": {
+        "rid": "CeJOh4dq6TXfgpiNsuErqA",
+        "user": "alice@orga",
+        "said": {
+          "messagetype": null,
+          "parts": [
+            {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order two boxes of paper.",
+              "label": null
+            }
+          ]
+        },
+        "path": [
+          "alice@orga",
+          "assistant@orga",
+          "gobetween@orgb",
+          "service@orgb"
+        ],
+        "changed_by": [
+          "assistant@orga",
+          "gobetween@orgb"
+        ],
+        "service": "service@orgb",
+        "acted": {
+          "messagetype": null,
+          "parts": [
+            {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order two boxes of paper.",
+              "label": null
+            }
+          ]
+        },
+        "unchanged": false,
+        "dates_written_by_signers": {
+          "origin": 1795275873.8227062,
+          "origin_expiry": 1795276173.8227062,
+          "acceptance": 1795275873.8998108,
+          "receipt": 1795275873.9019203
+        },
+        "said_text": "Order two boxes of paper."
+      },
+      "steps": [
+        {
+          "i": 1,
+          "signer": "assistant@orga",
+          "kid": "o_pm23a5bmuX-JCwWbD9TDW7C98-1b3F-emdSDQSJ1c",
+          "changed": true,
+          "in": "Order two boxes of paper.",
+          "out": null
+        },
+        {
+          "i": 2,
+          "signer": "gobetween@orgb",
+          "kid": "LNsOfMXOETpflpJjPhrzH0e9d5poX1FceIut4oTNtRg",
+          "changed": true,
+          "in": null,
+          "out": "ORDER DESK: On behalf of a user at OrgA: Order two boxes of paper."
+        }
+      ],
+      "later_revoked": [],
+      "findings": [],
+      "limits": [
+        "Every date is a claim by its signer; no party outside the signers and login servers vouches for when anything was signed.",
+        "A status answer names a key, not a request, and anyone may ask for one; it shows what the login server stated at the date that server wrote.",
+        "A holder of a signing key can produce a record with earlier dates that this check accepts, including after the key is revoked.",
+        "Nothing here shows an event that was not recorded or a record that was not kept.",
+        "Per-hop sender proofs and sessions are not part of a record.",
+        "A service's acceptance statement is dated by the service's own key holder, as its receipt is; it is no outside witness of time.",
+        "The recipient named on a private disclosure is the holder's own unsigned label; the commitments verify the text of a line, not who decrypted it."
+      ]
+    },
+    "error": "",
+    "sockets_blocked": true
+  },
+  "privacy": {
+    "exit": 0,
+    "verdict": {
+      "outcome": "VALID",
+      "accepted": true,
+      "signatures": {
+        "ok": true,
+        "verified": [
+          {
+            "typ": "origin",
+            "signer": "alice@orga",
+            "kid": "a_jwY0Br3KahkQ4CnCPcGpKnwO9KFXyZojyr60b_4lA",
+            "dated_by_signer": 1795275916.4895155
+          },
+          {
+            "typ": "receipt",
+            "signer": "service@orgb",
+            "kid": "8hHF-6dxc4NKbypP2cllaWNppWtu6o8SnMR4YwitaWg",
+            "dated_by_signer": 1795275916.5693436
+          },
+          {
+            "typ": "note",
+            "signer": "assistant@orga",
+            "kid": "BoG7iBsO7oRX_tgIBjhVkbs2dEgBg9KqpWnDtmFypHU",
+            "dated_by_signer": 1795275916.5120735
+          },
+          {
+            "typ": "note",
+            "signer": "gobetween@orgb",
+            "kid": "8g5OT24yJzXTFJgZJlyCUKc-xec07X0irvz7h0LLHn0",
+            "dated_by_signer": 1795275916.5379384
+          },
+          {
+            "typ": "a.acceptance",
+            "signer": "service@orgb",
+            "kid": "8hHF-6dxc4NKbypP2cllaWNppWtu6o8SnMR4YwitaWg",
+            "dated_by_signer": 1795275916.565762
+          }
+        ]
+      },
+      "chain": {
+        "ok": true
+      },
+      "status": {
+        "required": true,
+        "ok": true,
+        "judged_against": "acceptance",
+        "answers": [
+          {
+            "signer": "alice@orga",
+            "kid": "a_jwY0Br3KahkQ4CnCPcGpKnwO9KFXyZojyr60b_4lA",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275916.5526543
+            ]
+          },
+          {
+            "signer": "assistant@orga",
+            "kid": "BoG7iBsO7oRX_tgIBjhVkbs2dEgBg9KqpWnDtmFypHU",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275916.5551667
+            ]
+          },
+          {
+            "signer": "gobetween@orgb",
+            "kid": "8g5OT24yJzXTFJgZJlyCUKc-xec07X0irvz7h0LLHn0",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275916.5600855
+            ]
+          },
+          {
+            "signer": "service@orgb",
+            "kid": "8hHF-6dxc4NKbypP2cllaWNppWtu6o8SnMR4YwitaWg",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275916.5627275
+            ]
+          }
+        ]
+      },
+      "acceptance": {
+        "present": true,
+        "required": true,
+        "ok": true
+      },
+      "policy": {
+        "ok": true,
+        "refused": []
+      },
+      "disclosures": {
+        "ok": true,
+        "contents_matched": 0,
+        "contents_unmatched": 0,
+        "original_verified": true,
+        "original_text": "Order two boxes of paper for Tokyo.\nAssistant private A17.\nGo-between private B28.\nService-only C39.",
+        "original_signed_only": null,
+        "lines": [
+          {
+            "i": 0,
+            "text": "Order two boxes of paper for Tokyo.\n",
+            "declared_recipient": "service@orgb"
+          },
+          {
+            "i": 1,
+            "text": "Assistant private A17.\n",
+            "declared_recipient": "service@orgb"
+          },
+          {
+            "i": 2,
+            "text": "Go-between private B28.\n",
+            "declared_recipient": "service@orgb"
+          },
+          {
+            "i": 3,
+            "text": "Service-only C39.",
+            "declared_recipient": "service@orgb"
+          }
+        ]
+      },
+      "claims": {
+        "rid": "6WrObXP1NugtIGVP1IscIg",
+        "user": "alice@orga",
+        "said": {
+          "messagetype": null,
+          "parts": [
+            {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order two boxes of paper for Tokyo.\n",
+              "label": null
+            }
+          ]
+        },
+        "path": [
+          "alice@orga",
+          "assistant@orga",
+          "gobetween@orgb",
+          "service@orgb"
+        ],
+        "changed_by": [
+          "assistant@orga",
+          "gobetween@orgb"
+        ],
+        "service": "service@orgb",
+        "acted": {
+          "messagetype": null,
+          "parts": [
+            {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order two boxes of paper for Tokyo.\n",
+              "label": null
+            }
+          ]
+        },
+        "unchanged": false,
+        "dates_written_by_signers": {
+          "origin": 1795275916.4895155,
+          "origin_expiry": 1795276216.4895155,
+          "acceptance": 1795275916.565762,
+          "receipt": 1795275916.5693436
+        },
+        "said_text": "Order two boxes of paper for Tokyo.\n"
+      },
+      "steps": [
+        {
+          "i": 1,
+          "signer": "assistant@orga",
+          "kid": "BoG7iBsO7oRX_tgIBjhVkbs2dEgBg9KqpWnDtmFypHU",
+          "changed": true,
+          "in": "Order two boxes of paper for Tokyo.\n",
+          "out": null
+        },
+        {
+          "i": 2,
+          "signer": "gobetween@orgb",
+          "kid": "8g5OT24yJzXTFJgZJlyCUKc-xec07X0irvz7h0LLHn0",
+          "changed": true,
+          "in": null,
+          "out": "ORDER DESK: On behalf of a user at OrgA: Order two boxes of paper for Tokyo.\n"
+        }
+      ],
+      "later_revoked": [],
+      "findings": [],
+      "limits": [
+        "Every date is a claim by its signer; no party outside the signers and login servers vouches for when anything was signed.",
+        "A status answer names a key, not a request, and anyone may ask for one; it shows what the login server stated at the date that server wrote.",
+        "A holder of a signing key can produce a record with earlier dates that this check accepts, including after the key is revoked.",
+        "Nothing here shows an event that was not recorded or a record that was not kept.",
+        "Per-hop sender proofs and sessions are not part of a record.",
+        "A service's acceptance statement is dated by the service's own key holder, as its receipt is; it is no outside witness of time.",
+        "The recipient named on a private disclosure is the holder's own unsigned label; the commitments verify the text of a line, not who decrypted it."
+      ]
+    },
+    "error": "",
+    "sockets_blocked": true
+  },
+  "recipient": {
+    "exit": 0,
+    "verdict": {
+      "outcome": "VALID",
+      "accepted": true,
+      "signatures": {
+        "ok": true,
+        "verified": [
+          {
+            "typ": "origin",
+            "signer": "alice@orga",
+            "kid": "a_jwY0Br3KahkQ4CnCPcGpKnwO9KFXyZojyr60b_4lA",
+            "dated_by_signer": 1795275916.4895155
+          },
+          {
+            "typ": "receipt",
+            "signer": "service@orgb",
+            "kid": "8hHF-6dxc4NKbypP2cllaWNppWtu6o8SnMR4YwitaWg",
+            "dated_by_signer": 1795275916.5693436
+          },
+          {
+            "typ": "note",
+            "signer": "assistant@orga",
+            "kid": "BoG7iBsO7oRX_tgIBjhVkbs2dEgBg9KqpWnDtmFypHU",
+            "dated_by_signer": 1795275916.5120735
+          },
+          {
+            "typ": "note",
+            "signer": "gobetween@orgb",
+            "kid": "8g5OT24yJzXTFJgZJlyCUKc-xec07X0irvz7h0LLHn0",
+            "dated_by_signer": 1795275916.5379384
+          },
+          {
+            "typ": "a.acceptance",
+            "signer": "service@orgb",
+            "kid": "8hHF-6dxc4NKbypP2cllaWNppWtu6o8SnMR4YwitaWg",
+            "dated_by_signer": 1795275916.565762
+          }
+        ]
+      },
+      "chain": {
+        "ok": true
+      },
+      "status": {
+        "required": true,
+        "ok": true,
+        "judged_against": "acceptance",
+        "answers": [
+          {
+            "signer": "alice@orga",
+            "kid": "a_jwY0Br3KahkQ4CnCPcGpKnwO9KFXyZojyr60b_4lA",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275916.5526543
+            ]
+          },
+          {
+            "signer": "assistant@orga",
+            "kid": "BoG7iBsO7oRX_tgIBjhVkbs2dEgBg9KqpWnDtmFypHU",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275916.5551667
+            ]
+          },
+          {
+            "signer": "gobetween@orgb",
+            "kid": "8g5OT24yJzXTFJgZJlyCUKc-xec07X0irvz7h0LLHn0",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275916.5600855
+            ]
+          },
+          {
+            "signer": "service@orgb",
+            "kid": "8hHF-6dxc4NKbypP2cllaWNppWtu6o8SnMR4YwitaWg",
+            "near_receipt": [
+              "good"
+            ],
+            "dated_by_login_server": [
+              1795275916.5627275
+            ]
+          }
+        ]
+      },
+      "acceptance": {
+        "present": true,
+        "required": true,
+        "ok": true
+      },
+      "policy": {
+        "ok": true,
+        "refused": []
+      },
+      "disclosures": {
+        "ok": true,
+        "contents_matched": 0,
+        "contents_unmatched": 0,
+        "original_verified": null,
+        "original_text": null,
+        "original_signed_only": null,
+        "lines": [
+          {
+            "i": 1,
+            "text": "Assistant private A17.\n",
+            "declared_recipient": "assistant@orga"
+          }
+        ]
+      },
+      "claims": {
+        "rid": "6WrObXP1NugtIGVP1IscIg",
+        "user": "alice@orga",
+        "said": {
+          "messagetype": null,
+          "parts": [
+            {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order two boxes of paper for Tokyo.\n",
+              "label": null
+            }
+          ]
+        },
+        "path": [
+          "alice@orga",
+          "assistant@orga",
+          "gobetween@orgb",
+          "service@orgb"
+        ],
+        "changed_by": [
+          "assistant@orga",
+          "gobetween@orgb"
+        ],
+        "service": "service@orgb",
+        "acted": {
+          "messagetype": null,
+          "parts": [
+            {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order two boxes of paper for Tokyo.\n",
+              "label": null
+            }
+          ]
+        },
+        "unchanged": false,
+        "dates_written_by_signers": {
+          "origin": 1795275916.4895155,
+          "origin_expiry": 1795276216.4895155,
+          "acceptance": 1795275916.565762,
+          "receipt": 1795275916.5693436
+        },
+        "said_text": "Order two boxes of paper for Tokyo.\n"
+      },
+      "steps": [
+        {
+          "i": 1,
+          "signer": "assistant@orga",
+          "kid": "BoG7iBsO7oRX_tgIBjhVkbs2dEgBg9KqpWnDtmFypHU",
+          "changed": true,
+          "in": "Order two boxes of paper for Tokyo.\n",
+          "out": null
+        },
+        {
+          "i": 2,
+          "signer": "gobetween@orgb",
+          "kid": "8g5OT24yJzXTFJgZJlyCUKc-xec07X0irvz7h0LLHn0",
+          "changed": true,
+          "in": null,
+          "out": "ORDER DESK: On behalf of a user at OrgA: Order two boxes of paper for Tokyo.\n"
+        }
+      ],
+      "later_revoked": [],
+      "findings": [],
+      "limits": [
+        "Every date is a claim by its signer; no party outside the signers and login servers vouches for when anything was signed.",
+        "A status answer names a key, not a request, and anyone may ask for one; it shows what the login server stated at the date that server wrote.",
+        "A holder of a signing key can produce a record with earlier dates that this check accepts, including after the key is revoked.",
+        "Nothing here shows an event that was not recorded or a record that was not kept.",
+        "Per-hop sender proofs and sessions are not part of a record.",
+        "A service's acceptance statement is dated by the service's own key holder, as its receipt is; it is no outside witness of time.",
+        "The recipient named on a private disclosure is the holder's own unsigned label; the commitments verify the text of a line, not who decrypted it."
+      ]
+    },
+    "error": "",
+    "sockets_blocked": true
+  }
+}
