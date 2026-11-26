@@ -1,4 +1,4 @@
-# Builds the hackathon report only. The template's own Makefile is left as it was.
+# Builds the hackathon report. acmart.cls and ACM-Reference-Format.bst are the ACM template files it needs.
 #   make -f Makefile.report report   builds report.pdf
 #   make -f Makefile.report clean    removes the report's build files
 report:
