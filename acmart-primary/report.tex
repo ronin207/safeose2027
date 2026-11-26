@@ -7,11 +7,22 @@
 % Class options: sigconf is ACM's double-column proceedings format. nonacm removes the
 % ACM rights block and conference line, which this workshop does not issue.
 % TODO(Takumi): confirm sigconf,nonacm.
-\documentclass[sigconf,nonacm]{acmart}
+% balance=false: the last page fills its left column first; the class default splits the last page into two equal short columns.
+\documentclass[sigconf,nonacm,balance=false]{acmart}
 \graphicspath{{figures/}}
 \usepackage{tikz}
 \usepackage{fontawesome5}
 \usetikzlibrary{positioning,arrows.meta,backgrounds,calc}
+% Spacing around figures and tables, tightened from the class defaults. Fonts and margins are unchanged.
+% Answer box at the end of each research question, as in the authors' earlier paper. Plain \fbox, no extra package.
+\newsavebox{\rqbox}
+\newenvironment{rqanswer}[1]{\par\smallskip\noindent\begin{lrbox}{\rqbox}\begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}\textbf{In answer to #1:}\begin{itemize}}{\end{itemize}\end{minipage}\end{lrbox}\fbox{\usebox{\rqbox}}\par\smallskip}
+% Columns are not stretched to equal height: the class default (\flushbottom) opened gaps above section headings.
+\raggedbottom
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
 
 \begin{document}
 
@@ -31,11 +42,11 @@
 The Natural Language Interaction Protocol (NLIP) lets agents in different organisations pass a user's request along a chain, and the model in each agent may rewrite the request before forwarding it.
 We address how such a chain can authenticate its participants and its declared request history while it continues to enforce its rules as credentials change.
 We present nlip-trail, an identity integration built from existing standards on UIUC's NLIP security framework and NLIP's development login server.
-It provides cross-organisation credential verification, a credential lifecycle, an authenticated request history and shared conformance checks.
+It provides cross-organisation credential verification, a credential lifecycle, an authenticated declared forwarding history and shared conformance checks.
 In the tested unextended implementation, we reproduce a session takeover and the retransmission of earlier nonce values.
-In an in-process test of ten misuse cases, the integration refuses 8 before the service acts, where a revoked key is refused once no good status is remembered for it.
 A matched comparison with sender-bound tokens and signed HTTP requests demonstrated no additional attribution, and the integration returns the signed objects with the reply at about three times the message bytes.
 In lifecycle runs over TLS on one machine, replacement keys carried later requests, and a revoked key remained usable until its remembered status expired.
+In the tested interruption and lost-reply sequences, retries installed the already-issued key and credential without duplicate issuance.
 \end{abstract}
 
 \maketitle
@@ -50,6 +61,9 @@ In lifecycle runs over TLS on one machine, replacement keys carried later reques
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{report}
+
+\appendix
+\input{sections/08-appendix}
 
 
 \end{document}

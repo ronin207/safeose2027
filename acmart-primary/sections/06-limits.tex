@@ -3,9 +3,11 @@
 
 \textbf{Limitations.}
 An administrator authorises each name, and the trusted organisations and role rules are configured by hand.
+Two parts of the lifecycle are not built: a login server's own key is not replaced, and a conversation token is tied to a name and not to a key, so it is not dropped when the key is rotated.
+% source: src/nlip_trail/lifecycle.py (policies 4, 6)
 Both organisations ran on one machine, and requests follow a single chain.
-The service asks the user's login server about every request, so it acts on nothing when that server cannot be reached.
-A replayed message is refused after a receiver restarts only when replay memory is kept on disk, as in our lifecycle deployment.
+With cancellation checking enabled, the service asks the user's login server about every request, so it acts on nothing when that server cannot be reached.
+By default, replay memory does not survive a restart, and our lifecycle deployment keeps it on disk.
 The installation retry covers the interruptions that we tested, and not a power loss at an arbitrary moment, concurrent writers, or a private key damaged after its credential was issued.
 % source: docs/acceptance-rules.md, rules 9, 11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py (docstrings)
 No independently implemented live endpoint has exchanged messages with ours.
@@ -13,7 +15,9 @@ No independently implemented live endpoint has exchanged messages with ours.
 \textbf{Privacy.}
 By default, every agent's server can read the user's original request.
 An optional profile gives each agent only the lines configured for it and encrypts the original to the service.
-In both, every agent learns who the user is, and $r$ links the request across agents.
+In both, every agent learns who the user is, and one request identifier links the request across agents.
+Login servers observe credential-status queries and, with cancellation checking enabled, the service's per-request cancellation queries.
+% source: docs/trade-offs.md (Privacy)
 
 \textbf{Usability.}
 The user performs no extra step per request, whereas an operator must provision keys and trust rules, and we ran no study with people.

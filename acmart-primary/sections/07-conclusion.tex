@@ -1,8 +1,11 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We implemented and evaluated an identity integration for NLIP forwarding chains, which covers cross-organisation credential verification, a credential lifecycle, an authenticated request history and shared conformance checks.
-In the tested unextended implementation, we reproduced a session takeover and the retransmission of earlier nonce values.
-Compared with the guidelines configuration, the integration made further checks at the service and returned signed evidence with the reply, and a matched comparison demonstrated no additional attribution.
-The tested lifecycle sequences completed as specified, at the cost of larger messages and of a period after a revocation in which the service still acts.
-Separate networks and a second live NLIP implementation remain future work.
+We implemented and evaluated an identity integration for NLIP forwarding chains.
+It verifies each party's credential and the declared forwarding history at the service, and it returns the signed evidence to the client with the reply.
+In the tested sequences, replacement keys carried later requests, and interrupted installations finished with the key and credential already issued.
+Carrying the signed history enlarges messages, and remembered key status leaves a period after a revocation in which the service still acts.
+
+\textbf{Future work.}
+Further evaluation could place organisations on separate networks and exchange messages with an independently implemented endpoint.
+Further extensions could support login-server key replacement and branching requests; an operator study could assess provisioning and trust-rule usability.

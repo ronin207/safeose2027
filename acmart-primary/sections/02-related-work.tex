@@ -1,4 +1,4 @@
-\section{Background and Related Work}
+\section{Related Work}
 \label{sec:related}
 
 \textbf{NLIP.}
@@ -7,14 +7,18 @@ ECMA-434 requires a client to authenticate the agent it contacts~\cite{ecma434}.
 The security guidelines recommend sender-bound tokens, short token lifetimes, key rotation and revocation, and they also cover delegated flows and logging along a chain~\cite{nlip-guidelines}.
 UIUC's security extensions provide hooks at the entry and exit of an agent and do not cover what the agent does in between~\cite{uiuc-extensions}.
 
-\textbf{Related mechanisms.}
+Related mechanisms fall into three categories.
+
+\textbf{Binding a request to its sender.}
 DPoP binds a token to a key held by its sender~\cite{rfc9449}.
 HTTP Message Signatures sign selected parts of a request, and such a signature can remain verifiable when intermediaries forward the request~\cite{rfc9421}.
+
+\textbf{Signed records of forwarding.}
 ARC adds a signed record at each server that forwards an email~\cite{rfc8617}.
 Signed delegation ancestry has each operator sign the outputs it releases, and in its co-signed variant both operators sign each hand-off~\cite{ancestry}.
+
+\textbf{Context within one trust domain.}
 OAuth Transaction Tokens carry the context of one request through the services of a single trust domain~\cite{transaction-tokens}.
 
-These mechanisms already provide sender binding, request signing and records of forwarding.
-Our work applies the first and the third inside NLIP's message format, with credentials from NLIP's login server.
-Section~\ref{sec:evaluation} runs it against the guidelines' combination of DPoP and signed requests, and compares it with delegation ancestry and Transaction Tokens by analysis.
-We do not present the integration itself as a research advance.
+Our work applies the first two categories inside NLIP's message format, with credentials from NLIP's login server.
+Section~\ref{sec:evaluation} runs it against the guidelines' combination of DPoP and signed requests, and compares it with delegation ancestry and Transaction Tokens by analysis only.
