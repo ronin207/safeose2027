@@ -1,5 +1,0 @@
-{"hook": "server_ingress", "seconds": 0.014646793000110847}
-{"hook": "client_egress", "seconds": 0.031219103000012183}
-{"hook": "client_ingress", "seconds": 0.008999453000114954}
-{"hook": "server_egress", "seconds": 0.000223960999846895}
-{"hook": "server_ingress", "seconds": 0.0005804630000056932}

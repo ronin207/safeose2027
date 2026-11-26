@@ -1,8 +1,0 @@
-{
-  "status": "First executed TLS attempt, before review corrections. Cases 2 and 5 used surrogate observations and must not be claimed as executed token theft or note removal. Retained as historical evidence, not completion.",
-  "sha256": {
-    "results/tls_only.md": "a300651f3d8a89a21ac98938c55792599b649738bf684a995deb76dfac0bdf8a",
-    "results/tls_only.json": "3fd5fed831586433556b3618b22e24f6f4cb46b84065e829f1c6b4fc2d531516",
-    "evaluation/run_tls_only.py": "538f7722a553e404747a8e8c8a177f3b3a7fff008de7bdbf01104b6564e23cbe"
-  }
-}

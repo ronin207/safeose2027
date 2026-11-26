@@ -1,9 +1,0 @@
-{
-  "status": "partial archive; per-agent run still active",
-  "files": {
-    "results/models_repeated.md": "3eb52fab4577ed2c58cbe0e92e7d3f192dc005cb6ba850dea72a315266054a62",
-    "results/models_repeated.json": "eca7536aa69e4419ef2cc924cf561857587a8216731a907052974710f6591649",
-    "results/verification/2026-11-21/source.json": "515049d19c1b252ca008ed170382d15c15fbd3e74addb775b5bb82153de6936d",
-    "results/verification/2026-11-21/pytest.xml": "0a64f0797d5a829469fa9f23f3ae7a1d7bec6630b880f5461588f617224523f3"
-  }
-}
