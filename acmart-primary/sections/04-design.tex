@@ -1,61 +1,113 @@
 \section{Design}
-% Budget: 1.3 pages. Bullet draft.
+\label{sec:design}
 
-\begin{itemize}
-  \item \textbf{Key idea.} The user's exact words and one signed note per forwarding agent travel inside the NLIP message, so the party that acts and the party that asked can each check the whole path.
-\end{itemize}
+We build the identity layer on NLIP's development login server and UIUC's extension hooks.
+It has three parts: credentials and trust across organisations (Section~\ref{sec:creds}), authentication of every message and of the request's history (Section~\ref{sec:objects}), and the credential lifecycle (Section~\ref{sec:lifecycle}).
 
-\subsection{Assumptions}
-\begin{itemize}
-  \item A request follows a single chain of agents. A request that splits across several agents is refused.
-  \item A party trusts organisations, never individual keys. Its rules file names each trusted organisation and, by exact name, which identities may act in which role.
-  \item A key is accepted for a name only when that organisation's login server signed a credential binding the two, the credential has not expired, and the login server reports the key as good.
-  \item If a login server cannot be reached and no recent answer is remembered, the key is refused.
-  % source: docs/acceptance-rules.md, rules 1, 3, 5, 7, 9
-\end{itemize}
+\subsection{Credentials and Trust}
+\label{sec:creds}
+An identity is a name within an organisation, such as \texttt{agent@orga}.
+A name becomes bound to a key in three steps.
+First, an administrator of the organisation authorises enrolment by issuing a one-time code for that name.
+Second, the party $X$ creates its own key pair and proves to its organisation's login server $L$ that it holds the private key.
+Third, $L$ issues a credential with an expiry time,
+\[ c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}}). \]
+% source: src/nlip_trail/lifecycle.py (policy 1); src/conformance/v1/schemas.json (cred)
+Each party holds its own credential, as Figure~\ref{fig:model} shows.
 
-\subsection{Signed Objects}
-\begin{itemize}
-  \item \textbf{Original.} The user's app signs her exact words with a request identifier, the first recipient, and the times of issue and expiry.
-  \item \textbf{Note.} Each forwarding agent signs the hash of the request it received, the hash of the request it sends, whether it changed the text, the parties it received from and sends to, and a link to the previous note.
-  \item \textbf{Sender proof.} The party that sends a message signs a hash of that message with a one-time identifier and the intended recipient. This ties the session to the sender and lets the receiver refuse a message it has seen before.
-  \item \textbf{Receipt.} The acting service signs the hash of the original, the hash and length of the trail it verified, what it did, and the hash of its result.
-  \item \textbf{Encoding.} Objects are canonical JSON (RFC 8785), signed with Ed25519 and hashed with SHA-256. A key is named by the hash of its public key.
-  % source: conformance/v1/schemas.json (fields of origin, note, proof, receipt)
-\end{itemize}
+Another party accepts this binding only through its own configuration.
+Its rules file lists the organisations that it trusts with the addresses of their login servers, from which it fetches each login server's key over TLS.
+The file also lists, by exact name, which identities may act in which role.
+Issuing a credential therefore grants nothing in another organisation by itself, and a login server cannot vouch for a name outside its own organisation.
+To be found, each agent publishes its credential at a fixed address on its own server.
+Anyone can publish a credential, so a party that presents one must also sign something new with the matching key.
+Finally, the receiver asks $L$ whether that key is still good, and remembers the signed answer for up to 10 seconds by default.
+If $L$ cannot be reached and no fresh answer is remembered, the key is refused.
+% source: docs/acceptance-rules.md, rules 1, 2, 3, 4, 5, 8, 9; src/nlip_trail/lifecycle.py (policy 1, last sentence)
 
-\subsection{Flow}
-\begin{itemize}
-  \item Figure~1 will show the parties and the six steps. % figure: the system model diagram, to be exported to PDF
-  \item (1) Alice's app signs the original and sends it to the assistant.
-  \item (2) Each agent that receives a message authenticates the sender, refuses a message it has seen before, and checks every signature in the trail.
-  \item (3) Each forwarding agent removes the trail before its model reads the message, and adds the trail back with its own note after the model has written the outgoing request.
-  \item (4) The acting service checks the original and the whole trail, asks the user's login server whether the request was cancelled, and only then acts.
-  \item (5) The service returns its signed receipt, and the reply travels back through the same agents.
-  \item (6) Alice's app checks the returned trail against the receipt.
-  % source: nlip_trail/extension.py (module description of the four hook positions)
-\end{itemize}
+\subsection{Signed Objects and Acceptance}
+\label{sec:objects}
+Let $\mathsf{H}$ be SHA-256 over canonical JSON (RFC 8785).
+We write $\mathsf{Sig}_X(\cdot)$ for a signed object, which consists of the listed fields and an Ed25519 signature under the key of $X$, so that the hash of a signed object covers its signature.
+The equations below are schematic.
+They omit the object's type and version, the signer's name and key identifier, and issuance times.
 
-\subsection{Keys Across Organisations}
-\begin{itemize}
-  \item \textbf{Discovery.} Each agent publishes its credential at a fixed address on its own server. Publishing proves nothing by itself: the presenter must also sign something fresh with the matching key.
-  \item \textbf{Status.} A key's status is asked from its own login server and remembered for 10 seconds. The answer is signed and tied to the question.
-  \item \textbf{Revocation, withdrawal, cancellation.} A revoked key is refused once the remembered answer runs out. An organisation removed from the rules file is refused from the next message. A user can cancel one request, and only the acting service checks the cancellation, once, before it acts.
-  % source: docs/acceptance-rules.md, rules 4, 8, 10, 11
-  \item \textbf{Enrolment.} An administrator issues a one-time code for one name. The agent creates its own key, proves that it holds it, and receives a credential.
-  \item \textbf{Renewal and rotation.} Renewal keeps the key and extends the credential. Rotation replaces the key, and the old key is reported as revoked from that moment.
-  \item \textbf{Recovery.} Only an administrator can recover a name. Every earlier key of that name is revoked before the new key is enrolled.
-  \item \textbf{Not built.} A login server's own key is not replaced. Agents restart to load a new key.
-  % source: nlip_trail/lifecycle.py (policies 1, 2, 3, 5, 6); docs/third-plan-design.md
-\end{itemize}
+For an NLIP message $M$, let $\mathsf{c}(M)$ be its content, which is every part except session tokens and our envelope.
+Let $\mathsf{w}(M)$ be the message without our envelope, session tokens included.
+Let $\mathsf{e}(M)$ be the original, the notes and the receipt in the envelope, together with one further field that is empty in the configuration described here.
+Let $m_0$ be the content of the user's request and $m_i$ the content of the request that agent $F_i$ sends, with $F_0 = C$ and $F_{n+1} = S$.
+One request with identifier $r$ and its reply use four types of signed object:
+\begin{align*}
+  o     &= \mathsf{Sig}_C(r, F_1, t_{\mathrm{exp}}, m_0) \\
+  \nu_i &= \mathsf{Sig}_{F_i}(r, i, F_{i-1}, \mathsf{H}(m_{i-1}), \mathsf{H}(m_i), F_{i+1}, d_i, \mathsf{H}(\nu_{i-1})) \\
+  \pi   &= \mathsf{Sig}_X(Y, j, q, \mathsf{H}(\mathsf{w}(M)), \mathsf{H}(\mathsf{e}(M))) \\
+  \rho  &= \mathsf{Sig}_S(r, \mathsf{H}(o), \mathsf{H}([\mathsf{H}(\nu_1), \dots, \mathsf{H}(\nu_n)]), n, m_n, \mathsf{H}(m_{\mathrm{res}}))
+\end{align*}
+% source: src/conformance/v1/schemas.json (origin, note, proof, receipt);
+% src/nlip_trail/core.py (content_of, wire_of, trail_part, make_origin, make_note, make_proof, make_receipt)
+The \emph{original} $o$ is the content of the user's request as the client signed it, addressed to $F_1$.
+The \emph{note} $\nu_i$ records that $F_i$ received $m_{i-1}$ from $F_{i-1}$ and sent $m_i$ to $F_{i+1}$.
+Its flag $d_i$ states whether the two contents differ, and it links to the previous object by hash, where $\nu_0$ stands for $o$.
+The \emph{sender proof} $\pi$ is signed by the sender $X$ of a message $M$ to $Y$.
+It carries a one-time identifier $j$ and covers the message and the signed objects in its envelope.
+Its field $q$ is empty in a request, and in a reply it is the $j$ of the request that the reply answers.
+The \emph{receipt} $\rho$ is created by the service for the reply.
+It records the original and the notes that the service verified, the content $m_n$ that it acted on, and the hash of the content $m_{\mathrm{res}}$ of its reply.
+A request carries $\pi$, $o$ and the notes so far, and the reply also carries $\rho$.
+In Figure~\ref{fig:model}, steps 1 to 3 are the request with zero, one and two notes, and step 4 is the reply.
+
+\textbf{Accepting a request.}
+In the full profile, a receiver $Y$ accepts a request $M$ from $X$ that carries $\pi$, $o$ and $\nu_1, \dots, \nu_k$ only if four checks pass.
+(1)~\emph{Sender.} $\pi$ verifies under the key of $X$, names $Y$, is recent, and its two hashes equal $\mathsf{H}(\mathsf{w}(M))$ and $\mathsf{H}(\mathsf{e}(M))$. In addition, $j$ is new to $Y$, and a session that already exists belongs to $X$.
+(2)~\emph{Original.} $o$ verifies, is within its validity time, and $r$ is new to $Y$.
+(3)~\emph{History.} If $k = 0$, then $X = C$, $o$ is addressed to $Y$, and $\mathsf{c}(M) = m_0$. Otherwise, every $\nu_i$ verifies and carries $r$ and its position $i$. Each note links to the previous object by hash, is signed by the party that the previous object addressed, and names the previous signer as its source.
+The first note repeats $\mathsf{H}(m_0)$ as its incoming hash, and each later note repeats the outgoing hash of the note before it.
+Each note also states $d_i$ correctly and carries a valid time. No party appears twice, and the last note is signed by $X$, is addressed to $Y$, and has $\mathsf{H}(m_k) = \mathsf{H}(\mathsf{c}(M))$.
+(4)~\emph{Credentials.} Every signer holds an unexpired credential from a login server in the rules of $Y$, is allowed in its role, and its key is reported as good.
+% source: src/nlip_trail/core.py (verify_proof, verify_trail); src/nlip_trail/extension.py (_server_ingress)
+Before it acts, the service also checks its own credential and asks the user's login server whether $r$ was cancelled.
+
+\textbf{Accepting a reply.}
+A party accepts a reply only if the sender proof of the expected peer verifies, is recent, and matches the hashes of the reply's message and envelope.
+It then requires $q$ to equal the $j$ of its pending request, which binds the reply to that request and does not by itself authenticate the sender.
+The client then verifies $\rho$, compares it with the original that it saved and with the returned notes, and verifies the returned history again up to the content that $\rho$ says the service acted on.
+If the content of the reply differs from the hash in $\rho$, the client reports that the reply was reworded and does not refuse it.
+% source: src/nlip_trail/core.py (verify_reply); src/nlip_trail/extension.py (_client_ingress)
+In the example of Section~\ref{sec:problem}, $o$ contains $m_0$ and is the same on every hop, $\nu_1$ binds $\mathsf{H}(m_0)$ to $\mathsf{H}(m_1)$ under the key of $F_1$, and $\nu_2$ binds $\mathsf{H}(m_1)$ to $\mathsf{H}(m_2)$ under the key of $F_2$.
+The service can therefore check that $m_2$, on which it acts, descends from $m_0$ through the two named agents.
+The notes are a signed account of what each agent received and sent, and not proof that a rewrite was correct.
+
+\subsection{Credential Lifecycle}
+\label{sec:lifecycle}
+A credential changes in four ways.
+Renewal keeps the key and extends the credential.
+Rotation replaces the key, and the login server reports the old key as revoked from that moment.
+After a credential expires, the party enrols again with a new code.
+If a key is lost or revoked, only an administrator can recover the name, and every earlier key of that name is revoked first.
+% source: src/nlip_trail/lifecycle.py (policies 2, 3, 5)
+Independently of the credential, a party stops trusting an organisation as soon as the organisation is removed from its rules file, and a user can cancel one request before the service acts on it.
+% source: docs/acceptance-rules.md, rules 10, 11
+
+Enrolment, rotation and recovery each ask the login server for a credential and then install a new key, and either step can be interrupted.
+The installing party therefore keeps the new key as pending until the key and its credential are both installed.
+On a retry, it first asks the login server, with a signed query that changes nothing, whether a credential was already issued for the pending key.
+If so, it installs that pair and requests no further key.
+% source: src/nlip_trail/lifecycle_deploy.py (_pending, _adopt, _write_atomic); src/nlip_trail/lifecycle.py ("credential" request); docs/third-plan-design.md, 3.1 and 3.3
+
+Three parts are not built.
+A login server's own key is not replaced, and agents restart to load a new key.
+In addition, a conversation token is tied to a name and not to a key, so it is not dropped when the key is rotated.
+% source: src/nlip_trail/lifecycle.py (policies 4, 6)
 
 \subsection{Implementation on NLIP}
-\begin{itemize}
-  \item The design is one UIUC security extension registered at the four hook positions: server ingress, server egress, client egress and client ingress.
-  \item UIUC's client egress hook sees only the outgoing session. The link between the request an agent received and the request it sends is therefore made by our forwarding code inside the agent.
-  \item NLIP's sample agents do not forward a request to another NLIP agent, so we wrote the forwarding agent on top of them~\cite{nlip-soln}.
-  \item The login server is NLIP's development login server at commit 7b9fa9c with two added applications, one for key status and one for the key lifecycle~\cite{nlip-iam}.
-  \item The trail is never carried in the fields that NLIP makes a receiver return unchanged.
-  \item The repository contains 348 test vectors with expected verdicts and a written procedure. A second checker, written in another language and importing none of our code, matches all 348.
-  % source: docs/codex-third-plan-1314-review.md; conformance/v1/README.md
-\end{itemize}
+We implement the design as one UIUC security extension, registered at the four hook positions of server ingress, server egress, client egress and client ingress.\footnote{Code and evaluation artifacts: repository address to be added.}
+% TODO(Takumi): repository address for the footnote.
+UIUC's client egress hook sees only the outgoing session, so our forwarding code inside the agent links the request that an agent received to the request that it sends.
+The sample chat agent that we adapted does not forward a request to another NLIP agent, so we wrote the forwarding agent on top of its model client~\cite{nlip-soln}.
+% source: docs/evidence-ledger.md (nlip_soln, selected files)
+The login server is NLIP's development login server at commit 7b9fa9c with two added applications, one for key status and one for the lifecycle~\cite{nlip-iam}.
+The signed objects travel inside the NLIP message, whereas discovery, status and lifecycle operations use separate HTTPS endpoints.
+The repository also contains 348 test vectors with expected verdicts, and a second checker, written for Node without our Python code, matches all 348.
+% source: src/conformance/v1/ (178 + 40 + 101 + 29); archive/verification/2026-11-24-codex-1314-fresh/vm-conformance.json
+This agreement covers the static format of the signed objects and messages, and the checker's author had seen parts of our code beforehand.
+% source: src/conformance/independent-node/README.md

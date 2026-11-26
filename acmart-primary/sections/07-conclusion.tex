@@ -1,9 +1,8 @@
 \section{Conclusion}
-% Budget: 0.2 page. Bullet draft.
+\label{sec:conclusion}
 
-\begin{itemize}
-  \item \textbf{Findings.} A user's signed words and one signed note per agent can be carried through NLIP agents that rewrite the request, inside NLIP's message format and UIUC's extension hooks. The design refuses 8 of the plan's ten misuse cases before the service acts, accepts all 24 honest model rewrites, and adds 135\,ms per forwarding agent.
-  \item \textbf{What it does not add.} Against sender-bound tokens and signed requests with logs kept, the trail identifies the same agent in every request of the matched comparison. Its difference is that the evidence returns with the reply.
-  \item \textbf{Limits.} A revoked key works for up to 10 seconds, a missing note is found only after the action, and an unrecorded agent is not found at all.
-  \item \textbf{Next steps.} Run the two organisations on separate networks, support requests that split across agents, and have a second NLIP implementation run the 348 vectors.
-\end{itemize}
+We implemented and evaluated an identity integration for NLIP forwarding chains, which covers cross-organisation credential verification, a credential lifecycle, an authenticated request history and shared conformance checks.
+In the tested unextended implementation, we reproduced a session takeover and the retransmission of earlier nonce values.
+Compared with the guidelines configuration, the integration made further checks at the service and returned signed evidence with the reply, and a matched comparison demonstrated no additional attribution.
+The tested lifecycle sequences completed as specified, at the cost of larger messages and of a period after a revocation in which the service still acts.
+Separate networks and a second live NLIP implementation remain future work.

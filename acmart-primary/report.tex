@@ -1,16 +1,24 @@
 % SafeOSE '27 hackathon report, Area 02 (NLIP).
-% Status: bullet-point draft of every section, 24 November 2026. Not yet compiled.
+% Status: full prose draft, 26 November 2026, for Codex's final review. Not submitted.
 % Limit: 5 pages of main content plus 2 pages of references and appendix.
 % Every number carries a "% source:" comment naming the result file it comes from.
+% Paths in those comments are relative to the repository root.
 %
 % Class options: sigconf is ACM's double-column proceedings format. nonacm removes the
 % ACM rights block and conference line, which this workshop does not issue.
 % TODO(Takumi): confirm sigconf,nonacm.
 \documentclass[sigconf,nonacm]{acmart}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usetikzlibrary{positioning,arrows.meta,backgrounds,calc}
 
 \begin{document}
 
-% TODO(Takumi): working title, yours to change.
+% TODO(Takumi): working title, yours to change. It predates the decision to lead with
+% identity verification and credential lifecycle. Proposed replacement, not applied:
+%   nlip-trail: Cross-Organisation Identity Verification and Credential Lifecycle
+%   for NLIP Forwarding Chains
 \title{Carrying a User's Signed Request Through NLIP Agents That Rewrite It}
 
 % TODO(Takumi): names and affiliations, as the single-blind rule requires. Placeholder only.
@@ -20,8 +28,14 @@
   \country{Country to be confirmed}}
 
 \begin{abstract}
-% Written last, from the final section text.
-Abstract to be written after the sections are agreed.
+The Natural Language Interaction Protocol (NLIP) lets agents in different organisations pass a user's request along a chain, and the model in each agent may rewrite the request before forwarding it.
+We address how such a chain can authenticate its participants and its declared request history while it continues to enforce its rules as credentials change.
+We present nlip-trail, an identity integration built from existing standards on UIUC's NLIP security framework and NLIP's development login server.
+It provides cross-organisation credential verification, a credential lifecycle, an authenticated request history and shared conformance checks.
+In the tested unextended implementation, we reproduce a session takeover and the retransmission of earlier nonce values.
+In an in-process test of ten misuse cases, the integration refuses 8 before the service acts, where a revoked key is refused once no good status is remembered for it.
+A matched comparison with sender-bound tokens and signed HTTP requests demonstrated no additional attribution, and the integration returns the signed objects with the reply at about three times the message bytes.
+In lifecycle runs over TLS on one machine, replacement keys carried later requests, and a revoked key remained usable until its remembered status expired.
 \end{abstract}
 
 \maketitle
@@ -36,5 +50,6 @@ Abstract to be written after the sections are agreed.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{report}
+
 
 \end{document}

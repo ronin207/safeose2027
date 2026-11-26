@@ -1,16 +1,26 @@
 \section{Limitations and Trade-offs}
-% Budget: 0.4 page. Bullet draft. Area 02 asks for the four trade-offs.
+\label{sec:limits}
 
-\begin{itemize}
-  \item \textbf{What a signature does not show.} The trail shows what each signer claimed. It does not show that a rewrite was right, and it cannot reveal an agent that never recorded itself.
-  \item \textbf{Late detection.} A note left out of an otherwise consistent trail is caught by the user's app only after the service has acted.
-  \item \textbf{Revocation delay.} A revoked or rotated key keeps working for up to the remembered time of 10 seconds. A shorter time means more calls to the login server.
-  \item \textbf{Availability.} The acting service asks the user's login server about every request. If that server cannot be reached, nothing is acted on.
-  % source: docs/acceptance-rules.md, rules 8, 9, 11
-  \item \textbf{Scope of the tests.} Requests follow a single chain. Both organisations ran on one machine. Dates in signed objects are the signer's own statement. The key lifecycle was not run together with the privacy mode.
-  \item \textbf{Privacy.} In the privacy mode each agent receives only the lines configured for it, and the exact original is encrypted to the acting service. Every agent still learns who the user is, and one request identifier links the request across agents.
-  \item \textbf{Usability.} The user does nothing extra. No study with people was run.
-  \item \textbf{Deployment.} Agents can adopt the extension one at a time inside NLIP's message format. A path that is only partly adopted gives assurance for the adopted hops only.
-  \item \textbf{Accountability.} A note shows what its signer claimed. It does not by itself decide who is to blame.
-  % source: docs/trade-offs.md; results/capabilities.md; plan.md "Trade-offs"
-\end{itemize}
+\textbf{Limitations.}
+An administrator authorises each name, and the trusted organisations and role rules are configured by hand.
+Both organisations ran on one machine, and requests follow a single chain.
+The service asks the user's login server about every request, so it acts on nothing when that server cannot be reached.
+A replayed message is refused after a receiver restarts only when replay memory is kept on disk, as in our lifecycle deployment.
+The installation retry covers the interruptions that we tested, and not a power loss at an arbitrary moment, concurrent writers, or a private key damaged after its credential was issued.
+% source: docs/acceptance-rules.md, rules 9, 11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py (docstrings)
+No independently implemented live endpoint has exchanged messages with ours.
+
+\textbf{Privacy.}
+By default, every agent's server can read the user's original request.
+An optional profile gives each agent only the lines configured for it and encrypts the original to the service.
+In both, every agent learns who the user is, and $r$ links the request across agents.
+
+\textbf{Usability.}
+The user performs no extra step per request, whereas an operator must provision keys and trust rules, and we ran no study with people.
+
+\textbf{Deployment.}
+Agents can adopt the extension one at a time through an opt-in route for parties without it, and a partly adopted path gives assurance for the adopted hops only.
+% source: docs/trade-offs.md; docs/adoption-design.md
+
+\textbf{Accountability.}
+When several agents reword a request, the notes do not single out the one that added harmful text.

@@ -1,0 +1,93 @@
+%% figures/system-model.tex: Figure 1, self-contained. A black-and-white protocol sequence diagram.
+%% Each envelope shows what the NLIP message holds on that hop. No legend: the caption defines
+%% the symbols, and the report text uses the same letters.
+%% report.tex needs: \usepackage{tikz} \usepackage{fontawesome5}
+%% and \usetikzlibrary{positioning,arrows.meta,backgrounds,calc}
+%% Drawn at true size (no scaling), 16 cm wide, for a two-column figure.
+%% Notation: \pi sender proof, o original, \nu_i note of hop i, \rho receipt, m_i the request that agent i sends,
+%% c_X the credential of party X.
+\tikzset{
+  nthead/.style={draw=black, line width=0.5pt, fill=white, rounded corners=1.5pt, minimum height=0.58cm, minimum width=2.3cm, align=center, inner sep=2pt, font=\sffamily\bfseries\footnotesize, text=black},
+  ntstep/.style={circle, draw=black, line width=0.5pt, fill=white, inner sep=0.8pt, minimum size=0.36cm, font=\sffamily\bfseries\scriptsize, text=black},
+  ntbadge/.style={draw=black, line width=0.4pt, fill=white, rounded corners=1.5pt, font=\sffamily\scriptsize, text=black, inner xsep=3pt, inner ysep=2pt},
+  ntlife/.style={draw=black!40, line width=0.5pt},
+  ntmsg/.style={-{Latex[length=5.5pt,width=4.5pt]}, draw=black, line width=0.8pt},
+  ntact/.style={fill=white, draw=black, line width=0.5pt, minimum width=0.2cm, minimum height=0.46cm, inner sep=0pt, anchor=north},
+  ntblk/.style={font=\footnotesize, minimum height=0.4cm, minimum width=0.46cm, inner xsep=2pt, inner ysep=0pt, outer sep=0pt, rounded corners=1.5pt, text=black},
+  ntorig/.style={ntblk, fill=black, draw=black, text=white},
+  ntnote/.style={ntblk, fill=black!14, draw=black},
+  ntrec/.style={ntblk, fill=white, draw=black, line width=1pt},
+  ntproof/.style={ntblk, fill=white, draw=black!70, densely dashed},
+  ntenv/.style={draw=black!50, line width=0.5pt, fill=white, rounded corners=2pt, inner xsep=3pt, inner ysep=2.5pt, anchor=south},
+  ntsmall/.style={font=\sffamily\scriptsize, text=black, inner sep=1pt},
+}
+\providecommand{\ntB}[2]{\tikz[baseline=(b.base)]\node[#1](b){#2};}
+\providecommand{\ntP}{\ntB{ntproof}{$\pi$}}
+\providecommand{\ntO}{\ntB{ntorig}{$o$}}
+\providecommand{\ntN}[1]{\ntB{ntnote}{$\nu_{#1}$}}
+\providecommand{\ntR}{\ntB{ntrec}{$\rho$}}
+\providecommand{\ntM}[1]{\hspace{3pt}{\footnotesize #1}\hspace{1pt}}
+\providecommand{\ntmail}{\textcolor{black!70}{\faEnvelope[regular]}\hspace{3pt}}
+\providecommand{\ntgap}{\hspace{1.5pt}}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily\small]
+\def\xApp{2.9}\def\xAst{6.8}\def\xGb{10.7}\def\xSvc{14.6}
+\def\yA{-0.85}\def\yB{-1.8}\def\yC{-2.75}\def\yRe{-3.3}\def\yD{-4.2}
+
+% parties, each holding a credential from its organisation
+\node[nthead] (app) at (\xApp,0.62) {\faMobile*\;\,Client $C$};
+\node[nthead] (ast) at (\xAst,0.62) {\faRobot\;\,Agent $F_1$};
+\node[nthead] (gb)  at (\xGb,0.62)  {\faRobot\;\,Agent $F_2$};
+\node[nthead] (svc) at (\xSvc,0.62) {\faServer\;\,Service $S$};
+\node[ntbadge, anchor=west] at ([xshift=-7pt,yshift=1pt]app.north east) {\faIdBadge\,$c_C$};
+\node[ntbadge, anchor=west] at ([xshift=-7pt,yshift=1pt]ast.north east) {\faIdBadge\,$c_{F_1}$};
+\node[ntbadge, anchor=west] at ([xshift=-7pt,yshift=1pt]gb.north east)  {\faIdBadge\,$c_{F_2}$};
+\node[ntbadge, anchor=west] at ([xshift=-7pt,yshift=1pt]svc.north east) {\faIdBadge\,$c_S$};
+
+% organisations and their login servers
+\draw[black!60, line width=0.5pt] (1.7,1.18) -- (1.7,1.46) -- (8.3,1.46) -- (8.3,1.18);
+\draw[black!60, line width=0.5pt] (9.5,1.18) -- (9.5,1.46) -- (16.1,1.46) -- (16.1,1.18);
+\node[ntsmall, anchor=south, font=\sffamily\footnotesize] at (5.0,1.51)  {\faUniversity\;\,\textbf{Login server A}};
+\node[ntsmall, anchor=south, font=\sffamily\footnotesize] at (12.8,1.51) {\faUniversity\;\,\textbf{Login server B}};
+
+\node[font=\large, text=black] at (0.35,0.67) {\faUser};
+\node[ntsmall, font=\sffamily\bfseries\footnotesize, anchor=north] at (0.35,0.35) {User};
+\draw[ntmsg] (0.72,0.73) -- ([yshift=3.1pt]app.west) node[midway, above=-1pt, ntsmall] {request};
+\draw[ntmsg] ([yshift=-3.1pt]app.west) -- (0.72,0.51) node[midway, below=-1pt, ntsmall] {result};
+
+% lifelines
+\foreach \x in {\xApp,\xAst,\xGb,\xSvc}{\draw[ntlife] (\x,0.33) -- (\x,-4.6);}
+
+% the request, hop by hop
+\draw[ntmsg] (\xApp+0.18,\yA) -- (\xAst-0.1,\yA);
+\node[ntstep] at (\xApp,\yA) {1};
+\node[ntenv] at ({(\xApp+\xAst)/2},\yA+0.09) {\ntmail\ntP\ntgap\ntO};
+\node[ntact] at (\xAst,\yA+0.12) {};
+\node[ntsmall, anchor=west] at (\xAst+0.17,\yA) {\faCheck};
+
+\draw[ntmsg] (\xAst+0.18,\yB) -- (\xGb-0.1,\yB);
+\node[ntstep] at (\xAst,\yB) {2};
+\node[ntenv] at ({(\xAst+\xGb)/2},\yB+0.09) {\ntmail\ntP\ntgap\ntO\ntgap\ntN{1}\ntM{$m_1$}};
+\node[ntact] at (\xGb,\yB+0.12) {};
+\node[ntsmall, anchor=west] at (\xGb+0.17,\yB) {\faCheck};
+
+\draw[ntmsg] (\xGb+0.18,\yC) -- (\xSvc-0.1,\yC);
+\node[ntstep] at (\xGb,\yC) {3};
+\node[ntenv] at ({(\xGb+\xSvc)/2},\yC+0.09) {\ntmail\ntP\ntgap\ntO\ntgap\ntN{1}\ntgap\ntN{2}\ntM{$m_2$}};
+\node[ntact, minimum height=1.75cm] at (\xSvc,\yC+0.12) {};
+\node[ntsmall, anchor=west] at (\xSvc+0.17,\yC) {\faCheck\; acts};
+
+% a replayed message
+\draw[draw=black, line width=0.7pt, densely dashed, rounded corners=3pt, -{Latex[length=5.5pt,width=4.5pt]}] (\xSvc-0.9,\yC) |- (\xSvc-0.1,\yRe);
+\fill[black] (\xSvc-0.9,\yC) circle (1.5pt);
+\node[ntsmall, anchor=east] at (\xSvc-1.0,\yRe) {replay};
+\node[ntsmall, anchor=west] at (\xSvc+0.17,\yRe) {\faTimes};
+
+% the reply
+\draw[ntmsg] (\xSvc-0.18,\yD) -- (\xApp+0.1,\yD);
+\node[ntenv] at ({(\xAst+\xGb)/2},\yD+0.2) {\ntmail\ntP\ntgap\ntO\ntgap\ntN{1}\ntgap\ntN{2}\ntgap\ntR\ntM{reply}};
+\node[ntact] at (\xGb,\yD+0.12) {};
+\node[ntact] at (\xAst,\yD+0.12) {};
+\node[ntact] at (\xApp,\yD+0.12) {};
+\node[ntsmall, anchor=east] at (\xApp-0.17,\yD) {\faCheck};
+\node[ntstep] at (\xSvc,\yD) {4};
+\end{tikzpicture}%

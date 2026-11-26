@@ -1,26 +1,28 @@
 \section{Introduction}
-% Budget: 0.6 page. Bullet draft; prose comes after the bullets are agreed.
 
-\begin{itemize}
-  \item \textbf{Background.} The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} lets applications and agents exchange natural-language messages. A request often passes through several agents in different organisations, and the AI model in each agent rewrites the request before passing it on.
-  \item \textbf{Existing protections.} ECMA-434 requires a client to authenticate the agent it talks to~\cite{ecma434}. NLIP's security guidelines recommend tokens tied to the sender, short token lifetimes, key rotation and revocation~\cite{nlip-guidelines}. UIUC's security extensions provide hook points where a message enters and leaves an agent~\cite{uiuc-extensions}.
-  \item \textbf{Gap.} These protections cover one connection. Behind a go-between server, the user's side only ever meets the go-between, and the user's own words are lost after the first rewrite. NLIP's message format lets a sender state its own name, and nothing in it marks a message as new.
-  \item \textbf{Two defects reproduced.} On UIUC's framework at commit a93b66c, with no extension loaded, a client that copies another user's session code reads that user's earlier messages. In a five-turn conversation, request $n$ resends every one-time value issued so far (0, 1, 2, 3 and 4 values).
-  % source: tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_one_time_values_are_all_resent_every_turn)
-  \item \textbf{Approach.} The user's app signs her exact words before any model restates them. Each agent that forwards the request adds a signed note of what it received and what it sent. The acting service checks the user's signature and the whole trail before it acts, and the user's app checks the trail again on the reply. Each organisation's login server vouches for its agents' keys, reports whether a key is still good, and issues, renews, replaces and recovers keys. Everything travels inside the NLIP message.
-  \item \textbf{Evaluation.} We run ten misuse cases against our design and four other designs, and compare two further designs by analysis. Our design refuses 8 cases, credits 1 to the responsible agent and catches 1 only after the action. NLIP as shipped misses 9. Sender-bound tokens with signed requests, configured as the guidelines recommend, refuse 6.
-  % source: results/plan_cases.md (totals table)
-  \item \textbf{What the comparison shows.} When every party keeps its signed logs, the guidelines configuration identifies the same agent as our trail in every request of a matched comparison (45 requests across three designs). We therefore claim no added attribution security. The trail returns the evidence with the reply, whereas the signed-HTTP configuration needs the other parties' logs to be collected separately.
-  % source: results/audit_comparison.json (45 records = 3 designs x 3 cases x 5 rounds; 30 with an addition, 15 without)
-  \item \textbf{Cost.} With a real local model, all 24 honest requests are accepted although the model reworded every one, and each forwarding agent adds 135\,ms end to end (95\% interval 9 to 262\,ms).
-  % source: results/models_repeated.md; results/per_agent.md
-  \item \textbf{Contributions.}
-  \begin{itemize}
-    \item An implementation as one UIUC security extension and two additions to NLIP's development login server, with NLIP's message format unchanged.
-    \item An evaluation against six other designs that reports the cases where our design does no better or costs more.
-    \item 348 shared test vectors and an independent checker, so that another implementation can test its verification rules without our code.
-    % source: docs/codex-third-plan-1314-review.md (348 of 348)
-  \end{itemize}
-  \item \textbf{What we do not claim.} A signed record at each agent is not new. Our note design follows ARC~\cite{rfc8617}, our sender-bound tokens follow DPoP~\cite{rfc9449}, and signed delegation ancestry~\cite{ancestry} already records forwarding history.
-  \item \textbf{Structure.} Related work, problem statement, design, evaluation, limitations and trade-offs, conclusion.
-\end{itemize}
+The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} lets applications and agents exchange natural-language messages.
+A request can pass through a chain of agents that belong to different organisations, and the model in each agent may rewrite the request before forwarding it.
+
+This entry addresses one engineering problem: how can an NLIP forwarding chain authenticate its participants and its declared request history, while it continues to enforce its rules as credentials change?
+NLIP's standards, its security guidelines and UIUC's security extensions provide the building blocks (Section~\ref{sec:related}), and we assemble and evaluate them for a chain that crosses two organisations.
+
+Two observations motivate the work.
+They concern UIUC's framework at commit a93b66c with no extension loaded, a small test application and an in-process transport.
+First, a client that possesses the code of another session receives that session's earlier messages.
+Second, successive requests carry every nonce value that the server issued earlier.
+% source: src/tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_one_time_values_are_all_resent_every_turn)
+The second observation shows retransmission and not an accepted replay.
+
+We implement \emph{nlip-trail}, which provides cross-organisation credential verification, a credential lifecycle, an authenticated request history and shared conformance checks.
+We evaluate it with three questions.
+\begin{description}
+  \item[Q1.] Which authentication and message-handling failures do we reproduce in the tested unextended implementation?
+  \item[Q2.] What checks and audit evidence does the integration provide compared with the selected guidelines configuration?
+  \item[Q3.] How does the integration behave, and what does it cost, during ordinary operation and credential changes?
+\end{description}
+For Q1, we reproduce both observations above.
+For Q2, the integration refuses more misuse cases before the service acts than sender-bound tokens with signed HTTP requests do, and a matched comparison demonstrates no additional attribution, so the difference lies in how signed evidence reaches the client.
+For Q3, the tested lifecycle sequences complete as specified, at the cost of larger messages and of a period after a revocation in which the service still acts on a remembered key status.
+
+We do not claim that any mechanism is new.
+The sender proof follows DPoP~\cite{rfc9449}, the chain of notes follows ARC~\cite{rfc8617}, and signed delegation ancestry~\cite{ancestry} already records forwarding history.

@@ -1,27 +1,34 @@
-\section{Problem Statement}
-% Budget: 0.5 page. Bullet draft.
+\section{System Model}
+\label{sec:problem}
 
-\begin{itemize}
-  \item \textbf{Setting.} Alice's app sends a request to an assistant agent in organisation A. The assistant sends its own request to a go-between server in organisation B, which sends its own request to the service that acts. Each agent's model writes the request it sends. Each organisation runs a login server.
-  \item \textbf{Six issues.}
-  \begin{enumerate}
-    \item A sender states its own name in the message, and UIUC's code never records who sent a request.
-    \item A login token works for whoever holds it. A copied session code takes over another user's session.
-    \item Nothing marks a message as new, so an old message can be sent again.
-    \item Identity is checked only at the first agent. Behind a go-between, the user's side meets only the go-between.
-    \item Each agent's model rewrites the request, so the user's own words are lost after the first agent.
-    \item NLIP's standards give no way to find an agent's keys across organisations. The guidelines name rotation, status and revocation, but not how they work across forwarding agents.
-  \end{enumerate}
-  % source: memo.md, Issues (with the 22 November correction)
-  \item \textbf{Attacker.} The attacker may control the network between two parties, hold a stolen login token or session code, be one of the forwarding agents, or be an agent whose key was revoked. The attacker does not hold the user's signing key.
-  \item \textbf{What an accepted action must guarantee.}
-  \begin{enumerate}
-    \item The requester and the acting service are authenticated.
-    \item The request is fresh, and its session belongs to the authenticated caller.
-    \item Every note in the declared trail is verified, with no broken link.
-    \item Every key is vouched for by a login server the service trusts, and is reported as not revoked when checked.
-  \end{enumerate}
-  % source: plan.md, Evaluation, "What an accepted action should guarantee"
-  \item \textbf{Outside the guarantee.} An accepted action does not show that a rewrite was correct. A note left out of an otherwise consistent trail is found only later, by the user's check. An agent that never recorded itself cannot be found from signatures. Deciding whether an action is allowed, and blocking harmful content, are other focus areas.
-  \item \textbf{Deciding question.} If sender-bound tokens and signed requests, configured as the guidelines recommend, give the same guarantees under the same assumptions, do the forwarding notes add anything in attribution, interoperability or cost?
-\end{itemize}
+\begin{figure*}[t]
+  \centering
+  \input{figures/system-model}
+  \caption{System model and the path of one request. Each envelope is one NLIP message carrying the signed objects of Section~\ref{sec:objects}. A check mark is that section's check on a request or on a reply, and a replayed message is refused.}
+  \Description{A sequence diagram with four parties: a client and a first agent under login server A, and a second agent and a service under login server B. Each party holds its own credential from its login server. The request passes from the client to the first agent, the second agent and the service. Each message carries a sender proof and the signed original, and each agent adds one signed note and its rewritten request. The same message sent again is refused. The reply returns through the same agents with a receipt signed by the service, and the client verifies it.}
+  \label{fig:model}
+\end{figure*}
+
+Figure~\ref{fig:model} shows the parties.
+A user's client $C$ sends a request to a forwarding agent in its own organisation.
+That agent sends its own request to a forwarding agent in a second organisation, which sends its own request to the service $S$ that acts.
+We write $F_1, \dots, F_n$ for the forwarding agents, with $n = 2$ in Figure~\ref{fig:model}, and $c_X$ for the credential of party $X$.
+In each agent, a model writes the outgoing request and may rewrite it.
+Each organisation runs an NLIP login server.
+
+\textbf{Attacker.}
+The attacker may control the network between two parties, hold a stolen login token or session code, be one of the forwarding agents, or be an agent whose key was revoked.
+The attacker does not hold the client's signing key.
+
+\textbf{Goal.}
+When the service acts, four properties must hold: (G1) the client and the service are authenticated; (G2) the request is fresh, and its session belongs to the authenticated caller; (G3) every note in the declared history is verified, with no broken link; and (G4) every key is vouched for by a login server that the service trusts and is reported as not revoked when checked.
+% source: plan.md, Evaluation, "What an accepted action should guarantee"
+These properties do not show that a rewrite was correct, and signatures cannot reveal an agent that never recorded itself.
+
+\textbf{Example.}
+As a scripted illustration, let the user's request be $m_0$, ``Order 2 boxes of A4 paper for the Tokyo office.''
+Agent $F_1$ forwards $m_1$, which prefixes $m_0$ with ``On behalf of a user at OrgA:'', and agent $F_2$ forwards $m_2$, which prefixes $m_1$ with ``ORDER DESK:''.
+% source: src/nlip_trail/demo.py (ASK); src/nlip_trail/testbed.py (REWRITES)
+These rewrites are fixed strings in our testbed and not model output.
+The service acts on $m_2$.
+Before it does, it must establish who presented each message: that the credential of $F_2$ was issued by the login server of $F_2$'s organisation, that $F_2$ is permitted to forward to it, and that the key of $F_2$ is still good, and likewise for $F_1$ and $C$.

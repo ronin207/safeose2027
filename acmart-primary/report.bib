@@ -1,73 +1,114 @@
-% Built only from the 16 sources listed in plan.md. Titles and addresses are as plan.md gives
-% them. Authors, dates and versions have NOT been checked against the sources yet:
-% TODO(fact-check): verify every entry's metadata before submission.
+% The 16 sources listed in plan.md. Metadata follows docs/report-source-metadata-2026-11-24.md
+% (verified by Codex on 24 November 2026). Fields that document marks as unknown are left out
+% here and are not guessed: personal authors of safeose-hackathon, uiuc-extensions, nlip-iam,
+% nlip-guidelines and safeose-cfp; publication dates of the two venue pages; a release number
+% for nlip-iam; the original observation revisions of nlip-sdk and nlip-client.
+% Entries that the report does not cite do not appear in its reference list.
 
 @misc{safeose-hackathon,
-  title = {{SafeOSE} '27 Open-Source {AI} Security Hackathon},
+  author = {{NDSS SafeOSE '27}},
+  title = {Open-Source {AI} Security Hackathon},
   howpublished = {\url{https://safe-ose.github.io/hackathons.html}},
-  note = {Page read 24 November 2026}
+  note = {Undated web page. Accessed 24 November 2026}
 }
 @misc{uiuc-extensions,
-  title = {{UIUC} {NLIP} security extensions},
+  author = {{systemsecurity-uiuc}},
+  title = {{NLIP} Security Extensions},
+  year = {2026},
   howpublished = {\url{https://github.com/systemsecurity-uiuc/NLIP-security-extensions}},
-  note = {Commit a93b66c}
+  note = {Package 0.1.0, commit a93b66c, 31 August 2026}
 }
 @misc{nlip-soln,
-  title = {nlip\_soln: {NLIP} sample agents},
-  howpublished = {\url{https://github.com/nlip-project/nlip_soln}}
+  author = {Dinesh Verma},
+  title = {nlip-soln},
+  year = {2025},
+  howpublished = {\url{https://github.com/nlip-project/nlip_soln}},
+  note = {NLIP Project. Package 0.1.0, commit 170ec1a, 15 May 2025}
 }
 @misc{nlip-iam,
-  title = {nlip-iam: {NLIP} development login server},
+  author = {{NLIP Project}},
+  title = {{NLIP} Development {OAuth} Server},
+  year = {2025},
   howpublished = {\url{https://github.com/nlip-project/nlip-iam}},
-  note = {Commit 7b9fa9c}
+  note = {Commit 7b9fa9c, 14 January 2025}
 }
 @misc{transaction-tokens,
+  author = {Atul Tulshibagwale and George Fletcher and Pieter Kasselman},
   title = {Transaction Tokens},
-  howpublished = {\url{https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/}},
-  note = {IETF Internet-Draft}
+  year = {2026},
+  howpublished = {Internet-Draft draft-ietf-oauth-transaction-tokens-11, \url{https://www.ietf.org/archive/id/draft-ietf-oauth-transaction-tokens-11.html}},
+  note = {Work in progress, 30 July 2026}
 }
 @misc{rfc9421,
+  author = {Annabelle Backman and Justin Richer and Manu Sporny},
   title = {{HTTP} Message Signatures},
-  howpublished = {RFC 9421, \url{https://www.rfc-editor.org/rfc/rfc9421}}
+  year = {2024},
+  howpublished = {RFC 9421, \url{https://www.rfc-editor.org/info/rfc9421}},
+  doi = {10.17487/RFC9421}
 }
 @misc{ancestry,
+  author = {Lifei Liu and Haoran Yu},
   title = {Attesting Outputs and Delegation Ancestry in Multi-Agent {AI} Systems},
-  howpublished = {arXiv:2608.30387, \url{https://arxiv.org/abs/2608.30387}}
+  year = {2026},
+  howpublished = {arXiv:2608.30387v1, \url{https://arxiv.org/abs/2608.30387}},
+  doi = {10.48550/arXiv.2608.30387}
 }
 @misc{rfc8617,
+  author = {Kurt Andersen and Brandon Long and Seth Blank and Murray Kucherawy},
   title = {The Authenticated Received Chain ({ARC}) Protocol},
-  howpublished = {RFC 8617, \url{https://www.rfc-editor.org/rfc/rfc8617}}
+  year = {2019},
+  howpublished = {RFC 8617, \url{https://www.rfc-editor.org/info/rfc8617}},
+  doi = {10.17487/RFC8617}
 }
 @misc{rfc9449,
+  author = {Daniel Fett and Brian Campbell and John Bradley and Torsten Lodderstedt and Michael Jones and David Waite},
   title = {{OAuth} 2.0 Demonstrating Proof of Possession ({DPoP})},
-  howpublished = {RFC 9449, \url{https://www.rfc-editor.org/rfc/rfc9449}}
+  year = {2023},
+  howpublished = {RFC 9449, \url{https://www.rfc-editor.org/info/rfc9449}},
+  doi = {10.17487/RFC9449}
 }
 @misc{ecma434,
-  title = {{ECMA-434}: Security profiles for {NLIP}},
-  howpublished = {1st edition, December 2025, \url{https://ecma-international.org/wp-content/uploads/ECMA-434_1st_edition_december_2025.pdf}}
+  author = {{Ecma International}},
+  title = {Security profiles for Natural Language Interaction Protocol ({NLIP})},
+  year = {2025},
+  howpublished = {ECMA-434, 1st edition, \url{https://ecma-international.org/wp-content/uploads/ECMA-434_1st_edition_december_2025.pdf}}
 }
 @misc{nlip-guidelines,
+  author = {{NLIP Security Working Group}},
   title = {{NLIP} Security Guidelines and Best Practices},
+  year = {2025},
   howpublished = {\url{https://github.com/nlip-project/security_guidelines}},
-  note = {Commit 3ea9103}
+  note = {Working draft, commit 3ea9103, 27 August 2025}
 }
 @misc{ecma-tr113,
-  title = {{ECMA} {TR}/113: {NLIP} use cases},
-  howpublished = {1st edition, December 2025, \url{https://ecma-international.org/wp-content/uploads/ECMA_TR-113_1st_edition_december_2025.pdf}}
+  author = {{Ecma International}},
+  title = {Explanatory guide to the Natural Language Interaction Protocol ({NLIP})},
+  year = {2025},
+  howpublished = {ECMA TR/113, 1st edition, \url{https://ecma-international.org/wp-content/uploads/ECMA_TR-113_1st_edition_december_2025.pdf}}
 }
 @misc{nlip-sdk,
-  title = {nlip\_sdk: {NLIP} library},
-  howpublished = {\url{https://github.com/nlip-project/nlip_sdk}}
+  author = {Dinesh Verma},
+  title = {nlip\_sdk},
+  year = {2026},
+  howpublished = {\url{https://github.com/nlip-project/nlip_sdk}},
+  note = {NLIP Project. Package 0.1.3, inspected commit b3a6e84, 18 June 2026}
 }
 @misc{nlip-client,
-  title = {nlip\_client: {NLIP} reference client},
-  howpublished = {\url{https://github.com/nlip-project/nlip_client}}
+  author = {Dinesh Verma},
+  title = {nlip-client},
+  year = {2025},
+  howpublished = {\url{https://github.com/nlip-project/nlip_client}},
+  note = {NLIP Project. Package 0.1.0, inspected commit b91edb7, 7 May 2025}
 }
 @misc{safeose-cfp,
-  title = {{SafeOSE} '27 call for papers},
-  howpublished = {\url{https://safe-ose.github.io/cfp.html}}
+  author = {{NDSS SafeOSE '27}},
+  title = {Call for Papers},
+  howpublished = {\url{https://safe-ose.github.io/cfp.html}},
+  note = {Undated web page. Accessed 24 November 2026}
 }
 @misc{ecma430,
-  title = {{ECMA-430}: Natural Language Interaction Protocol ({NLIP})},
-  howpublished = {1st edition, December 2025, \url{https://ecma-international.org/publications-and-standards/standards/ecma-430/}}
+  author = {{Ecma International}},
+  title = {Natural Language Interaction Protocol ({NLIP})},
+  year = {2025},
+  howpublished = {ECMA-430, 1st edition, \url{https://ecma-international.org/publications-and-standards/standards/ecma-430/}}
 }
