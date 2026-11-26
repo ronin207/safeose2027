@@ -1,0 +1,54 @@
+# nlip-trail
+
+Identity and authentication for chains of NLIP agents. Built on UIUC’s
+[NLIP security framework](https://github.com/systemsecurity-uiuc/NLIP-security-extensions)
+for the SafeOSE ’27 hackathon, Area 02.
+
+## What it does
+
+- Authenticates users and agents across two configured organisations.
+- Refuses replayed messages and binds sessions to their sender.
+- Preserves the user’s signed original request as agents rewrite it.
+- Records each forwarding agent’s signed account of what it received and sent.
+- Checks credentials and the declared trail before the service acts, and checks the returned trail at the user’s app.
+- Supports credential enrolment, renewal, rotation, expiry, revocation and recovery.
+
+See the [memo](memo.md) for the proposal and the [plan](plan.md) for the acceptance conditions.
+
+## Set up and run
+
+On macOS or Linux, with Git, curl and tar installed:
+
+```sh
+./setup.sh
+.venv/bin/python -m nlip_trail.demo
+```
+
+Setup installs Python 3.12 and the recorded dependencies, then runs the tests.
+The demo starts local servers, checks an honest request and misuse cases, and stops
+the servers. It uses scripted agents; no AI model is needed.
+
+For individual server commands, model runs and result reproduction, see
+[the reproduction guide](docs/reproduction.md).
+
+## Files
+
+- `src/nlip_trail/` — the implementation, demo and comparison designs.
+- `src/tests/` — Python tests.
+- `src/evaluation/` — scripts that produce the results.
+- `src/conformance/` — shared vectors and the independent Node checker.
+- `docs/` — designs, comparisons and verification records.
+- `results/` — reported measurements.
+- `acmart-primary/` — the report.
+- `archive/` — earlier runs, reviews and source snapshots.
+
+## Status and limits
+
+The latest layout check passed 813 Python tests, 348 vectors in each conformance
+checker and three Node tests. Current status and outstanding verification are in
+[STATE.md](STATE.md); detailed measurements are in [results/](results/).
+
+This is an engineering demonstration. It does not establish research novelty or
+extra attribution security over signed HTTP with retained logs. Signatures do not
+prove that a rewrite is correct or reveal an agent that left no record. The
+implementation supports a single forwarding chain.
