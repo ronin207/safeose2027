@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nlip-trail"
+version = "0.1.0"
+description = "Sender binding, replay refusal and a signed forwarding trail for NLIP agents"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # UIUC's NLIP security framework, pinned to the commit we tested against.
+    # The nlip_sdk on PyPI is a different library and lacks the client class used here.
+    "nlip-security-extensions @ git+https://github.com/systemsecurity-uiuc/NLIP-security-extensions@a93b66c29035f0bfabe4974cbf7dc8ebe1d392a9",
+    "cryptography>=46,<47",
+    "rfc8785>=0.1.4,<0.2",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "pydantic>=2.9",
+    "uvicorn>=0.30",
+    # NLIP's development login server (nlip-iam, cloned by setup.sh) needs these.
+    "django>=5.1,<6",
+    "django-oauth-toolkit>=3,<4",
+    "django-cors-headers>=4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nlip_trail*"]
+
+[tool.setuptools.package-data]
+"nlip_trail" = ["iam_app/migrations/*.py", "third_party/LICENSE-*"]
+
+[tool.pytest.ini_options]
+testpaths = ["src/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["network: starts real TLS servers on localhost", "model: needs a local Ollama model"]

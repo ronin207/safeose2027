@@ -1,0 +1,1215 @@
+{
+ "suite": "nlip-trail conformance",
+ "version": "v1",
+ "signing_prefix": "nlip-trail/v1/",
+ "canonical_form": "RFC 8785 (JCS)",
+ "signature": "Ed25519",
+ "digest": "SHA-256",
+ "encoding": "base64url, no padding",
+ "vectors": [
+  {
+   "id": "enrol/honest",
+   "typ": "enrol",
+   "change": "none",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "valid"
+  },
+  {
+   "id": "enrol/change-v",
+   "typ": "enrol",
+   "change": "field v changed",
+   "request": {
+    "v": 2,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "malformed"
+  },
+  {
+   "id": "enrol/change-typ",
+   "typ": "enrol",
+   "change": "field typ changed",
+   "request": {
+    "v": 1,
+    "typ": "Bnrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "malformed"
+  },
+  {
+   "id": "enrol/change-identity",
+   "typ": "enrol",
+   "change": "field identity changed",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "Bewcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "bad_signature"
+  },
+  {
+   "id": "enrol/change-kid",
+   "typ": "enrol",
+   "change": "field kid changed",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "ByazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "bad_key"
+  },
+  {
+   "id": "enrol/change-pub",
+   "typ": "enrol",
+   "change": "field pub changed",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "BvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "bad_key"
+  },
+  {
+   "id": "enrol/change-code",
+   "typ": "enrol",
+   "change": "field code changed",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "Bxample-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "bad_signature"
+  },
+  {
+   "id": "enrol/change-jti",
+   "typ": "enrol",
+   "change": "field jti changed",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "Bi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "bad_signature"
+  },
+  {
+   "id": "enrol/change-iat",
+   "typ": "enrol",
+   "change": "field iat changed",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000001.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "bad_signature"
+  },
+  {
+   "id": "enrol/change-sig",
+   "typ": "enrol",
+   "change": "field sig changed",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "BzYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg"
+   },
+   "current_credential": null,
+   "expect": "bad_signature"
+  },
+  {
+   "id": "enrol/extra-field",
+   "typ": "enrol",
+   "change": "a field is added",
+   "request": {
+    "v": 1,
+    "typ": "enrol",
+    "identity": "newcomer@orgb",
+    "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+    "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+    "code": "example-code",
+    "jti": "pi_FE7_xQHTU1gLCX4snXg",
+    "iat": 1800000000.0,
+    "sig": "3zYcWDwxPRIC5KASCgEAlNyOM70PWKpR0FjeqKjndm70NEEckLPiu1NCnHBFy9AUcK7qp8uPUzaWexgjk7ARAg",
+    "extra": "x"
+   },
+   "current_credential": null,
+   "expect": "malformed"
+  },
+  {
+   "id": "renew/honest",
+   "typ": "renew",
+   "change": "none",
+   "request": {
+    "v": 1,
+    "typ": "renew",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "WZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000000.0,
+    "sig": "skfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "valid"
+  },
+  {
+   "id": "renew/change-v",
+   "typ": "renew",
+   "change": "field v changed",
+   "request": {
+    "v": 2,
+    "typ": "renew",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "WZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000000.0,
+    "sig": "skfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "malformed"
+  },
+  {
+   "id": "renew/change-typ",
+   "typ": "renew",
+   "change": "field typ changed",
+   "request": {
+    "v": 1,
+    "typ": "Benew",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "WZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000000.0,
+    "sig": "skfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "malformed"
+  },
+  {
+   "id": "renew/change-identity",
+   "typ": "renew",
+   "change": "field identity changed",
+   "request": {
+    "v": 1,
+    "typ": "renew",
+    "identity": "Bobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "WZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000000.0,
+    "sig": "skfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "no_credential"
+  },
+  {
+   "id": "renew/change-kid",
+   "typ": "renew",
+   "change": "field kid changed",
+   "request": {
+    "v": 1,
+    "typ": "renew",
+    "identity": "gobetween@orgb",
+    "kid": "BrQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "WZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000000.0,
+    "sig": "skfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "no_credential"
+  },
+  {
+   "id": "renew/change-jti",
+   "typ": "renew",
+   "change": "field jti changed",
+   "request": {
+    "v": 1,
+    "typ": "renew",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "BZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000000.0,
+    "sig": "skfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "renew/change-iat",
+   "typ": "renew",
+   "change": "field iat changed",
+   "request": {
+    "v": 1,
+    "typ": "renew",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "WZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000001.0,
+    "sig": "skfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "renew/change-sig",
+   "typ": "renew",
+   "change": "field sig changed",
+   "request": {
+    "v": 1,
+    "typ": "renew",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "WZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000000.0,
+    "sig": "Bkfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "renew/extra-field",
+   "typ": "renew",
+   "change": "a field is added",
+   "request": {
+    "v": 1,
+    "typ": "renew",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "WZSp0xVF7VbyhTVp0mxk_w",
+    "iat": 1800000000.0,
+    "sig": "skfyd_uJ0lwRbFNEbxIRAVZQ5yz2XJ10C4gyhTXj68q8hoorcrXFrybUx2UFi1FivvbaO4ZZkRcDpNmndbqiDw",
+    "extra": "x"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "malformed"
+  },
+  {
+   "id": "rotate/honest",
+   "typ": "rotate",
+   "change": "none",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "valid"
+  },
+  {
+   "id": "rotate/change-v",
+   "typ": "rotate",
+   "change": "field v changed",
+   "request": {
+    "v": 2,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "malformed"
+  },
+  {
+   "id": "rotate/change-typ",
+   "typ": "rotate",
+   "change": "field typ changed",
+   "request": {
+    "v": 1,
+    "typ": "Botate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "malformed"
+  },
+  {
+   "id": "rotate/change-identity",
+   "typ": "rotate",
+   "change": "field identity changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "Bobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "no_credential"
+  },
+  {
+   "id": "rotate/change-kid",
+   "typ": "rotate",
+   "change": "field kid changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "BrQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "no_credential"
+  },
+  {
+   "id": "rotate/change-jti",
+   "typ": "rotate",
+   "change": "field jti changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "BbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-iat",
+   "typ": "rotate",
+   "change": "field iat changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000001.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.v",
+   "typ": "rotate",
+   "change": "field new.v changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 2,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.typ",
+   "typ": "rotate",
+   "change": "field new.typ changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "Botate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.identity",
+   "typ": "rotate",
+   "change": "field new.identity changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "Bobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.old_kid",
+   "typ": "rotate",
+   "change": "field new.old_kid changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "BrQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.kid",
+   "typ": "rotate",
+   "change": "field new.kid changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "ByazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.pub",
+   "typ": "rotate",
+   "change": "field new.pub changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "BvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.jti",
+   "typ": "rotate",
+   "change": "field new.jti changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "BbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.iat",
+   "typ": "rotate",
+   "change": "field new.iat changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000001.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-new.sig",
+   "typ": "rotate",
+   "change": "field new.sig changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "B2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/change-sig",
+   "typ": "rotate",
+   "change": "field sig changed",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "B-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/extra-field",
+   "typ": "rotate",
+   "change": "a field is added",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "LbBr93TO1Pzx76kMXn_OMg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "LbBr93TO1Pzx76kMXn_OMg",
+     "iat": 1800000000.0,
+     "sig": "Z2deRLngBYEV67PTc1DLz9cOsfYoFOLl9_S6SfUANEQSqIknxtqe6hEY_x3jqQO7G1NhQpDwXhGeobzA88MvAg"
+    },
+    "sig": "O-fAnoF44LqW7acmCgXFzTj-mM4z4W8LvelwLS9TgNNCDd0I3b-hev2snttq92TW63foVob9FfXbNAQKpznVAw",
+    "extra": "x"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "malformed"
+  },
+  {
+   "id": "rotate/new-half-by-another-key",
+   "typ": "rotate",
+   "change": "the new key's half is signed by a different key",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "nSRzUk0JRkSeQsZw2JCfxg",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "1yazXrBT8gGt_qKU8CmlINIYxBEAx4YSB3gkY76tEsQ",
+     "pub": "ZvJXjC7njqA7j7KpPFOZdrKhxrFV8MKeOHCahWd_a0o",
+     "jti": "nSRzUk0JRkSeQsZw2JCfxg",
+     "iat": 1800000000.0,
+     "sig": "9bBvNo_G8IEL1t4WXzavmea68n3qnlgyJ4ReBAnj_ZsdxBw3bgNkk1zQS2Zb-OkH9VdTkjmS3119i9KxUEsGDQ"
+    },
+    "sig": "sV4tHZKdgW0-XWkAw5q0mfpakI-c3n26v3wjE0cww0ynMZj0uSa_RFaeoiW6HRFAZm2XOZ6usm2VJoeo-VAqDw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "bad_signature"
+  },
+  {
+   "id": "rotate/same-key",
+   "typ": "rotate",
+   "change": "the new key is the old key",
+   "request": {
+    "v": 1,
+    "typ": "rotate",
+    "identity": "gobetween@orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "jti": "HI9OUhtqWWPJ9SBsp05yzQ",
+    "iat": 1800000000.0,
+    "new": {
+     "v": 1,
+     "typ": "rotate_new",
+     "identity": "gobetween@orgb",
+     "old_kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+     "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+     "jti": "HI9OUhtqWWPJ9SBsp05yzQ",
+     "iat": 1800000000.0,
+     "sig": "Vuxiulc79e1hBxZN4pvkcLxwCYMZxB1jZwupExV-cYxUyrzWzKw-73qqfxzJuaQ3N6MPGlTuc6I_Tc3GTnmmDQ"
+    },
+    "sig": "fu17eEmHTlTZjYsZBJsuY-FEJY9gjMslFQPp1BCTjFSq3DiFKWxzCfojlB3nOASx3qsmR-JCrPiDqbgJjPy5Cw"
+   },
+   "current_credential": {
+    "v": 1,
+    "typ": "cred",
+    "sub": "gobetween@orgb",
+    "org": "orgb",
+    "kid": "prQvUleHa8d-jWirDE4-2olr0pkcZkmwHDBFOE_F5xk",
+    "pub": "GJwNjtREiBhs_yzHyLXArbjs96IXGjcdl-b285gl0-g",
+    "iat": 1800000000.0,
+    "exp": 1800086400.0,
+    "iss_kid": "2EV13xB3x-UUs160siFdC1YrBbP6G7U2KlQWoXNi_vs",
+    "sig": "k87vPA7uKMfWHTIbFeUOsgEqnjj62rw0ruGAuDC65eF99eVijcgXPK9QBLtjztwW7DYReWEj16Efe2TWN3IfAQ"
+   },
+   "expect": "key_reused"
+  }
+ ]
+}

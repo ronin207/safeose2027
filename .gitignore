@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+demo-state/
+build/
+.notes/
+vendor/
+
+.tools/
+
+# Local editor settings and generated report build state
+.vscode/
+.DS_Store
+/acmart-primary/*.fdb_latexmk
+/acmart-primary/*.fls
+/acmart-primary/*.synctex.gz
