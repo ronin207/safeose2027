@@ -1,9 +1,29 @@
 #!/bin/sh
 # One command from a fresh machine: installs the pinned environment (uv.lock)
-# and runs every test that needs no AI model. Requires git, curl and tar, and Node 20 or
-# newer for the interop run and the second checker.
+# and runs every test that needs no AI model. Requires git, curl, tar and rsync, and Node 20
+# or newer for the interop run and the second checker.
 set -eu
 cd "$(dirname "$0")"
+# Checked first, so that setup stops before any download. Setup installs neither tool.
+MISSING=0
+# The interop run and the second checker need Node 20 or newer.
+NODE_MAJOR=""
+if command -v node >/dev/null 2>&1; then
+  NODE_MAJOR="$(node --version | sed -E 's/^v([0-9]+).*/\1/')"
+fi
+case "$NODE_MAJOR" in
+  ''|*[!0-9]*) NODE_MAJOR=0 ;;
+esac
+if [ "$NODE_MAJOR" -lt 20 ]; then
+  echo "Node 20 or newer is needed for the interop run and the second checker: brew install node on macOS, or see nodejs.org." >&2
+  MISSING=1
+fi
+# Four of the tests copy the project with rsync.
+if ! command -v rsync >/dev/null 2>&1; then
+  echo "rsync is needed by four of the tests: apt install rsync on Linux." >&2
+  MISSING=1
+fi
+[ "$MISSING" -eq 0 ] || exit 1
 if [ "$(uv --version 2>/dev/null | cut -d ' ' -f 2)" != "0.13.5" ]; then
   . ./src/evaluation/bootstrap_uv.sh
 fi
@@ -22,15 +42,3 @@ if [ "$(git -C src/vendor/nlip-iam rev-parse HEAD)" != "$IAM_COMMIT" ] ||
   exit 1
 fi
 uv run pytest -q -m "not model" "$@"
-# The interop run and the second checker need Node 20 or newer. Setup does not install it.
-NODE_MAJOR=""
-if command -v node >/dev/null 2>&1; then
-  NODE_MAJOR="$(node --version | sed -E 's/^v([0-9]+).*/\1/')"
-fi
-case "$NODE_MAJOR" in
-  ''|*[!0-9]*) NODE_MAJOR=0 ;;
-esac
-if [ "$NODE_MAJOR" -lt 20 ]; then
-  echo "Node 20 or newer is needed for the interop run and the second checker: brew install node on macOS, or see nodejs.org." >&2
-  exit 1
-fi
