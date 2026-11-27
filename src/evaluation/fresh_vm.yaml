@@ -23,3 +23,26 @@ provision:
       set -eu
       apt-get update
       DEBIAN_FRONTEND=noninteractive apt-get install -y git curl ca-certificates rsync
+  # Node 22.14.0 (LTS): the official linux-arm64 tarball from nodejs.org. setup.sh needs Node 22 or newer.
+  # SHA-256 as published in https://nodejs.org/dist/v22.14.0/SHASUMS256.txt, read on 28 November 2026.
+  - mode: system
+    script: |
+      #!/bin/sh
+      set -eu
+      NODE_VERSION=22.14.0
+      NODE_SHA256=8cf30ff7250f9463b53c18f89c6c606dfda70378215b2c905d0a9a8b08bd45e0
+      NODE_FILE="node-v${NODE_VERSION}-linux-arm64.tar.gz"
+      NODE_HOME="/opt/node-v${NODE_VERSION}-linux-arm64"
+      if [ "$(node --version 2>/dev/null || true)" = "v${NODE_VERSION}" ]; then exit 0; fi
+      WORK="$(mktemp -d)"
+      cd "$WORK"
+      curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/${NODE_FILE}"
+      curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt"
+      # The value written here must be the one the release publishes, and the download must match it.
+      grep -qx "${NODE_SHA256}  ${NODE_FILE}" SHASUMS256.txt
+      echo "${NODE_SHA256}  ${NODE_FILE}" | sha256sum -c -
+      tar -xzf "${NODE_FILE}" -C /opt
+      for tool in "${NODE_HOME}"/bin/*; do ln -sf "$tool" /usr/local/bin/; done
+      cd /
+      rm -rf "$WORK"
+      node --version

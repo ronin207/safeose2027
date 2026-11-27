@@ -91,7 +91,7 @@ with no extension.
 | Disclosure bytes at varying path/context sizes | `.venv/bin/python src/evaluation/run_capability_bytes.py` | `results/capability_bytes.json`, `.md` |
 | Direct TLS endpoint/context observations and receiver downgrade controls | `.venv/bin/python src/evaluation/run_disclosure_observation.py --model qwen3.5:9b` | `results/disclosure_observation.json`, `.md` |
 | Warmed, paired privacy timing | `.venv/bin/python src/evaluation/run_privacy_timing.py --rounds 5` | `results/privacy_timing.json`, `.md` |
-| Fresh local Ubuntu VM setup, macOS ARM64 | `bash src/evaluation/fresh_vm_check.sh` | `results/fresh_vm.md`, verification logs |
+| Optional: fresh local Ubuntu VM setup. Needs Lima on macOS ARM64. Outside the three review steps in the README. | `bash src/evaluation/fresh_vm_check.sh` | `results/fresh_vm.md`, verification logs |
 | Frozen scripted evaluation with exit codes and source hashes | `.venv/bin/python src/evaluation/run_reproduction.py --label local-scripted --context "Describe the actual machine arrangement"` | `results/verification/local-scripted/` |
 | Current model campaign (24 requests per cast/chain; 20 privacy pairs) | `.venv/bin/python src/evaluation/run_reproduction.py --models --label local-models --context "Describe the actual model and server arrangement"` | `results/verification/local-models/` |
 | Third-plan lifecycle, rotation costs and renewal timings, no model | `.venv/bin/python src/evaluation/run_third_plan.py NEW_LABEL` | `results/third_plan.md`, `.json`, and copies under `results/verification/NEW_LABEL/` |
