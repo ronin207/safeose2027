@@ -39,7 +39,7 @@ We built nlip-trail, an identity integration for NLIP in which every party can c
 It is built from existing standards on UIUC's NLIP security framework and NLIP's development login server.
 Without it, a client holding another session's code received that session's earlier messages in our test of UIUC's framework.
 In a matched audit against the protections that NLIP's guidelines recommend, both designs named the same agent when a sentence was added to a request; ours returns the signed evidence with the reply, at about three times the message bytes.
-In lifecycle runs on one machine, replacement keys carried later requests, a revoked key remained usable until its remembered status expired, and interrupted installations finished without a second key being issued.
+In lifecycle runs on one machine, replacement keys carried later requests, a revoked key remained usable until its remembered status expired (8.74 to 8.78 seconds with status remembered for 10 seconds), and interrupted installations finished without a second key being issued.
 \end{abstract}
 
 \maketitle
