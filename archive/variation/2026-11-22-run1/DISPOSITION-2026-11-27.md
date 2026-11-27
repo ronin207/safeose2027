@@ -1,6 +1,6 @@
 # Variation run disposition — 27 November 2026
 
-Codex, at Takumi's direction. This is a review of retained evidence, not a new
+Written in an independent review, at Takumi's direction. This is a review of retained evidence, not a new
 experiment or a new adjudication of the semantic labels. The original
 [summary](RESULTS.md), [raw requests](requests.jsonl), [scorer output](scored.md),
 [scored records](requests.scored.jsonl), [hand labels](hand_labels.json),

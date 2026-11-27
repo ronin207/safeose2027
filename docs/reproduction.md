@@ -171,8 +171,8 @@ The exact local-VM orchestration is retained in
 `archive/verification/2026-11-24-codex-1314-review/fresh_snapshot.sh`, with the
 original commands in the adjacent `commands.txt`. Both describe the 24 November
 snapshot, before the repository was reorganised, and are preserved unchanged.
-The `/Users/takumi.otsuka` path identifies the original host environment; it is
-not a path a reviewer needs to create. The driver's macOS ARM64 Lima setup,
+The absolute working-directory path in both files is the repository root (`.`)
+on the original host; it is not a path a reviewer needs to create. The driver's macOS ARM64 Lima setup,
 source inventory and fixed historical label also belong to that run. Do not
 execute it unchanged against the current layout.
 
