@@ -62,7 +62,7 @@ We did not test whether a retransmitted value is accepted twice or leads to a re
 \end{table}
 
 \textbf{Checks at the service.}
-The cases in Table~\ref{tab:misuse} test whether each configuration enforces the controls that it implements, so many outcomes follow from its construction, and the totals do not rank the configurations on security.
+Each case in Table~\ref{tab:misuse} tests whether a configuration enforces its own controls. Many outcomes follow from construction, and the totals do not rank security.
 A refusal before the action, a detection after it and an attribution in the service's record also answer different questions.
 Against the goals of Section~\ref{sec:problem}, case 6 concerns freshness (G2), cases 4 and 5 the declared history (G3), and case 9 credential status (G4), and the table does not verify the goals exhaustively.
 
@@ -81,13 +81,14 @@ Separately from the table, the session takeover of RQ1, posed in our testbed, is
 % source: results/scripted.md (02b_session_takeover); src/tests/test_upstream_issues.py (test_takeover_in_the_demo_cast)
 
 \textbf{Audit evidence.}
-A refusal at the service does not settle who is responsible afterwards, and a missed case in Table~\ref{tab:misuse} does not mean that a configuration lacks evidence for a later audit.
-We therefore test attribution separately, with 15 matched instances in the in-process setting, each run once per design.
+A refusal does not say who is responsible, and a missed case can still leave evidence for an audit.
+We test attribution on 15 matched in-process instances, each run once per design.
 An auditor receives the evidence that all four parties disclose, with the issuers' keys, and names the first signer of a fixed added sentence.
 In the 10 instances with an addition, our design and both guidelines variants name the same agent, and in the 5 without, none names an agent.
 % source: results/audit_comparison.md and .json (45 records = 3 designs x 3 cases x 5 rounds)
-This comparison demonstrates no additional attribution from the notes.
-What differs is delivery: with our design, the client receives $o$, the notes and $\rho$ with the reply, whereas the guidelines configuration requires each party's logs to be collected.
+In this comparison, the notes add no attribution.
+Our design delivers $o$, the notes and $\rho$ to the client with the reply.
+The guidelines configuration needs each party's logs collected.
 When two agents rewrite the request, even our design needs the intermediate requests to locate an addition.
 
 \textbf{Analysed designs.}
@@ -145,10 +146,10 @@ OAuth Transaction Tokens, revision 11~\cite{transaction-tokens}, are valid in on
 \end{table}
 
 \textbf{Ordinary operation.}
-With a local model writing each agent's request, 12 distinct honest requests were each run twice; the model reworded all 24 and our design accepted all 24, which shows that these rewrites were not refused and not that a rewrite kept the user's meaning.
+12 distinct honest requests ran twice each, with a local model writing each agent's request. The model reworded all 24, and our design accepted all 24. Acceptance says nothing about whether a rewrite kept the user's meaning.
 % source: results/models_repeated.md; src/evaluation/run_models.py (REQUESTS has 12 entries, run with --rounds 2)
 Table~\ref{tab:cost} compares our design with the guidelines configuration.
-The timings establish no speed advantage for either design, and the two settings are not interchangeable, since the direction of the difference changes between them.
+Neither design is faster in both settings: ours is 1.0\,ms faster over TLS and 2.1\,ms slower in-process.
 Returning the signed evidence with the reply makes it available to the client at once and reduces what an audit must collect, and the messages grow accordingly.
 The byte counts cover the stated representations and not a deployment's total traffic or storage: they exclude TLS framing, HTTP start lines and login-server traffic, and a verifier's outside inputs are counted separately.
 The smaller audit files also depend on the representations compared.
@@ -179,7 +180,7 @@ In each of these, the retry finished with the one issued key and credential.
 In the remaining 6, the query was refused for an unknown, a revoked or a wrongly named key.
 % source: archive/verification/2026-11-24-codex-1314-review/atomic-probes.json (host, 38 passed);
 % archive/verification/2026-11-24-codex-1314-fresh/vm-atomic_probes.json (fresh VM, 38); archive/reviews/codex-third-plan-1314-review.md
-A party interrupted in these ways is therefore not left without a usable credential, and no second key is issued.
+In every tested interruption, the party ended with a usable credential, and no second key was issued.
 
 \textbf{Limits of cached status.}
 A receiver acts on a remembered good status until it expires.
@@ -189,9 +190,9 @@ With 2 seconds, the first refusal comes after 1.20 to 1.27 seconds.
 In three rotations on the host and three in the virtual machine, the service acted on 0 to 19 requests through the old key before the first refusal that preceded any action, and the client rejected every such reply.
 % source: archive/verification/2026-11-24-codex-1314-review/third_plan.json (host: 2, 2, 1);
 % archive/verification/2026-11-24-codex-1314-fresh/vm-third_plan.json (fresh VM: 0, 19, 19)
-Rejecting a reply does not undo the action, and these counts are observations that depend on the request pace and on the remaining remembered time.
-This window is a measured consequence of the configured status policy and not by itself a violation of G4, which refers to the status when it is checked.
-An operator therefore trades the remembered time against the number of status queries.
+Rejecting a reply does not undo the action. The counts depend on the request pace and the remembered time left.
+The window follows from the status policy, and G4 still holds because it refers to the status when checked.
+A shorter remembered time costs more status queries.
 After one earlier request, an in-process test revoked the second forwarding agent: the selected guidelines baseline refused the next request during token exchange, whereas our full design, with cancellation checking disabled, acted using remembered status.
 % source: results/guidelines.md ("Revocation and outage (one process)": full design with cancellation check off against wire+bind)
 % source: docs/acceptance-rules.md (choice D)

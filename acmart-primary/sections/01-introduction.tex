@@ -3,14 +3,14 @@
 The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} lets applications and agents exchange natural-language messages.
 A request can pass through a chain of agents that belong to different organisations, and the model in each agent may rewrite the request before forwarding it.
 
-Operating such a chain raises one practical problem: every party must authenticate the others and the declared history of a request while the request is rewritten on the way, and the chain must keep enforcing its rules while credentials are issued, replaced and revoked.
+Every party in such a chain must authenticate the others and the request's declared history while agents rewrite the request, and the chain must keep enforcing its rules while credentials are issued, replaced and revoked.
 
 Two observations motivate the work, both on UIUC's framework with no extension loaded (Section~\ref{sec:q1}).
 A session is an NLIP conversation between a caller and a receiver; its session code is carried in a conversation token.
 First, a client that possesses the session code of another client's session receives that session's earlier messages.
 Second, successive requests carry every one-time value (nonce) that the server issued earlier.
 % source: src/tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_one_time_values_are_all_resent_every_turn)
-The second observation shows retransmission and not an accepted replay.
+We did not test whether a resent nonce is accepted.
 
 We address the problem with \emph{nlip-trail}, an identity integration for NLIP forwarding chains, and we evaluate it with three questions.
 \begin{description}
