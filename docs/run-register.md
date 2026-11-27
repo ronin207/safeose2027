@@ -55,7 +55,7 @@ pass and VM failure are in `results/archive/2026-11-22-before-acceptance-record/
 | `results/verification/2026-11-21/review-focused-first.log` | Two new assertions initially predicted the wrong discovery refusal code. The actual checks were correct; corrected assertions and the 36-pass focused rerun are retained separately. |
 | `results/verification/native-disclosure/` | Post-review scripted/model endpoint observation passed (14 rows, 8 endpoint records), with synthetic raw logs. No timing claim; full-suite tests overlapped part of this correctness observation. |
 | `results/verification/2026-11-21/review-tests.log` | Native post-review suite: 585 passed, one cleanup assertion failed because the concurrent observation servers exited during its before/after process-list check. The demo itself passed. Retained; final fresh VM runs the suite alone. |
-| `results/fresh_vm.md`, `results/verification/2026-11-21/vm-tests.xml` | Successful new Ubuntu VM setup: 578 tests, source checks and no pre-existing project dependencies or host mounts. |
+| `results/superseded/fresh_vm.md`, `results/verification/2026-11-21/vm-tests.xml` | Successful new Ubuntu VM setup: 578 tests, source checks and no pre-existing project dependencies or host mounts. |
 | `results/verification/fresh-vm-export/results/verification/fresh-vm-scripted/` | Frozen VM scripted campaign: all twelve scripts and comparison exit 0; source unchanged; 240 compared rows, zero differences. Generated scripted tables also copied to top-level results. |
 
 The final revised-source scripted campaign initially failed one capability-cast startup:
