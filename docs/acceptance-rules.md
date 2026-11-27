@@ -61,3 +61,17 @@ everywhere.
 | B | Login server unreachable | refuse | keep accepting on the last answer for a longer, stated time |
 | C | Who checks a cancellation | the acting service only | every agent on the path (one more login-server call per agent) |
 | D | Status memory | 10 seconds | shorter (more calls) or longer (slower revocation) |
+
+## Implementation clarification — 27 November 2026
+
+Rule 1 above preserves the agreement of 19 November. In the implemented deployment,
+each party's `rules.json` lists trusted organisations and the exact identities allowed
+in each role; login-server addresses are held separately in the `[logins]` entries of
+the shared `config.toml`. `src/nlip_trail/deploy.py` writes these files in `provision`
+and combines them in `load`. The login-server key is fetched over TLS from the configured
+address. This clarifies where the configuration is stored; it does not change the trust
+policy or implementation.
+
+Historical verification hashes remain unchanged. This addition changes this document's
+bytes, so records that pin its earlier version can report it as changed; this note does
+not renew those verification records.
