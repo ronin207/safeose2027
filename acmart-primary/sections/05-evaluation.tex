@@ -141,8 +141,8 @@ OAuth Transaction Tokens, revision 11~\cite{transaction-tokens}, are valid in on
 \end{table}
 
 \textbf{Ordinary operation.}
-With a local model writing each agent's request, the model reworded all 24 honest requests and our design accepted all 24, which shows that these rewrites were not refused and not that a rewrite kept the user's meaning.
-% source: results/models_repeated.md
+With a local model writing each agent's request, 12 honest requests were each sent twice; the model reworded all 24 and our design accepted all 24, which shows that these rewrites were not refused and not that a rewrite kept the user's meaning.
+% source: results/models_repeated.md; src/evaluation/run_models.py (REQUESTS has 12 entries, run with --rounds 2)
 Table~\ref{tab:cost} compares our design with the guidelines configuration.
 The timings establish no speed advantage for either design, and the two settings are not interchangeable, since the direction of the difference changes between them.
 Returning the signed evidence with the reply makes it available to the client at once and reduces what an audit must collect, and the messages grow accordingly.
