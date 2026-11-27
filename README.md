@@ -57,3 +57,7 @@ This is an engineering demonstration. It does not establish research novelty or
 extra attribution security over signed HTTP with retained logs. Signatures do not
 prove that a rewrite is correct or reveal an agent that left no record. The
 implementation supports a single forwarding chain.
+
+## Licence
+
+The code is released under the [Apache License 2.0](LICENSE); `acmart-primary/LICENSE` covers the report template and `src/nlip_trail/third_party/LICENSE-nlip_soln` covers the adapted sample-agent file.
