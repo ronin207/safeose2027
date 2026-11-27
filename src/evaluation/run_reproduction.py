@@ -36,7 +36,8 @@ def main():
               for p in (ROOT / folder).rglob("*") if p.is_file() and p.suffix in (".py", ".sh", ".yaml")}
     source.update({name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                    for name in ("setup.sh", "pyproject.toml", "uv.lock", ".python-version",
-                                "memo.md", "plan.md", "docs/acceptance-rules.md")})
+                                "memo.md", "plan.md", "docs/acceptance-rules.md")
+                   if (ROOT / name).is_file()})
     data = {"started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "context": args.context,
             "platform": platform.platform(), "python": sys.version, "source_sha256": source,
             "commands": [], "complete": False, "passed": False}

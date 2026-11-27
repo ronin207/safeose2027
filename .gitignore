@@ -23,6 +23,10 @@ STATE.md
 /archive/history/2026-11-22-before-acceptance-record/source-and-results.tar.gz
 /archive/verification/2026-11-22-audit-final/frozen-source.tar.gz
 
+# Planning notes, kept locally.
+/plan.md
+/memo.md
+
 # Ignored by default. The evidence files that the report and README cite are tracked by forced add.
 /archive/
 /docs/

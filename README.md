@@ -13,7 +13,7 @@ for the SafeOSE ’27 hackathon, Area 02.
 - Checks credentials and the declared trail before the service acts, and checks the returned trail at the user’s app.
 - Supports credential enrolment, renewal, rotation, expiry, revocation and recovery.
 
-See the [memo](memo.md) for the proposal and the [plan](plan.md) for the acceptance conditions.
+See the [report](acmart-primary/report.pdf) for the design and its evaluation.
 
 ## Set up and run
 
