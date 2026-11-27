@@ -9,7 +9,7 @@ Our main baseline is the \emph{guidelines configuration}: sender-bound tokens (D
 It is our own implementation of selected guideline controls, and it retains every signed request and reply, which exceeds the guidelines' minimum logging.
 % source: docs/baseline-profile.md
 The lifecycle results are from 24 November 2026, on the host and on a fresh virtual machine, and the other results from 21 November 2026.
-Only the lifecycle runs enrol parties with a one-time code; in the other runs, one script creates every key and credential.
+The lifecycle runs enrol parties using one-time codes; other experiments that use credentials provision their keys and credentials centrally through the test harness.
 % source: src/nlip_trail/deploy.py (provision); src/nlip_trail/lifecycle_deploy.py (enrol)
 
 \subsection{RQ1: Failures in the Tested Unextended Implementation}
@@ -70,7 +70,7 @@ The cases that involve forwarding notes are adapted to each configuration and ar
 In case 5, an agent removes an incoming note in our design, whereas in the guidelines configuration, which has no notes, an agent sends the request on under its own name and the service records that agent as the requester.
 Case 8 requires a returned history and concerns its verification after the action.
 For NLIP as shipped, cases 2, 3 and 5 count as missed because the message is accepted, although the token, identity or note that the case attacks does not exist there.
-The Shipped column runs without encryption; in a separate run over TLS, a relay on the wire could not pose cases 6 and 7.
+The Shipped column uses an unencrypted in-process transport. In a separate TLS run, replaying captured encrypted bytes to the same or another agent caused no action; an endpoint replaying a known application message still caused an action.
 % source: results/tls_only.md; results/plan_cases.md (column "TLS only")
 % source: results/plan_cases.md (notes above the table); src/nlip_trail/misuse.py (c05); src/nlip_trail/misuse_wire.py (w05)
 A revoked agent (case 9) is refused only once the receiver holds no remembered good status for its key.
@@ -99,9 +99,9 @@ OAuth Transaction Tokens, revision 11~\cite{transaction-tokens}, are valid in on
 % source: docs/analysis-transaction-tokens.md
 
 \begin{rqanswer}{RQ2}
-  \item The integration verifies the integrity and continuity of the declared forwarding history at the service before it acts.
+  \item The integration verifies the integrity and continuity of the declared history at the service before it acts.
   \item It delivers the signed evidence to the client with the reply.
-  \item It cannot establish that every actual participant was recorded.
+  \item It cannot show that every actual participant was recorded.
 \end{rqanswer}
 
 \subsection{RQ3: Operating Behaviour and Cost}
@@ -145,13 +145,13 @@ OAuth Transaction Tokens, revision 11~\cite{transaction-tokens}, are valid in on
 \end{table}
 
 \textbf{Ordinary operation.}
-With a local model writing each agent's request, 12 honest requests were each sent twice; the model reworded all 24 and our design accepted all 24, which shows that these rewrites were not refused and not that a rewrite kept the user's meaning.
+With a local model writing each agent's request, 12 distinct honest requests were each run twice; the model reworded all 24 and our design accepted all 24, which shows that these rewrites were not refused and not that a rewrite kept the user's meaning.
 % source: results/models_repeated.md; src/evaluation/run_models.py (REQUESTS has 12 entries, run with --rounds 2)
 Table~\ref{tab:cost} compares our design with the guidelines configuration.
 The timings establish no speed advantage for either design, and the two settings are not interchangeable, since the direction of the difference changes between them.
 Returning the signed evidence with the reply makes it available to the client at once and reduces what an audit must collect, and the messages grow accordingly.
 The byte counts cover the stated representations and not a deployment's total traffic or storage: they exclude TLS framing, HTTP start lines and login-server traffic, and a verifier's outside inputs are counted separately.
-The smaller audit files also depend on the representations compared, and not on carrying the evidence alone.
+The smaller audit files also depend on the representations compared.
 % source: results/audit_comparison.md (notes below the table)
 
 Table~\ref{tab:chain} reports two measurements from one model run, whose baseline is NLIP as shipped and not the guidelines configuration.
@@ -192,11 +192,11 @@ In three rotations on the host and three in the virtual machine, the service act
 Rejecting a reply does not undo the action, and these counts are observations that depend on the request pace and on the remaining remembered time.
 This window is a measured consequence of the configured status policy and not by itself a violation of G4, which refers to the status when it is checked.
 An operator therefore trades the remembered time against the number of status queries.
-The guidelines configuration has no such period for a forwarding agent, because it exchanges a token on every request: in an in-process test, it refused the first request after a revocation, and our design acted on it.
+After one earlier request, an in-process test revoked the second forwarding agent: the selected guidelines baseline refused the next request during token exchange, whereas our full design, with cancellation checking disabled, acted using remembered status.
 % source: results/guidelines.md ("Revocation and outage (one process)": full design with cancellation check off against wire+bind)
 % source: docs/acceptance-rules.md (choice D)
 A request cancelled before it is sent, and a request that depends on a withdrawn organisation, are refused with no action.
-A cancellation sent 10\,ms or more after the request came too late in every scripted trial, and the service acted.
+At each tested cancellation delay from 10 to 50\,ms after sending the request, the service acted in all 20 scripted trials.
 % source: results/timings.md ("Cancelling one request", TLS, scripted agents)
 
 \begin{rqanswer}{RQ3}
