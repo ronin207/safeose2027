@@ -2,7 +2,7 @@
 
 This is a separate Node implementation that verifies our signed objects against the shared conformance vectors.
 
-Run with Node (tested v26.10.0), without Python or any project-runtime dependency:
+Run with Node 22 or newer (tested on v22.14.0 and v26.10.0), without Python or any project-runtime dependency:
 
 ```sh
 node /absolute/path/check.mjs /absolute/path/v1 > verdicts.json

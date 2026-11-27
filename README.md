@@ -17,7 +17,7 @@ See the [report](acmart-primary/report.pdf) for the design and its evaluation.
 
 ## Set up and run
 
-On macOS or Linux, with Git, curl, tar and Node 20 or newer installed:
+On macOS or Linux, with Git, curl, tar, rsync and Node 22 or newer installed:
 
 ```sh
 ./setup.sh
