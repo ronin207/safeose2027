@@ -61,7 +61,7 @@ complete archival of the old pair.
 
 Policy 4's second sentence about dropping conversation tokens is unbuilt. Tokens
 are identity-bound. This verification does not satisfy, implement or waive that
-sentence; Takumi retains its disposition separately from plan.md's condition above.
+sentence; Takumi retains its disposition separately from the plan's condition above.
 
 ## 3.4 Shared conformance implementation — remains verified
 

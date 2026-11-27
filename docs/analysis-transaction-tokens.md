@@ -1,6 +1,6 @@
 # OAuth Transaction Tokens: comparison by analysis
 
-20 November 2026. `plan.md` lists OAuth Transaction Tokens as "run if time allows, otherwise by
+20 November 2026. The project plan lists OAuth Transaction Tokens as "run if time allows, otherwise by
 analysis". This is the analysis. Nothing here was run.
 
 Source: `draft-ietf-oauth-transaction-tokens-11` (30 July 2026), read in part: sections 1, 3 to

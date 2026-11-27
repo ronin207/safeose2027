@@ -1,7 +1,7 @@
 """Third plan, tasks 3.1 to 3.3, in one process: the real cast and login servers,
 an attacker-controlled network, a clock the test moves.
 
-Serves plan.md tasks 3.1 (enrolment), 3.2 (renewal, rotation, expiry) and 3.3
+Serves plan tasks 3.1 (enrolment), 3.2 (renewal, rotation, expiry) and 3.3
 (recovery). The networked runs over TLS are in tests/test_lifecycle_network.py.
 
 Matrix. Rows are the signed or secret objects; columns are what was tried.

@@ -1,6 +1,7 @@
 """Offline later audit of stored signed claims (nlip_trail/audit.py).
 
-Serves completion criterion E.audit and memo.md lines 29 and 46. These are
+Serves completion criterion E.audit and the approved memo's two statements on audit
+evidence (quoted in nlip_trail/audit.py). These are
 component checks: records are built from real signed objects, and from the real
 hook code where a test says so. The deployed runs (separate servers stopped,
 wall-clock time past a short credential) belong to the integration tests.

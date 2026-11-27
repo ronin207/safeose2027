@@ -1,4 +1,4 @@
-"""Two weaker baselines from plan.md: a bearer token in NLIP's authentication-token
+"""Two weaker baselines from the project plan: a bearer token in NLIP's authentication-token
 submessage, and encryption on every connection with nothing else.
 
     uv run python src/evaluation/run_bearer_tls.py

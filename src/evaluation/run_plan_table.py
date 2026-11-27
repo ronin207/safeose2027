@@ -1,4 +1,4 @@
-"""The ten misuse cases listed in plan.md, against every design the plan compares.
+"""The ten misuse cases of the project plan, against every design the plan compares.
 
     uv run python src/evaluation/run_plan_table.py
 
@@ -31,7 +31,7 @@ from nlip_trail.misuse_wire import run_case_w
 
 OUT = Path(__file__).resolve().parents[2] / "results" / "plan_cases.md"
 TLS_RUN = OUT.parent / "tls_only.json"
-PLAN = [  # plan.md "Misuse cases (10)", in its order and wording
+PLAN = [  # the plan's "Misuse cases (10)", in its order and wording
     ("1. Someone poses as the user", "01_pose_as_user"),
     ("2. A stolen login token is used", "02_stolen_credential_without_key"),
     ("3. A go-between poses as the agent behind it", "03_gobetween_poses_as_agent_behind_it"),
@@ -102,7 +102,7 @@ async def main() -> None:
         f"Python {platform.python_version()}, {platform.machine()}. Scripted agents, no AI "
         "model. Every column is run in one process on a network the attacker controls, "
         "except the two named below.", "",
-        "The cases and their wording are from `plan.md`.", "",
+        "The cases and their wording are from the project plan.", "",
         f"**TLS only** is read from `results/tls_only.json` (run on {tls_date} by "
         "`src/evaluation/run_tls_only.py`): NLIP as shipped, separate processes on one machine, "
         "real TLS, certificate checking on. Each cell says where the attacker stood. A relay "

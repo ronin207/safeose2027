@@ -1,6 +1,6 @@
 # Signed delegation ancestry: comparison by analysis
 
-20 November 2026. `plan.md` lists signed delegation ancestry, with both organisations signing
+20 November 2026. The project plan lists signed delegation ancestry, with both organisations signing
 each link, as compared "by analysis, under the same assumptions and costs", and says that if
 such a design gives equivalent evidence the report says so. This is that analysis. Nothing
 here was run: we did not build or execute their design.
@@ -70,7 +70,7 @@ The original analysis is preserved in `results/archive/2026-11-21-before-complet
   manifest-consent property. In our tests this is the case of an agent of another
   organisation hidden from the path (K2 in `results/second_plan.md`) and the broken-link cases.
 - Different signing times also change what is endorsed. We do not claim the same evidence
-  at lower coordination cost. `plan.md` already says signed per-agent records are not ours.
+  at lower coordination cost. The project plan already says signed per-agent records are not ours.
 - Under the stated uncompromised-key assumptions, our tests refuse removal, transplantation
   and alteration. The paper reports rejection for its defined structural edits in Table V;
   we have not reproduced that table or established a one-to-one mapping of all test inputs.
@@ -160,7 +160,7 @@ machines and workloads, so they do not show which is cheaper.
   agents that rewrite it, and
   credential discovery, status, revocation and cancellation through NLIP's login server,
   all inside NLIP's message format. That is where
-  `plan.md` says our case rests.
+  the project plan says our case rests.
 
 Replay is within their stated objectives at a single verifier with a persistent nonce
 store (objective O1, Table III, section III.F); they state no cross-verifier replay store.

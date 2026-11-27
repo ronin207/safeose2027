@@ -39,7 +39,7 @@ A receiver accepts a request only if four checks pass, each of which serves a go
 (2)~\emph{Original} (G1 for the client, G2). The original is signed by the client, is unexpired, and was not seen before.
 (3)~\emph{History} (G3). The notes form an unbroken chain from the original to the received content, in which each note is signed by the party that the previous object addressed, and no party appears twice.
 (4)~\emph{Credentials} (G4). Every signer holds an unexpired credential from a trusted login server, is allowed in its role, and its key is reported as good.
-% goal labels: plan.md, Evaluation, "What an accepted action should guarantee"; added 26 Nov 2026, for independent verification
+% goal labels: the four goals of Section 3; added 26 Nov 2026, for independent verification
 Before it acts, the service also checks its own credential and whether the user cancelled the request (Section~\ref{sec:lifecycle}).
 On the return path, each party accepts only the expected peer's reply to its pending request. After the service acts, the client authenticates its signed receipt and verifies the returned history against the saved original. Reworded reply content is reported rather than refused.
 Appendix~\ref{app:objects} specifies the fields of each object and the complete checks.

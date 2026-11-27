@@ -2,7 +2,7 @@
 separate processes over certificate-checked TLS. Writes results/third_plan.md and
 results/third_plan.json.
 
-Serves plan.md tasks 3.1 to 3.3 and the work order's step 8. Every step states
+Serves plan tasks 3.1 to 3.3 and the work order's step 8. Every step states
 what was expected before it ran; a step whose observation differs is kept in the
 table and makes this script exit non-zero.
 

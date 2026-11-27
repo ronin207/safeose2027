@@ -1,7 +1,7 @@
 """Third plan over the network: separate processes, certificate-checked TLS, each
 organisation's login server keeping its keys in its own database.
 
-Serves plan.md tasks 3.1 to 3.3 and the work order's step 8. The rules of
+Serves plan tasks 3.1 to 3.3 and the work order's step 8. The rules of
 tests/test_lifecycle.py hold here too; what this file adds is what an
 in-process test cannot show:
 
