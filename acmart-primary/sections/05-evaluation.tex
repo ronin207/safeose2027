@@ -9,6 +9,8 @@ Our main baseline is the \emph{guidelines configuration}: sender-bound tokens (D
 It is our own implementation of selected guideline controls, and it retains every signed request and reply, which exceeds the guidelines' minimum logging.
 % source: docs/baseline-profile.md
 The lifecycle results are from 24 November 2026, on the host and on a fresh virtual machine, and the other results from 21 November 2026.
+Only the lifecycle runs enrol parties with a one-time code; in the other runs, one script creates every key and credential.
+% source: src/nlip_trail/deploy.py (provision); src/nlip_trail/lifecycle_deploy.py (enrol)
 
 \subsection{RQ1: Failures in the Tested Unextended Implementation}
 \label{sec:q1}
@@ -68,6 +70,8 @@ The cases that involve forwarding notes are adapted to each configuration and ar
 In case 5, an agent removes an incoming note in our design, whereas in the guidelines configuration, which has no notes, an agent sends the request on under its own name and the service records that agent as the requester.
 Case 8 requires a returned history and concerns its verification after the action.
 For NLIP as shipped, cases 2, 3 and 5 count as missed because the message is accepted, although the token, identity or note that the case attacks does not exist there.
+The Shipped column runs without encryption; in a separate run over TLS, a relay on the wire could not pose cases 6 and 7.
+% source: results/tls_only.md; results/plan_cases.md (column "TLS only")
 % source: results/plan_cases.md (notes above the table); src/nlip_trail/misuse.py (c05); src/nlip_trail/misuse_wire.py (w05)
 A revoked agent (case 9) is refused only once the receiver holds no remembered good status for its key.
 In case 10, our record names the agent that changed the text only when a single agent changed it, and the case can satisfy all four goals although the meaning of the request changed.
@@ -188,8 +192,12 @@ In three rotations on the host and three in the virtual machine, the service act
 Rejecting a reply does not undo the action, and these counts are observations that depend on the request pace and on the remaining remembered time.
 This window is a measured consequence of the configured status policy and not by itself a violation of G4, which refers to the status when it is checked.
 An operator therefore trades the remembered time against the number of status queries.
+The guidelines configuration has no such period for a forwarding agent, because it exchanges a token on every request: in an in-process test, it refused the first request after a revocation, and our design acted on it.
+% source: results/guidelines.md ("Revocation and outage (one process)": full design with cancellation check off against wire+bind)
 % source: docs/acceptance-rules.md (choice D)
 A request cancelled before it is sent, and a request that depends on a withdrawn organisation, are refused with no action.
+A cancellation sent 10\,ms or more after the request came too late in every scripted trial, and the service acted.
+% source: results/timings.md ("Cancelling one request", TLS, scripted agents)
 
 \begin{rqanswer}{RQ3}
   \item The tested credential transitions and interrupted installations completed as specified.

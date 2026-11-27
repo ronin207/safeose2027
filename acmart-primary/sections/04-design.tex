@@ -15,8 +15,9 @@ Third, $L$ issues a credential with an expiry time,
 Each party holds its own credential, as Figure~\ref{fig:model} shows.
 
 Another party accepts this binding only through its own configuration.
-Its rules file lists the organisations that it trusts with the addresses of their login servers, from which it fetches each login server's key over TLS.
-The file also lists, by exact name, which identities may act in which role.
+Its rules file lists the organisations that it trusts and, by exact name, which identities may act in which role.
+It fetches each login server's key over TLS from an address in its configuration.
+% source: src/nlip_trail/deploy.py (rules.json holds organisation, role and names; config.toml holds the [logins] addresses)
 Issuing a credential therefore grants nothing in another organisation by itself, and a login server cannot vouch for a name outside its own organisation.
 To be found, each agent publishes its credential at a fixed address on its own server.
 Anyone can publish a credential, so a party that presents one must also sign something new with the matching key.

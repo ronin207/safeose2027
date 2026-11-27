@@ -3,9 +3,12 @@
 
 \textbf{Limitations.}
 An administrator authorises each name, and the trusted organisations and role rules are configured by hand.
+Renewal and rotation are authorised by the current key alone, so a stolen key can be rotated to the thief's own key until an administrator recovers the name.
+% source: src/nlip_trail/lifecycle.py (renew, rotate, _current)
 Two parts of the lifecycle are not built: a login server's own key is not replaced, and a conversation token is tied to a name and not to a key, so it is not dropped when the key is rotated.
 % source: src/nlip_trail/lifecycle.py (policies 4, 6)
-Both organisations ran on one machine, and requests follow a single chain.
+Both organisations ran on one machine under one test certificate authority with certificates for localhost, and requests follow a single chain.
+% source: src/nlip_trail/deploy.py (one "nlip-trail demo CA"; certificates for localhost and 127.0.0.1)
 With cancellation checking enabled, the service asks the user's login server about every request, so it acts on nothing when that server cannot be reached.
 By default, replay memory does not survive a restart, and our lifecycle deployment keeps it on disk.
 The installation retry covers the interruptions that we tested, and not a power loss at an arbitrary moment, concurrent writers, or a private key damaged after its credential was issued.
