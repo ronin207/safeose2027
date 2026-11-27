@@ -14,7 +14,7 @@ Nov 18, 2026 · @Takumi Otsuka
 Correction, 22 November 2026, authorized by Takumi: the last issue previously said the
 guidelines cover only token lifetimes and refresh. The guidelines at commit `3ea9103`
 also cover the controls listed above (sections 4.1, 4.2, 4.4, 4.7 and 4.8). The original
-approved text is retained in `results/archive/2026-11-22-before-later-audit/memo.md`;
+approved text is retained in `archive/history/2026-11-22-before-later-audit/memo.md`;
 this correction does not change the chosen plan or its promised benefits.
 
 ## Proposal
@@ -24,8 +24,6 @@ this correction does not change the chosen plan or its promised benefits.
 - Each agent that passes the request on adds a signed note of what it received, what it sent and whether it changed anything.
 - The service checks the user’s signature and the whole trail before acting. The user’s app checks the trail again when the reply comes back.
 - Each agent publishes its keys. NLIP’s login server issues, renews, cancels and recovers them, and can cancel a single request.
-
-&#91;embedded content\]
 
 ## Benefits
 
@@ -40,7 +38,7 @@ scripted run reports median whole-trail verification of 0.20 ms for one forwardi
 and 1.77 ms for sixteen. The real-model run reports a 28.5 ms median for its largest
 single hook, including login-server waits. These measure different operations; neither is
 the end-to-end time added per agent. The previous memo is preserved in
-`results/archive/2026-11-22-103202-before-reporting-corrections/memo.md`.
+`archive/history/2026-11-22-103202-before-reporting-corrections/memo.md`.
 
 ## Potential plans
 
