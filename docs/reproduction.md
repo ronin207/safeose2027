@@ -160,8 +160,7 @@ The additional 38 fault-injection assertions used in the final review can be rer
 the disposable copy after setup, separately from those report measurements:
 
 ```bash
-PYTHONPATH=src .venv/bin/python \
-  archive/verification/2026-11-24-codex-1314-review/atomic_probes.py \
+PYTHONPATH=src .venv/bin/python src/evaluation/run_fault_checks.py \
   > "results/verification/$run_label/atomic-probes.json"
 ```
 
