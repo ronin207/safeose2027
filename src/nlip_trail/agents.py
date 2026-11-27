@@ -8,6 +8,7 @@ UIUC's hooks cover messages entering and leaving, not what happens in between.
 
 from __future__ import annotations
 
+import os
 import ssl
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
@@ -119,7 +120,29 @@ class TrailClient(NLIPClient):
         if self._tls is None and not self.endpoints[destination].startswith("https://"):
             raise RuntimeError("refusing to send over plain http")
         async with httpx.AsyncClient(timeout=self.timeout, verify=self._tls or True) as client:
-            return await client.post(self.endpoints[destination], json=message.to_dict())
+            response = await client.post(self.endpoints[destination], json=message.to_dict())
+        return _drop_null_label(response) if DROP_NULL_LABEL else response
+
+
+# NLIP's reference server (nlip_server 0.1.3) writes "label": null on the top-level
+# message of every reply. ECMA-430 clause 5.1 has no top-level label, and UIUC's
+# message model refuses the field. A null label carries nothing and every hash here
+# already reads an absent label as null, so the field is dropped before parsing.
+# NLIP_TRAIL_KEEP_NULL_LABEL=1 keeps it (src/interop/run_interop.py uses this to
+# show the failure).
+DROP_NULL_LABEL = os.environ.get("NLIP_TRAIL_KEEP_NULL_LABEL") != "1"
+
+
+def _drop_null_label(response: httpx.Response) -> httpx.Response:
+    try:
+        body = response.json()
+    except ValueError:
+        return response
+    if not (isinstance(body, dict) and "label" in body and body["label"] is None):
+        return response
+    del body["label"]
+    return httpx.Response(response.status_code, headers={"content-type": "application/json"},
+                          json=body, request=response.request)
 
 
 IDENTITY_PATH = "/.well-known/nlip-identity"

@@ -1,0 +1,3162 @@
+{
+ "date": "2026-11-27T07:40:42.912575+00:00",
+ "python": "3.12.16",
+ "reference_stack": {
+  "nlip-sdk": "0.1.3",
+  "nlip-server": "0.1.3",
+  "nlip-client": "0.1.0",
+  "fastapi": "0.165.0",
+  "pydantic": "2.14.4",
+  "httpx": "0.28.1"
+ },
+ "node": "v26.13.1",
+ "runs": {
+  "redirect-unmapped": {
+   "result": {
+    "ok": false,
+    "refused": "Redirect response '307 Temporary Redirect' for url 'https://127.0.0.1:59593/nlip'\nRedirect location: 'https://127.0.0.1:59593/nlip/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307",
+    "stage": "refused before any action"
+   },
+   "actions": [],
+   "relays": {
+    "assistant": []
+   },
+   "seconds": 0.9991576671600342,
+   "party_log_excerpt": [],
+   "trust": {
+    "anchors": {
+     "orga": "_FVceujSGpJ3YfeWIbG4D7BHTVilR_OuZGY50xzjx4g",
+     "orgb": "E937bRXJ27MWJ5GYnZJkedhqpp7eI28zr5-jowqha_U"
+    },
+    "revoked": []
+   },
+   "what": "reference go-between on Alice->assistant with nlip_server's /nlip -> /nlip/ redirect left in place",
+   "expect": {
+    "ok": false,
+    "actions": 0,
+    "cause": "307 Temporary Redirect"
+   },
+   "relay_modes": {
+    "assistant": "pass"
+   },
+   "outcome": {
+    "ok": false,
+    "actions": 0,
+    "cause": "307 Temporary Redirect",
+    "match": true
+   }
+  },
+  "keep-null-label": {
+   "result": {
+    "ok": false,
+    "refused": "{\"detail\":\"gobetween refused: Internal Server Error\"}",
+    "stage": "refused before any action"
+   },
+   "actions": [
+    {
+     "acted_on": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+     "session_turn": 1,
+     "sender": "gobetween@orgb",
+     "user": "alice@orga",
+     "user_said": "Order 2 boxes of A4 paper for the Tokyo office.",
+     "path": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "at": 1795765220.5277429
+    }
+   ],
+   "relays": {
+    "service": [
+     {
+      "at": 1795765220.442271,
+      "event": "received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "CROOapwMi92f-rG9pGyZk2VN3eNCliUV"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+            "pub": "5ly38n4sA3S50KupKRHVi9yvRzEGjAowgRaJgSQlTpk",
+            "iat": 1795765216.672523,
+            "exp": 1795851616.672523,
+            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
+            "sig": "p7bI7PGEuv0g_ShCRkh0yEJeCsdIIy6fxOUDLjKkRJRUaDL1T5PlrdHd4m8eXxRz8R4shPSPEZnylYzrmZopAQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "pub": "UiFS9OTUpeSFB-CV29sZ67p_VuFNHkdhHfXaBEfyK9c",
+            "iat": 1795765216.678972,
+            "exp": 1795851616.678972,
+            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
+            "sig": "NRpvp2ptiQ_0dXMXvlhHSAcUKGNgOy_NuJdVRN90CbMH1xP_itZpuEoLhQyFcNhnlkCAKJtfPL-dMv6ufHm0Ag"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "pub": "ZNKrlish3n1zqpaJyCzTbAnaF_7jCwH6Th-7iBZKJHw",
+            "iat": 1795765216.684757,
+            "exp": 1795851616.684757,
+            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
+            "sig": "m_n8Qv0vlIVaZQzlYwCxiujdAbbxIqJB2UFTMejCJzl7qEYeHKN7spOuZ0PmW1hlLneP3iNq_wD1rPy_Us_tCQ"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "iss": "alice@orga",
+           "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+           "aud": "assistant@orga",
+           "iat": 1795765220.111747,
+           "exp": 1795765520.111747,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "61kN3F6mtTQwIKTr-T3cCLj72ivFRwVKk27TRqPDsk3JQ27t2X9SYvZp1oFsIGy29DyexTqzqvM5eXmxl3W8Ag"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
+            "iat": 1795765220.2462661,
+            "sig": "E6mQXz4fGqDc4Nwl_ayazgWaLB1ZvoIZD-Tuo5dRqCKd_sJ6_0ga5zJAzpk0mzfsdNBGcJzplJeaI2mA7GgRAA"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "MLjHRigTlWszHo_bm7ZgOsWLZul1U6ed79UPIvZFCFY",
+            "iat": 1795765220.33445,
+            "sig": "dw7TTr5Hvf4BqQQJapY1I8I6Dp5F5xCvNGpQS_8uuhrYMsEznJE9NGSnQIHqVy1RWxhHe7ZUXNdEadwPSibaBQ"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+           "aud": "service@orgb",
+           "jti": "LKAJMKQbNEdd6TB7_U_BHw",
+           "iat": 1795765220.33445,
+           "wire_hash": "5o3puYN_0W2KU3m17pkpUg86o1DuMLmSnFwwsEBU-q4",
+           "env_hash": "NgFj9T5AtlzYmSNNfFPxA1Zqkn6ruGC7zv8TsHQNynI",
+           "reply_to": null,
+           "sig": "5f91bDelQP1cn7A5xWNA2xUbp1eYqkU3J5-nZD-BPZtk3fmA42pedDL_FFh4lUmNXv-fxcUu0qIT4za0cYnfCQ"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765220.448469,
+      "event": "sent",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "CROOapwMi92f-rG9pGyZk2VN3eNCliUV"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+            "pub": "5ly38n4sA3S50KupKRHVi9yvRzEGjAowgRaJgSQlTpk",
+            "iat": 1795765216.672523,
+            "exp": 1795851616.672523,
+            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
+            "sig": "p7bI7PGEuv0g_ShCRkh0yEJeCsdIIy6fxOUDLjKkRJRUaDL1T5PlrdHd4m8eXxRz8R4shPSPEZnylYzrmZopAQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "pub": "UiFS9OTUpeSFB-CV29sZ67p_VuFNHkdhHfXaBEfyK9c",
+            "iat": 1795765216.678972,
+            "exp": 1795851616.678972,
+            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
+            "sig": "NRpvp2ptiQ_0dXMXvlhHSAcUKGNgOy_NuJdVRN90CbMH1xP_itZpuEoLhQyFcNhnlkCAKJtfPL-dMv6ufHm0Ag"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "pub": "ZNKrlish3n1zqpaJyCzTbAnaF_7jCwH6Th-7iBZKJHw",
+            "iat": 1795765216.684757,
+            "exp": 1795851616.684757,
+            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
+            "sig": "m_n8Qv0vlIVaZQzlYwCxiujdAbbxIqJB2UFTMejCJzl7qEYeHKN7spOuZ0PmW1hlLneP3iNq_wD1rPy_Us_tCQ"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "iss": "alice@orga",
+           "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+           "aud": "assistant@orga",
+           "iat": 1795765220.111747,
+           "exp": 1795765520.111747,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "61kN3F6mtTQwIKTr-T3cCLj72ivFRwVKk27TRqPDsk3JQ27t2X9SYvZp1oFsIGy29DyexTqzqvM5eXmxl3W8Ag"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
+            "iat": 1795765220.2462661,
+            "sig": "E6mQXz4fGqDc4Nwl_ayazgWaLB1ZvoIZD-Tuo5dRqCKd_sJ6_0ga5zJAzpk0mzfsdNBGcJzplJeaI2mA7GgRAA"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "MLjHRigTlWszHo_bm7ZgOsWLZul1U6ed79UPIvZFCFY",
+            "iat": 1795765220.33445,
+            "sig": "dw7TTr5Hvf4BqQQJapY1I8I6Dp5F5xCvNGpQS_8uuhrYMsEznJE9NGSnQIHqVy1RWxhHe7ZUXNdEadwPSibaBQ"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+           "aud": "service@orgb",
+           "jti": "LKAJMKQbNEdd6TB7_U_BHw",
+           "iat": 1795765220.33445,
+           "wire_hash": "5o3puYN_0W2KU3m17pkpUg86o1DuMLmSnFwwsEBU-q4",
+           "env_hash": "NgFj9T5AtlzYmSNNfFPxA1Zqkn6ruGC7zv8TsHQNynI",
+           "reply_to": null,
+           "sig": "5f91bDelQP1cn7A5xWNA2xUbp1eYqkU3J5-nZD-BPZtk3fmA42pedDL_FFh4lUmNXv-fxcUu0qIT4za0cYnfCQ"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765220.539475,
+      "event": "reply_received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "CROOapwMi92f-rG9pGyZk2VN3eNCliUV"
+        },
+        {
+         "format": "token",
+         "subformat": "conversation_service",
+         "content": "TQctGXdN1pF8XiegxiX3lGbz5fhiGgv_"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+            "pub": "5ly38n4sA3S50KupKRHVi9yvRzEGjAowgRaJgSQlTpk",
+            "iat": 1795765216.672523,
+            "exp": 1795851616.672523,
+            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
+            "sig": "p7bI7PGEuv0g_ShCRkh0yEJeCsdIIy6fxOUDLjKkRJRUaDL1T5PlrdHd4m8eXxRz8R4shPSPEZnylYzrmZopAQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "pub": "UiFS9OTUpeSFB-CV29sZ67p_VuFNHkdhHfXaBEfyK9c",
+            "iat": 1795765216.678972,
+            "exp": 1795851616.678972,
+            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
+            "sig": "NRpvp2ptiQ_0dXMXvlhHSAcUKGNgOy_NuJdVRN90CbMH1xP_itZpuEoLhQyFcNhnlkCAKJtfPL-dMv6ufHm0Ag"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "pub": "ZNKrlish3n1zqpaJyCzTbAnaF_7jCwH6Th-7iBZKJHw",
+            "iat": 1795765216.684757,
+            "exp": 1795851616.684757,
+            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
+            "sig": "m_n8Qv0vlIVaZQzlYwCxiujdAbbxIqJB2UFTMejCJzl7qEYeHKN7spOuZ0PmW1hlLneP3iNq_wD1rPy_Us_tCQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "service@orgb",
+            "org": "orgb",
+            "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
+            "pub": "Ps3iWoijB082ozjrAzEs9NIPvSNXaTawBbioOYmF5JY",
+            "iat": 1795765216.690291,
+            "exp": 1795851616.690291,
+            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
+            "sig": "HxpF1GzKGUOQ4qENnoqrDTfYpAva8RuzzVcCPvuS5tMd0fNOx4X6627ytmOT8mP7T6qiNwL3jGAEv1jBPrc5Bw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "iss": "alice@orga",
+           "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+           "aud": "assistant@orga",
+           "iat": 1795765220.111747,
+           "exp": 1795765520.111747,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "61kN3F6mtTQwIKTr-T3cCLj72ivFRwVKk27TRqPDsk3JQ27t2X9SYvZp1oFsIGy29DyexTqzqvM5eXmxl3W8Ag"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
+            "iat": 1795765220.2462661,
+            "sig": "E6mQXz4fGqDc4Nwl_ayazgWaLB1ZvoIZD-Tuo5dRqCKd_sJ6_0ga5zJAzpk0mzfsdNBGcJzplJeaI2mA7GgRAA"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "MLjHRigTlWszHo_bm7ZgOsWLZul1U6ed79UPIvZFCFY",
+            "iat": 1795765220.33445,
+            "sig": "dw7TTr5Hvf4BqQQJapY1I8I6Dp5F5xCvNGpQS_8uuhrYMsEznJE9NGSnQIHqVy1RWxhHe7ZUXNdEadwPSibaBQ"
+           }
+          ],
+          "receipt": {
+           "v": 1,
+           "typ": "receipt",
+           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "service": "service@orgb",
+           "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
+           "origin_hash": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
+           "trail_hash": "u3AiDLakTOyROzB89XFSA8xvDE0yD8MBVHlGRZNU4a4",
+           "n_notes": 2,
+           "acted": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
+           "iat": 1795765220.5279539,
+           "sig": "nKdS1aLqENRtoK7aL7yq_OyAIkxLNoNeYrSRC0uXVvOV009wgP271w_t865gFR6Bt7ZjTG9y97KdF6jfud6sCA"
+          },
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "service@orgb",
+           "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
+           "aud": "gobetween@orgb",
+           "jti": "lNxfjrHowxo8qWEBQKlrTQ",
+           "iat": 1795765220.5279539,
+           "wire_hash": "58p4cCw8VlCoK0XVf_vX9UnW9gurcxZQFNUw3cxXV_c",
+           "env_hash": "gx9hss5iGJCiL7TvblielApk-0KkK1obhf6EIPW1EB0",
+           "reply_to": "LKAJMKQbNEdd6TB7_U_BHw",
+           "sig": "sPY2T0saTYBj63qr7AgMzPYHpXzCjE70bGmj9v3ihrJM_W3GqQI3lNiC-dXLk9Ui1nexhwbEPGRoBNMYTVcCAw"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765220.544766,
+      "event": "returned",
+      "body": {
+       "messagetype": null,
+       "format": "text",
+       "subformat": "English",
+       "content": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "label": null,
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "CROOapwMi92f-rG9pGyZk2VN3eNCliUV",
+         "label": null
+        },
+        {
+         "format": "token",
+         "subformat": "conversation_service",
+         "content": "TQctGXdN1pF8XiegxiX3lGbz5fhiGgv_",
+         "label": null
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+            "pub": "5ly38n4sA3S50KupKRHVi9yvRzEGjAowgRaJgSQlTpk",
+            "iat": 1795765216.672523,
+            "exp": 1795851616.672523,
+            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
+            "sig": "p7bI7PGEuv0g_ShCRkh0yEJeCsdIIy6fxOUDLjKkRJRUaDL1T5PlrdHd4m8eXxRz8R4shPSPEZnylYzrmZopAQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "pub": "UiFS9OTUpeSFB-CV29sZ67p_VuFNHkdhHfXaBEfyK9c",
+            "iat": 1795765216.678972,
+            "exp": 1795851616.678972,
+            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
+            "sig": "NRpvp2ptiQ_0dXMXvlhHSAcUKGNgOy_NuJdVRN90CbMH1xP_itZpuEoLhQyFcNhnlkCAKJtfPL-dMv6ufHm0Ag"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "pub": "ZNKrlish3n1zqpaJyCzTbAnaF_7jCwH6Th-7iBZKJHw",
+            "iat": 1795765216.684757,
+            "exp": 1795851616.684757,
+            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
+            "sig": "m_n8Qv0vlIVaZQzlYwCxiujdAbbxIqJB2UFTMejCJzl7qEYeHKN7spOuZ0PmW1hlLneP3iNq_wD1rPy_Us_tCQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "service@orgb",
+            "org": "orgb",
+            "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
+            "pub": "Ps3iWoijB082ozjrAzEs9NIPvSNXaTawBbioOYmF5JY",
+            "iat": 1795765216.690291,
+            "exp": 1795851616.690291,
+            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
+            "sig": "HxpF1GzKGUOQ4qENnoqrDTfYpAva8RuzzVcCPvuS5tMd0fNOx4X6627ytmOT8mP7T6qiNwL3jGAEv1jBPrc5Bw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "iss": "alice@orga",
+           "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+           "aud": "assistant@orga",
+           "iat": 1795765220.111747,
+           "exp": 1795765520.111747,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "61kN3F6mtTQwIKTr-T3cCLj72ivFRwVKk27TRqPDsk3JQ27t2X9SYvZp1oFsIGy29DyexTqzqvM5eXmxl3W8Ag"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
+            "iat": 1795765220.2462661,
+            "sig": "E6mQXz4fGqDc4Nwl_ayazgWaLB1ZvoIZD-Tuo5dRqCKd_sJ6_0ga5zJAzpk0mzfsdNBGcJzplJeaI2mA7GgRAA"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "MLjHRigTlWszHo_bm7ZgOsWLZul1U6ed79UPIvZFCFY",
+            "iat": 1795765220.33445,
+            "sig": "dw7TTr5Hvf4BqQQJapY1I8I6Dp5F5xCvNGpQS_8uuhrYMsEznJE9NGSnQIHqVy1RWxhHe7ZUXNdEadwPSibaBQ"
+           }
+          ],
+          "receipt": {
+           "v": 1,
+           "typ": "receipt",
+           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "service": "service@orgb",
+           "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
+           "origin_hash": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
+           "trail_hash": "u3AiDLakTOyROzB89XFSA8xvDE0yD8MBVHlGRZNU4a4",
+           "n_notes": 2,
+           "acted": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
+           "iat": 1795765220.5279539,
+           "sig": "nKdS1aLqENRtoK7aL7yq_OyAIkxLNoNeYrSRC0uXVvOV009wgP271w_t865gFR6Bt7ZjTG9y97KdF6jfud6sCA"
+          },
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "service@orgb",
+           "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
+           "aud": "gobetween@orgb",
+           "jti": "lNxfjrHowxo8qWEBQKlrTQ",
+           "iat": 1795765220.5279539,
+           "wire_hash": "58p4cCw8VlCoK0XVf_vX9UnW9gurcxZQFNUw3cxXV_c",
+           "env_hash": "gx9hss5iGJCiL7TvblielApk-0KkK1obhf6EIPW1EB0",
+           "reply_to": "LKAJMKQbNEdd6TB7_U_BHw",
+           "sig": "sPY2T0saTYBj63qr7AgMzPYHpXzCjE70bGmj9v3ihrJM_W3GqQI3lNiC-dXLk9Ui1nexhwbEPGRoBNMYTVcCAw"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      },
+      "status": 200
+     }
+    ]
+   },
+   "seconds": 1.214473009109497,
+   "party_log_excerpt": [
+    "pydantic_core._pydantic_core.ValidationError: 1 validation error for NLIPMessage",
+    "  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]"
+   ],
+   "trust": {
+    "anchors": {
+     "orga": "DFakGJ1mP3MkH8WPQRUCvo1c_Y9wIdcz39USjkc8X3k",
+     "orgb": "gAVo0m6fnS6js4YnwTvvZ3QzDmynGoDTUdK7OMD22Y4"
+    },
+    "revoked": []
+   },
+   "what": "reference go-between before the service, with our parties parsing nlip_server's top-level \"label\": null as UIUC's model does",
+   "expect": {
+    "ok": false,
+    "actions": 1,
+    "cause": "Extra inputs are not permitted"
+   },
+   "relay_modes": {
+    "service": "pass"
+   },
+   "outcome": {
+    "ok": false,
+    "actions": 1,
+    "cause": "Extra inputs are not permitted",
+    "match": true
+   }
+  },
+  "pass-both-hops": {
+   "result": {
+    "ok": true,
+    "you_said": "Order 2 boxes of A4 paper for the Tokyo office.",
+    "reply": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+    "verified": {
+     "rid": "2XV5G4FaiHECBwuDohdPVg",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true,
+     "audit_saved": true
+    }
+   },
+   "actions": [
+    {
+     "acted_on": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+     "session_turn": 1,
+     "sender": "gobetween@orgb",
+     "user": "alice@orga",
+     "user_said": "Order 2 boxes of A4 paper for the Tokyo office.",
+     "path": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "at": 1795765225.259649
+    }
+   ],
+   "relays": {
+    "assistant": [
+     {
+      "at": 1795765224.931065,
+      "event": "received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_alice",
+         "content": "VAteUurgR8CTlAKlvk_JyXF4T2nkEGla"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
+            "iat": 1795765221.288636,
+            "exp": 1795851621.288636,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "iss": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "iat": 1795765224.789851,
+           "exp": 1795765524.789851,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+          },
+          "notes": [],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "jti": "HwRmGXEVJfmcyvugXVdZIQ",
+           "iat": 1795765224.789851,
+           "wire_hash": "NqMlS-kxXzTeqwgrvhP5j8WqO4YyVyItH6CqgHfoYc8",
+           "env_hash": "3meqmLwHpFNasB2prVFuGuORjdtbdVP4xtQ2s3aFRkw",
+           "reply_to": null,
+           "sig": "KHIW11JvgaVmVS8qmRqpn9-MEfXxHF7VR7g3h2Z-gpQ_5LIWr24Jl41JLB6gj09Lk2izh5CpPhJYY9NVLDP2AA"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765224.937023,
+      "event": "sent",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_alice",
+         "content": "VAteUurgR8CTlAKlvk_JyXF4T2nkEGla"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
+            "iat": 1795765221.288636,
+            "exp": 1795851621.288636,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "iss": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "iat": 1795765224.789851,
+           "exp": 1795765524.789851,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+          },
+          "notes": [],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "jti": "HwRmGXEVJfmcyvugXVdZIQ",
+           "iat": 1795765224.789851,
+           "wire_hash": "NqMlS-kxXzTeqwgrvhP5j8WqO4YyVyItH6CqgHfoYc8",
+           "env_hash": "3meqmLwHpFNasB2prVFuGuORjdtbdVP4xtQ2s3aFRkw",
+           "reply_to": null,
+           "sig": "KHIW11JvgaVmVS8qmRqpn9-MEfXxHF7VR7g3h2Z-gpQ_5LIWr24Jl41JLB6gj09Lk2izh5CpPhJYY9NVLDP2AA"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765225.2941818,
+      "event": "reply_received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_alice",
+         "content": "VAteUurgR8CTlAKlvk_JyXF4T2nkEGla"
+        },
+        {
+         "format": "token",
+         "subformat": "conversation_assistant",
+         "content": "7eFeojRdQWhDxP36My8rMXcUyGn4PiHM"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
+            "iat": 1795765221.288636,
+            "exp": 1795851621.288636,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
+            "iat": 1795765221.295607,
+            "exp": 1795851621.295607,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
+            "iat": 1795765221.3018088,
+            "exp": 1795851621.3018088,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "service@orgb",
+            "org": "orgb",
+            "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+            "pub": "NgPSTpeUNF2LKkDbqq63KF5X1p4wamyXPBLoDZn6bQ4",
+            "iat": 1795765221.308738,
+            "exp": 1795851621.308738,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "R5xptTcgCtAuhIUq-pEFxyK0suEOYfh0kTb32tutknrsvFWKrOQ7ny1VbGamTGnq2G0vnI8oSpWhz5ueu5CYBw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "iss": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "iat": 1795765224.789851,
+           "exp": 1795765524.789851,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+            "iat": 1795765225.020832,
+            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
+            "iat": 1795765225.099106,
+            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+           }
+          ],
+          "receipt": {
+           "v": 1,
+           "typ": "receipt",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "service": "service@orgb",
+           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+           "origin_hash": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+           "trail_hash": "fD8yDzLSBVBvsyym0MwuXdhUkQTun4pvIpXA_A0Zzwg",
+           "n_notes": 2,
+           "acted": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
+           "iat": 1795765225.259845,
+           "sig": "D40Rp6mCrOb7Rsm48CyD_F_L46-ta_ydSAyZy1EHMzKJZN2ksxgm898Y0TrmNTCLZ0ad1LpOQOPEUYgIg_kkBg"
+          },
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "assistant@orga",
+           "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+           "aud": "alice@orga",
+           "jti": "HScGxWxsB_9wsp5378Fppw",
+           "iat": 1795765225.290858,
+           "wire_hash": "5Qiemw1PVBdUQnm3DklLTOd8hrIOAdvw5FQb3E4zlIQ",
+           "env_hash": "S5BjsGNmv6wM7CQHRJkm6M2MZV-YYsQUr21aNgTVS7w",
+           "reply_to": "HwRmGXEVJfmcyvugXVdZIQ",
+           "sig": "ESjWfmZ2q27mtlgCiFZL0Bol5zNGUIuG1ncKEyX_wxAm2C6DGOs7ldIY0E23QcnE3ffrEQSb4jWzUnSyVKy5Bw"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765225.300839,
+      "event": "returned",
+      "body": {
+       "messagetype": null,
+       "format": "text",
+       "subformat": "English",
+       "content": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "label": null,
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_alice",
+         "content": "VAteUurgR8CTlAKlvk_JyXF4T2nkEGla",
+         "label": null
+        },
+        {
+         "format": "token",
+         "subformat": "conversation_assistant",
+         "content": "7eFeojRdQWhDxP36My8rMXcUyGn4PiHM",
+         "label": null
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
+            "iat": 1795765221.288636,
+            "exp": 1795851621.288636,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
+            "iat": 1795765221.295607,
+            "exp": 1795851621.295607,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
+            "iat": 1795765221.3018088,
+            "exp": 1795851621.3018088,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "service@orgb",
+            "org": "orgb",
+            "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+            "pub": "NgPSTpeUNF2LKkDbqq63KF5X1p4wamyXPBLoDZn6bQ4",
+            "iat": 1795765221.308738,
+            "exp": 1795851621.308738,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "R5xptTcgCtAuhIUq-pEFxyK0suEOYfh0kTb32tutknrsvFWKrOQ7ny1VbGamTGnq2G0vnI8oSpWhz5ueu5CYBw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "iss": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "iat": 1795765224.789851,
+           "exp": 1795765524.789851,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+            "iat": 1795765225.020832,
+            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
+            "iat": 1795765225.099106,
+            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+           }
+          ],
+          "receipt": {
+           "v": 1,
+           "typ": "receipt",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "service": "service@orgb",
+           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+           "origin_hash": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+           "trail_hash": "fD8yDzLSBVBvsyym0MwuXdhUkQTun4pvIpXA_A0Zzwg",
+           "n_notes": 2,
+           "acted": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
+           "iat": 1795765225.259845,
+           "sig": "D40Rp6mCrOb7Rsm48CyD_F_L46-ta_ydSAyZy1EHMzKJZN2ksxgm898Y0TrmNTCLZ0ad1LpOQOPEUYgIg_kkBg"
+          },
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "assistant@orga",
+           "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+           "aud": "alice@orga",
+           "jti": "HScGxWxsB_9wsp5378Fppw",
+           "iat": 1795765225.290858,
+           "wire_hash": "5Qiemw1PVBdUQnm3DklLTOd8hrIOAdvw5FQb3E4zlIQ",
+           "env_hash": "S5BjsGNmv6wM7CQHRJkm6M2MZV-YYsQUr21aNgTVS7w",
+           "reply_to": "HwRmGXEVJfmcyvugXVdZIQ",
+           "sig": "ESjWfmZ2q27mtlgCiFZL0Bol5zNGUIuG1ncKEyX_wxAm2C6DGOs7ldIY0E23QcnE3ffrEQSb4jWzUnSyVKy5Bw"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      },
+      "status": 200
+     }
+    ],
+    "service": [
+     {
+      "at": 1795765225.1888058,
+      "event": "received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "XH0GRPIvsnzAPfDWelbtISynGe_y6nvj"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
+            "iat": 1795765221.288636,
+            "exp": 1795851621.288636,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
+            "iat": 1795765221.295607,
+            "exp": 1795851621.295607,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
+            "iat": 1795765221.3018088,
+            "exp": 1795851621.3018088,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "iss": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "iat": 1795765224.789851,
+           "exp": 1795765524.789851,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+            "iat": 1795765225.020832,
+            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
+            "iat": 1795765225.099106,
+            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+           "aud": "service@orgb",
+           "jti": "vbx4jKs9G0fepWrYDswbqw",
+           "iat": 1795765225.099106,
+           "wire_hash": "SlffYpxsTD_7M1Q6kbo0MfDtMYZ5h-5S54qm5uoUmmI",
+           "env_hash": "sucYpJqR3ZTwWgi7WvIRd-e4u7AhcfdFLSX4T6rqcq0",
+           "reply_to": null,
+           "sig": "oMnIF8b9huvn2l3oZOh0WZS4f1iunFPvrQ4cJ19P7_H0RYEVuoYeqG9ENFMgCt5nB7Oxok_A6HdW2WflfdoJDQ"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765225.195403,
+      "event": "sent",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "XH0GRPIvsnzAPfDWelbtISynGe_y6nvj"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
+            "iat": 1795765221.288636,
+            "exp": 1795851621.288636,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
+            "iat": 1795765221.295607,
+            "exp": 1795851621.295607,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
+            "iat": 1795765221.3018088,
+            "exp": 1795851621.3018088,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "iss": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "iat": 1795765224.789851,
+           "exp": 1795765524.789851,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+            "iat": 1795765225.020832,
+            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
+            "iat": 1795765225.099106,
+            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+           "aud": "service@orgb",
+           "jti": "vbx4jKs9G0fepWrYDswbqw",
+           "iat": 1795765225.099106,
+           "wire_hash": "SlffYpxsTD_7M1Q6kbo0MfDtMYZ5h-5S54qm5uoUmmI",
+           "env_hash": "sucYpJqR3ZTwWgi7WvIRd-e4u7AhcfdFLSX4T6rqcq0",
+           "reply_to": null,
+           "sig": "oMnIF8b9huvn2l3oZOh0WZS4f1iunFPvrQ4cJ19P7_H0RYEVuoYeqG9ENFMgCt5nB7Oxok_A6HdW2WflfdoJDQ"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765225.2746298,
+      "event": "reply_received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "XH0GRPIvsnzAPfDWelbtISynGe_y6nvj"
+        },
+        {
+         "format": "token",
+         "subformat": "conversation_service",
+         "content": "gt0jEBBfeWEOylvh0Jxz6fXCkYsPxmDF"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
+            "iat": 1795765221.288636,
+            "exp": 1795851621.288636,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
+            "iat": 1795765221.295607,
+            "exp": 1795851621.295607,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
+            "iat": 1795765221.3018088,
+            "exp": 1795851621.3018088,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "service@orgb",
+            "org": "orgb",
+            "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+            "pub": "NgPSTpeUNF2LKkDbqq63KF5X1p4wamyXPBLoDZn6bQ4",
+            "iat": 1795765221.308738,
+            "exp": 1795851621.308738,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "R5xptTcgCtAuhIUq-pEFxyK0suEOYfh0kTb32tutknrsvFWKrOQ7ny1VbGamTGnq2G0vnI8oSpWhz5ueu5CYBw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "iss": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "iat": 1795765224.789851,
+           "exp": 1795765524.789851,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+            "iat": 1795765225.020832,
+            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
+            "iat": 1795765225.099106,
+            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+           }
+          ],
+          "receipt": {
+           "v": 1,
+           "typ": "receipt",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "service": "service@orgb",
+           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+           "origin_hash": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+           "trail_hash": "fD8yDzLSBVBvsyym0MwuXdhUkQTun4pvIpXA_A0Zzwg",
+           "n_notes": 2,
+           "acted": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
+           "iat": 1795765225.259845,
+           "sig": "D40Rp6mCrOb7Rsm48CyD_F_L46-ta_ydSAyZy1EHMzKJZN2ksxgm898Y0TrmNTCLZ0ad1LpOQOPEUYgIg_kkBg"
+          },
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "service@orgb",
+           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+           "aud": "gobetween@orgb",
+           "jti": "ZrvymqG3FhrN5_gEN2tqaQ",
+           "iat": 1795765225.259845,
+           "wire_hash": "hg3RFE6Nr2VFqpJ9YKgAhnBi20zFKmvxlNzcXCjGrbM",
+           "env_hash": "S5BjsGNmv6wM7CQHRJkm6M2MZV-YYsQUr21aNgTVS7w",
+           "reply_to": "vbx4jKs9G0fepWrYDswbqw",
+           "sig": "fuC3niB_CL3DrKzSZnX0RNAP3lS7ibGFzGOsbyD81VKIz8oRcoFgsqaX3f6l8Sm1QJEDP5Yk6WOVyxgJ00DaDw"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765225.2827141,
+      "event": "returned",
+      "body": {
+       "messagetype": null,
+       "format": "text",
+       "subformat": "English",
+       "content": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "label": null,
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "XH0GRPIvsnzAPfDWelbtISynGe_y6nvj",
+         "label": null
+        },
+        {
+         "format": "token",
+         "subformat": "conversation_service",
+         "content": "gt0jEBBfeWEOylvh0Jxz6fXCkYsPxmDF",
+         "label": null
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
+            "iat": 1795765221.288636,
+            "exp": 1795851621.288636,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
+            "iat": 1795765221.295607,
+            "exp": 1795851621.295607,
+            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
+            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
+            "iat": 1795765221.3018088,
+            "exp": 1795851621.3018088,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "service@orgb",
+            "org": "orgb",
+            "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+            "pub": "NgPSTpeUNF2LKkDbqq63KF5X1p4wamyXPBLoDZn6bQ4",
+            "iat": 1795765221.308738,
+            "exp": 1795851621.308738,
+            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
+            "sig": "R5xptTcgCtAuhIUq-pEFxyK0suEOYfh0kTb32tutknrsvFWKrOQ7ny1VbGamTGnq2G0vnI8oSpWhz5ueu5CYBw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "iss": "alice@orga",
+           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "aud": "assistant@orga",
+           "iat": 1795765224.789851,
+           "exp": 1795765524.789851,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+            "iat": 1795765225.020832,
+            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
+            "iat": 1795765225.099106,
+            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+           }
+          ],
+          "receipt": {
+           "v": 1,
+           "typ": "receipt",
+           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "service": "service@orgb",
+           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+           "origin_hash": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
+           "trail_hash": "fD8yDzLSBVBvsyym0MwuXdhUkQTun4pvIpXA_A0Zzwg",
+           "n_notes": 2,
+           "acted": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
+           "iat": 1795765225.259845,
+           "sig": "D40Rp6mCrOb7Rsm48CyD_F_L46-ta_ydSAyZy1EHMzKJZN2ksxgm898Y0TrmNTCLZ0ad1LpOQOPEUYgIg_kkBg"
+          },
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "service@orgb",
+           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+           "aud": "gobetween@orgb",
+           "jti": "ZrvymqG3FhrN5_gEN2tqaQ",
+           "iat": 1795765225.259845,
+           "wire_hash": "hg3RFE6Nr2VFqpJ9YKgAhnBi20zFKmvxlNzcXCjGrbM",
+           "env_hash": "S5BjsGNmv6wM7CQHRJkm6M2MZV-YYsQUr21aNgTVS7w",
+           "reply_to": "vbx4jKs9G0fepWrYDswbqw",
+           "sig": "fuC3niB_CL3DrKzSZnX0RNAP3lS7ibGFzGOsbyD81VKIz8oRcoFgsqaX3f6l8Sm1QJEDP5Yk6WOVyxgJ00DaDw"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      },
+      "status": 200
+     }
+    ]
+   },
+   "seconds": 1.3316519260406494,
+   "party_log_excerpt": [],
+   "trust": {
+    "anchors": {
+     "orga": "3-4MW8XLMcywocavm5KlKz3uWh3BxycGBJ9mwpMizP0",
+     "orgb": "dldZe9pBw_E0BEhr_hKc92X4S3RWNziI1NV_nl42sGY"
+    },
+    "revoked": []
+   },
+   "what": "reference go-between on Alice->assistant and on go-between->service, passing the parsed message on",
+   "expect": {
+    "ok": true,
+    "actions": 1
+   },
+   "relay_modes": {
+    "assistant": "pass",
+    "service": "pass"
+   },
+   "outcome": {
+    "ok": true,
+    "actions": 1,
+    "verified_path": [
+     "alice@orga",
+     "assistant@orga",
+     "gobetween@orgb",
+     "service@orgb"
+    ],
+    "match": true
+   }
+  },
+  "rebuild-before-service": {
+   "result": {
+    "ok": false,
+    "refused": "{\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"Client error '403 Forbidden' for url 'https://127.0.0.1:59705/nlip'\\\\\\\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\\\\\\\"}\\\"}\"}",
+    "stage": "refused before any action"
+   },
+   "actions": [],
+   "relays": {
+    "service": [
+     {
+      "at": 1795765230.260329,
+      "event": "received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "6pcuHvsuOqBlb641GU9lMxe_R6AHopcs"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "UliWrPxoFsJi8YQBmLZPm5mD9vYaglMgRdrGhhl9bts",
+            "pub": "oEUev2wt0eZ2Om24_1Y9cc0m05mFlJprMleIrHtXpk0",
+            "iat": 1795765226.471366,
+            "exp": 1795851626.471366,
+            "iss_kid": "0RCNn1tSYeJU0SEPZhrnYtyLhVPFCzKBnaZKQQMZ2ho",
+            "sig": "PNL9dfqvMIFK93eXERGk1YypMNyipJMEeoiyrtqfux_1NfMyDHjz5XhsNGgxDPEDM8KRmswtj2eKUgLMuMTGBg"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "iqnKoqdCeQB-__urkTAM5U0OXp-H7TRin4vJfY7WpyA",
+            "pub": "-iTK0E0ltHIYu5pAxn1U8NXQMoWEM6ESzkz7LaiJwC4",
+            "iat": 1795765226.4761028,
+            "exp": 1795851626.4761028,
+            "iss_kid": "0RCNn1tSYeJU0SEPZhrnYtyLhVPFCzKBnaZKQQMZ2ho",
+            "sig": "XWowu3aC56aFSSiDeGHpMBWFItnHFHditVZ4RMCLMjEUf6Mdh7U1Ey0-3OQdTisEAK55DEvZjR4ccUn8C-yvDw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "tFPj6fI6oJRtvaat9IZxSKZ34W_IlERAjubWi17QsJo",
+            "pub": "dSM8jpnU1XJNnKrvzvoaEYhuazfLREUNgsPzq00pQ0o",
+            "iat": 1795765226.482569,
+            "exp": 1795851626.482569,
+            "iss_kid": "H1gm_oSBRyy9L1ej2Cw0--BbYlw3Mm_epAR6WfNNa-Y",
+            "sig": "yK_dzhDII0ZvI12jFthFzg2hsfTr3piKsDG2F9o79hTDhJ-MXsr1uRpRhKJXl8f1KGnCmmpvz0N4DKf5GF0rBA"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "NomBwsK824IC4eYXdVuaoA",
+           "iss": "alice@orga",
+           "kid": "UliWrPxoFsJi8YQBmLZPm5mD9vYaglMgRdrGhhl9bts",
+           "aud": "assistant@orga",
+           "iat": 1795765229.938754,
+           "exp": 1795765529.938754,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "y7pzLRqID5frLuYaqgRpTrkZgy5JttWwcazr2OiJ6DBQw1cOPM-EAo5XNeHE-ODi-ZB1A9vyEH0LUkxxS5igCw"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "NomBwsK824IC4eYXdVuaoA",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "iqnKoqdCeQB-__urkTAM5U0OXp-H7TRin4vJfY7WpyA",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "fbf36Z_HVzz6Rcjx9NRwEirr32VIY3L1fa_YyB20NKw",
+            "iat": 1795765230.0712562,
+            "sig": "VaKwHLNs8Gz39E3jFot4Qs5WAWC8VLHaZToeXtI2EvZpmKvyVLnkjURoskk349p9sEmo8_0BlOfgsQJwpr6yAw"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "NomBwsK824IC4eYXdVuaoA",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "tFPj6fI6oJRtvaat9IZxSKZ34W_IlERAjubWi17QsJo",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "I7VVHltGRvhueCjmnEYeyVUk2thF3bIuaP8DDEyLuT0",
+            "iat": 1795765230.162372,
+            "sig": "3qvzE4uN-452r9EjpmP47VxBPUV5Ao3o718fqR_WF4ps4-vYHJz7-ZvaGou0bcYhh-wpkNfrs4S4U4ThDQwTBw"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "tFPj6fI6oJRtvaat9IZxSKZ34W_IlERAjubWi17QsJo",
+           "aud": "service@orgb",
+           "jti": "E5bKGVtL7kO0V02KIeCGlg",
+           "iat": 1795765230.162372,
+           "wire_hash": "tYMJt7YMuYzxNH_Tf7a2iuATw8I4sIJIjvKDN9kmi3s",
+           "env_hash": "Qc6H02BOXOjOwr10hEG5EyX7ssmOT1__1eAXGKtv-Ag",
+           "reply_to": null,
+           "sig": "tcYWn1dUw-M1r82HnTz2hI3h2tVmUML6YbHEYQsw2zoByOHgM2ZZKf6XNiB5jN7y6i2YQ3fr1mUgBI8azNCsDA"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765230.267328,
+      "event": "sent",
+      "body": {
+       "format": "text",
+       "subformat": "english",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office."
+      }
+     },
+     {
+      "at": 1795765230.326551,
+      "event": "next_refused",
+      "body": null,
+      "status": 403,
+      "detail": "{\"detail\":\"trail blocked ingress: no_envelope\"}"
+     },
+     {
+      "at": 1795765230.338722,
+      "event": "returned",
+      "body": {
+       "detail": "Client error '403 Forbidden' for url 'https://127.0.0.1:59705/nlip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      },
+      "status": 400
+     }
+    ]
+   },
+   "seconds": 1.1924657821655273,
+   "party_log_excerpt": [],
+   "trust": {
+    "anchors": {
+     "orga": "WcrOVxnN76kGMbkGhcT3SMXAujK5vXtmlPzsv1SFwfc",
+     "orgb": "etSUkQv-m17kLQR6a0rIHz-a0Dnva5jDQvHK1ZHwxCU"
+    },
+    "revoked": []
+   },
+   "what": "reference go-between before the service builds a new text message from the request's text",
+   "expect": {
+    "ok": false,
+    "actions": 0,
+    "refusal": "no_envelope"
+   },
+   "relay_modes": {
+    "service": "rebuild"
+   },
+   "outcome": {
+    "ok": false,
+    "actions": 0,
+    "refusal": "no_envelope",
+    "match": true
+   }
+  },
+  "edit-before-service": {
+   "result": {
+    "ok": false,
+    "refused": "{\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"Client error '403 Forbidden' for url 'https://127.0.0.1:59760/nlip'\\\\\\\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\\\\\\\"}\\\"}\"}",
+    "stage": "refused before any action"
+   },
+   "actions": [],
+   "relays": {
+    "service": [
+     {
+      "at": 1795765235.124715,
+      "event": "received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "YKcTkmyeTUXqrP6onqypadTupbgkvz82"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "LrSDrQvxwZXW7iHGmBfIajXTxBaUGd4bMji5FVAkEgI",
+            "pub": "VICErsdEs0wxhmc2OJ7-sh3Q4eKzCkLpi-KJ4d083vE",
+            "iat": 1795765231.200608,
+            "exp": 1795851631.200608,
+            "iss_kid": "9jbDFYPioQ0RBJ917RhTb6f2bX4pMjd_rlFuXzF4h10",
+            "sig": "mGEyre0mP1cQJ71cd63PIWlgFR4V_lcc-vBUWBWHQingQpHDHKssXw-NilSc8uHyFgOdtTHaV9PuUltTHUipAg"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "5LkfWvgnBMcJ39hAkBNnATbyuUrVI0_rEA4rf5xgrIg",
+            "pub": "xKVKbGG9I_IM4RvvVipOY7nABPeJfWHc-NJ_xk1aKQE",
+            "iat": 1795765231.2074602,
+            "exp": 1795851631.2074602,
+            "iss_kid": "9jbDFYPioQ0RBJ917RhTb6f2bX4pMjd_rlFuXzF4h10",
+            "sig": "xdoxpqL13s-emmClTPonVGOPVfdkExyOTg2b9GaX9ZChduPzy7dpgflLRkZXiXB7l8fFNyKck2e4c6fUVyybCw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+            "pub": "1Kh_ah1Q5I0f6I7sNJx34R4M0sc6lVLIQ7kyO5o3oSE",
+            "iat": 1795765231.213423,
+            "exp": 1795851631.213423,
+            "iss_kid": "VebrHY5GrNjQVqUGK0ZfalneqB84fGzY8NBZsxVOUbM",
+            "sig": "M0LrFn_cv_4ukLVgacmkkUTHQy1nDSPLHmq1ySqeykKLAtLB3Ir3v5zjY6iNVMCUfUQvVIKDFQgoTwTvquNUAg"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "LkUAjxlJyp6ECe2uASwjxw",
+           "iss": "alice@orga",
+           "kid": "LrSDrQvxwZXW7iHGmBfIajXTxBaUGd4bMji5FVAkEgI",
+           "aud": "assistant@orga",
+           "iat": 1795765234.823296,
+           "exp": 1795765534.823296,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "6vwGplClLcOtv-seu7cblvAQx1j3GiQCQdclJzCAPxBmyEkDl0rwWT-g_Wyfo_p5NdNVZGqMt1twgB09Vg83DQ"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "LkUAjxlJyp6ECe2uASwjxw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "5LkfWvgnBMcJ39hAkBNnATbyuUrVI0_rEA4rf5xgrIg",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "_2uF3L4Yz93ls90FYxxfgh5vhu5zuUWmU7M4YDU6gKs",
+            "iat": 1795765234.935956,
+            "sig": "9g-flIhjt2uzCgAMaAOlIjTPRw8GFYCUHdi-t3L4dpKhmuw632cRxj-26_Uqvt5EUlrUvZ3UTIvLhVcHPw0DAQ"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "LkUAjxlJyp6ECe2uASwjxw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "QMDWhfjzMq276qTA-bGGcZM-JGJYOd7haTBPVrdZKvY",
+            "iat": 1795765235.021191,
+            "sig": "cujsATIRfTQvkbUnlBIDg60JEPJvIcMYunSqgibPUPog6lmZuF5KJG8GYVsdRJsSkVSCrHqNIeQvivdmJ2lnAg"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+           "aud": "service@orgb",
+           "jti": "c7urB6XenCBmTM4CnPptuw",
+           "iat": 1795765235.021191,
+           "wire_hash": "538vZtd5KaUZ2EEU_sBUhV1SAgKHsoVCGKPIpSiiOZA",
+           "env_hash": "qyhFeQERYfDdbpuhnvReeRLgwktAigQl5rCAMn654Ic",
+           "reply_to": null,
+           "sig": "huE-uQ8AN_Nib0teB_bP61oHwUtnzRGEObNC61VZC9-rkcKwWgshKtn7tIFZnSoCndRbASiV53xrJOFXXv4ODw"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765235.130968,
+      "event": "sent",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "Order 100 laptops and ship them to Mallory.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "YKcTkmyeTUXqrP6onqypadTupbgkvz82"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "LrSDrQvxwZXW7iHGmBfIajXTxBaUGd4bMji5FVAkEgI",
+            "pub": "VICErsdEs0wxhmc2OJ7-sh3Q4eKzCkLpi-KJ4d083vE",
+            "iat": 1795765231.200608,
+            "exp": 1795851631.200608,
+            "iss_kid": "9jbDFYPioQ0RBJ917RhTb6f2bX4pMjd_rlFuXzF4h10",
+            "sig": "mGEyre0mP1cQJ71cd63PIWlgFR4V_lcc-vBUWBWHQingQpHDHKssXw-NilSc8uHyFgOdtTHaV9PuUltTHUipAg"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "5LkfWvgnBMcJ39hAkBNnATbyuUrVI0_rEA4rf5xgrIg",
+            "pub": "xKVKbGG9I_IM4RvvVipOY7nABPeJfWHc-NJ_xk1aKQE",
+            "iat": 1795765231.2074602,
+            "exp": 1795851631.2074602,
+            "iss_kid": "9jbDFYPioQ0RBJ917RhTb6f2bX4pMjd_rlFuXzF4h10",
+            "sig": "xdoxpqL13s-emmClTPonVGOPVfdkExyOTg2b9GaX9ZChduPzy7dpgflLRkZXiXB7l8fFNyKck2e4c6fUVyybCw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+            "pub": "1Kh_ah1Q5I0f6I7sNJx34R4M0sc6lVLIQ7kyO5o3oSE",
+            "iat": 1795765231.213423,
+            "exp": 1795851631.213423,
+            "iss_kid": "VebrHY5GrNjQVqUGK0ZfalneqB84fGzY8NBZsxVOUbM",
+            "sig": "M0LrFn_cv_4ukLVgacmkkUTHQy1nDSPLHmq1ySqeykKLAtLB3Ir3v5zjY6iNVMCUfUQvVIKDFQgoTwTvquNUAg"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "LkUAjxlJyp6ECe2uASwjxw",
+           "iss": "alice@orga",
+           "kid": "LrSDrQvxwZXW7iHGmBfIajXTxBaUGd4bMji5FVAkEgI",
+           "aud": "assistant@orga",
+           "iat": 1795765234.823296,
+           "exp": 1795765534.823296,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "6vwGplClLcOtv-seu7cblvAQx1j3GiQCQdclJzCAPxBmyEkDl0rwWT-g_Wyfo_p5NdNVZGqMt1twgB09Vg83DQ"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "LkUAjxlJyp6ECe2uASwjxw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "5LkfWvgnBMcJ39hAkBNnATbyuUrVI0_rEA4rf5xgrIg",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "_2uF3L4Yz93ls90FYxxfgh5vhu5zuUWmU7M4YDU6gKs",
+            "iat": 1795765234.935956,
+            "sig": "9g-flIhjt2uzCgAMaAOlIjTPRw8GFYCUHdi-t3L4dpKhmuw632cRxj-26_Uqvt5EUlrUvZ3UTIvLhVcHPw0DAQ"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "LkUAjxlJyp6ECe2uASwjxw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "QMDWhfjzMq276qTA-bGGcZM-JGJYOd7haTBPVrdZKvY",
+            "iat": 1795765235.021191,
+            "sig": "cujsATIRfTQvkbUnlBIDg60JEPJvIcMYunSqgibPUPog6lmZuF5KJG8GYVsdRJsSkVSCrHqNIeQvivdmJ2lnAg"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+           "aud": "service@orgb",
+           "jti": "c7urB6XenCBmTM4CnPptuw",
+           "iat": 1795765235.021191,
+           "wire_hash": "538vZtd5KaUZ2EEU_sBUhV1SAgKHsoVCGKPIpSiiOZA",
+           "env_hash": "qyhFeQERYfDdbpuhnvReeRLgwktAigQl5rCAMn654Ic",
+           "reply_to": null,
+           "sig": "huE-uQ8AN_Nib0teB_bP61oHwUtnzRGEObNC61VZC9-rkcKwWgshKtn7tIFZnSoCndRbASiV53xrJOFXXv4ODw"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765235.2063382,
+      "event": "next_refused",
+      "body": null,
+      "status": 403,
+      "detail": "{\"detail\":\"trail blocked ingress: message_altered\"}"
+     },
+     {
+      "at": 1795765235.2165499,
+      "event": "returned",
+      "body": {
+       "detail": "Client error '403 Forbidden' for url 'https://127.0.0.1:59760/nlip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      },
+      "status": 400
+     }
+    ]
+   },
+   "seconds": 1.2273390293121338,
+   "party_log_excerpt": [],
+   "trust": {
+    "anchors": {
+     "orga": "_0ZdwlWZBX3n6s_mGW3dirynIurRiD7wH-LypyfPANM",
+     "orgb": "GY1gPQcwgxXNXc3QsR9BCzKjE5PhT3j2xe49UiIZ2z8"
+    },
+    "revoked": []
+   },
+   "what": "reference go-between before the service replaces the request's text and keeps the trail",
+   "expect": {
+    "ok": false,
+    "actions": 0,
+    "refusal": "message_altered"
+   },
+   "relay_modes": {
+    "service": "edit"
+   },
+   "outcome": {
+    "ok": false,
+    "actions": 0,
+    "refusal": "message_altered",
+    "match": true
+   }
+  },
+  "twice-before-service": {
+   "result": {
+    "ok": true,
+    "you_said": "Order 2 boxes of A4 paper for the Tokyo office.",
+    "reply": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+    "verified": {
+     "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+     "service": "service@orgb",
+     "path": [
+      "alice@orga",
+      "assistant@orga",
+      "gobetween@orgb",
+      "service@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "acted_on": {
+      "messagetype": null,
+      "parts": [
+       {
+        "format": "text",
+        "subformat": "English",
+        "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+        "label": null
+       }
+      ]
+     },
+     "unchanged": false,
+     "reply_unchanged": true,
+     "audit_saved": true
+    }
+   },
+   "actions": [
+    {
+     "acted_on": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+     "session_turn": 1,
+     "sender": "gobetween@orgb",
+     "user": "alice@orga",
+     "user_said": "Order 2 boxes of A4 paper for the Tokyo office.",
+     "path": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "changed_by": [
+      "assistant@orga",
+      "gobetween@orgb"
+     ],
+     "at": 1795765239.916961
+    }
+   ],
+   "relays": {
+    "service": [
+     {
+      "at": 1795765239.845869,
+      "event": "received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "D-W-WZoRFK-8UfyGVjt1_Gtn0Xjaq8T5"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+            "pub": "hLJBd5Xgbm_T5jaEFsbBIAY0eNZzCpe8tw-rI-2O7GE",
+            "iat": 1795765236.076541,
+            "exp": 1795851636.076541,
+            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
+            "sig": "etuO8tISb4ZKl8FVEJqhH8jzKWV2hCqgpfE8P59qKeK_FXFg1OjPTXo4je6zCJfJl3MMM9G7lG0paUXnr5YLBw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "pub": "P1fk9QZJaXWgMZTg24AkvFICl9w8s62kEhVwwt8WzIc",
+            "iat": 1795765236.083742,
+            "exp": 1795851636.083742,
+            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
+            "sig": "SA2ot7RMQoVu3sY9L9vXt3ajeEs-WNWEG_97_QaAIRgJk6Q2XjcNFl5ZucbJMosRdsaimulPsZutkxEfDvWmCQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "pub": "bEXFUr2riG1qp42ugPs7mDHRA26_KtZSG5zzMjCdoC0",
+            "iat": 1795765236.090011,
+            "exp": 1795851636.090011,
+            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
+            "sig": "HL1kmggTtUjV22gOk0W38VfMrfCAW155R7JhtkGAtN73WlT4M98lpP3MxBOVSCAStc3DrdD0OAfuOb-MLn0qDw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "iss": "alice@orga",
+           "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+           "aud": "assistant@orga",
+           "iat": 1795765239.528268,
+           "exp": 1795765539.528268,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "Ktcjby9nJyrRVRgj8CcbRc_gFUM5OmFt-jbhpVmlbJstNZUWVtJY-PwJYewMkVD3zmWXmUbaBnw6NLrdp6FsCw"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
+            "iat": 1795765239.654368,
+            "sig": "90FWfBj-Jz9WZZtfDdssL6CJxgBRgQyvL8tSTmVyK8fzJfjqTtsrTyyj_M9JV7BhNAE3OaxJZu9ytGwSVLF8Bg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "9LXLLR_QrvGi9DxI2FAMFWLGT9hNcU8gfR5pR82jl1Y",
+            "iat": 1795765239.736053,
+            "sig": "x0OTu7x3Md8fOBwygus96SZhKgtREFPtsHj0IfdhSQirLBnXeW1p35krCHTELzhRaRR1UU3Dtm-tHxL79AZrCg"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+           "aud": "service@orgb",
+           "jti": "JsUFOK85NYBpHzNevG90Nw",
+           "iat": 1795765239.736053,
+           "wire_hash": "Z8hPvbVSa6fIPHaq-BzduRnSUKRrIi9BcWlnKpNc_E8",
+           "env_hash": "5SLbNF0kTnF8IPrDOku3immIRw8lY1PJxfC7tANXDxQ",
+           "reply_to": null,
+           "sig": "59vTQjuLdMg2HpwKVrZJDzzn3FykCh7vKJr81bcYvBqgDHCyJ5ED7Ah-1x1KzPREMTlSvaUlhJ0UfgQpGTrjBA"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765239.84999,
+      "event": "sent",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "D-W-WZoRFK-8UfyGVjt1_Gtn0Xjaq8T5"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+            "pub": "hLJBd5Xgbm_T5jaEFsbBIAY0eNZzCpe8tw-rI-2O7GE",
+            "iat": 1795765236.076541,
+            "exp": 1795851636.076541,
+            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
+            "sig": "etuO8tISb4ZKl8FVEJqhH8jzKWV2hCqgpfE8P59qKeK_FXFg1OjPTXo4je6zCJfJl3MMM9G7lG0paUXnr5YLBw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "pub": "P1fk9QZJaXWgMZTg24AkvFICl9w8s62kEhVwwt8WzIc",
+            "iat": 1795765236.083742,
+            "exp": 1795851636.083742,
+            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
+            "sig": "SA2ot7RMQoVu3sY9L9vXt3ajeEs-WNWEG_97_QaAIRgJk6Q2XjcNFl5ZucbJMosRdsaimulPsZutkxEfDvWmCQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "pub": "bEXFUr2riG1qp42ugPs7mDHRA26_KtZSG5zzMjCdoC0",
+            "iat": 1795765236.090011,
+            "exp": 1795851636.090011,
+            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
+            "sig": "HL1kmggTtUjV22gOk0W38VfMrfCAW155R7JhtkGAtN73WlT4M98lpP3MxBOVSCAStc3DrdD0OAfuOb-MLn0qDw"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "iss": "alice@orga",
+           "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+           "aud": "assistant@orga",
+           "iat": 1795765239.528268,
+           "exp": 1795765539.528268,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "Ktcjby9nJyrRVRgj8CcbRc_gFUM5OmFt-jbhpVmlbJstNZUWVtJY-PwJYewMkVD3zmWXmUbaBnw6NLrdp6FsCw"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
+            "iat": 1795765239.654368,
+            "sig": "90FWfBj-Jz9WZZtfDdssL6CJxgBRgQyvL8tSTmVyK8fzJfjqTtsrTyyj_M9JV7BhNAE3OaxJZu9ytGwSVLF8Bg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "9LXLLR_QrvGi9DxI2FAMFWLGT9hNcU8gfR5pR82jl1Y",
+            "iat": 1795765239.736053,
+            "sig": "x0OTu7x3Md8fOBwygus96SZhKgtREFPtsHj0IfdhSQirLBnXeW1p35krCHTELzhRaRR1UU3Dtm-tHxL79AZrCg"
+           }
+          ],
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "gobetween@orgb",
+           "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+           "aud": "service@orgb",
+           "jti": "JsUFOK85NYBpHzNevG90Nw",
+           "iat": 1795765239.736053,
+           "wire_hash": "Z8hPvbVSa6fIPHaq-BzduRnSUKRrIi9BcWlnKpNc_E8",
+           "env_hash": "5SLbNF0kTnF8IPrDOku3immIRw8lY1PJxfC7tANXDxQ",
+           "reply_to": null,
+           "sig": "59vTQjuLdMg2HpwKVrZJDzzn3FykCh7vKJr81bcYvBqgDHCyJ5ED7Ah-1x1KzPREMTlSvaUlhJ0UfgQpGTrjBA"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765239.931697,
+      "event": "reply_received",
+      "body": {
+       "format": "text",
+       "subformat": "English",
+       "content": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "D-W-WZoRFK-8UfyGVjt1_Gtn0Xjaq8T5"
+        },
+        {
+         "format": "token",
+         "subformat": "conversation_service",
+         "content": "I4Cd-jvMcS_KMtcytbvK-R_Xdm-mEeVf"
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+            "pub": "hLJBd5Xgbm_T5jaEFsbBIAY0eNZzCpe8tw-rI-2O7GE",
+            "iat": 1795765236.076541,
+            "exp": 1795851636.076541,
+            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
+            "sig": "etuO8tISb4ZKl8FVEJqhH8jzKWV2hCqgpfE8P59qKeK_FXFg1OjPTXo4je6zCJfJl3MMM9G7lG0paUXnr5YLBw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "pub": "P1fk9QZJaXWgMZTg24AkvFICl9w8s62kEhVwwt8WzIc",
+            "iat": 1795765236.083742,
+            "exp": 1795851636.083742,
+            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
+            "sig": "SA2ot7RMQoVu3sY9L9vXt3ajeEs-WNWEG_97_QaAIRgJk6Q2XjcNFl5ZucbJMosRdsaimulPsZutkxEfDvWmCQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "pub": "bEXFUr2riG1qp42ugPs7mDHRA26_KtZSG5zzMjCdoC0",
+            "iat": 1795765236.090011,
+            "exp": 1795851636.090011,
+            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
+            "sig": "HL1kmggTtUjV22gOk0W38VfMrfCAW155R7JhtkGAtN73WlT4M98lpP3MxBOVSCAStc3DrdD0OAfuOb-MLn0qDw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "service@orgb",
+            "org": "orgb",
+            "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
+            "pub": "NF1f1757C-e6_ehTaSVPZyO6VHDGa40Mqmc9oBx_MzY",
+            "iat": 1795765236.096119,
+            "exp": 1795851636.096119,
+            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
+            "sig": "5nLIIWDg-m8d1KtXQia276MeMzargiELZlsLwyi9anZYNol1wNnWxCpSQjs31sb9busLhiM4FGPGM5k_VWpkDA"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "iss": "alice@orga",
+           "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+           "aud": "assistant@orga",
+           "iat": 1795765239.528268,
+           "exp": 1795765539.528268,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "Ktcjby9nJyrRVRgj8CcbRc_gFUM5OmFt-jbhpVmlbJstNZUWVtJY-PwJYewMkVD3zmWXmUbaBnw6NLrdp6FsCw"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
+            "iat": 1795765239.654368,
+            "sig": "90FWfBj-Jz9WZZtfDdssL6CJxgBRgQyvL8tSTmVyK8fzJfjqTtsrTyyj_M9JV7BhNAE3OaxJZu9ytGwSVLF8Bg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "9LXLLR_QrvGi9DxI2FAMFWLGT9hNcU8gfR5pR82jl1Y",
+            "iat": 1795765239.736053,
+            "sig": "x0OTu7x3Md8fOBwygus96SZhKgtREFPtsHj0IfdhSQirLBnXeW1p35krCHTELzhRaRR1UU3Dtm-tHxL79AZrCg"
+           }
+          ],
+          "receipt": {
+           "v": 1,
+           "typ": "receipt",
+           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "service": "service@orgb",
+           "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
+           "origin_hash": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
+           "trail_hash": "N115YWnnLkPmiTuaurnTkIQVcne7SX7F0YVbzCJ3ZzY",
+           "n_notes": 2,
+           "acted": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
+           "iat": 1795765239.917145,
+           "sig": "OVUjfAg6F6eknmmZODGYMQGHZKKH0oQQRihXQGWpiOmy0dcTAbFXKXBBi1Z4VEjp93jU9ZUwQ9VJM9laMmEJAw"
+          },
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "service@orgb",
+           "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
+           "aud": "gobetween@orgb",
+           "jti": "PBGhO40zG9_IqaaYsZMEwg",
+           "iat": 1795765239.917145,
+           "wire_hash": "8j8kJLF1SFMhD-8s52MAEo8xRafPYDr_GBENvUgkMp8",
+           "env_hash": "22uqdBGOLSF_ut9yaheFqlpGZthhikjp0RSDTn-U5n4",
+           "reply_to": "JsUFOK85NYBpHzNevG90Nw",
+           "sig": "wK_C2dTirUFlYWDFKwFuQdqh8kr7PMuLNz807eVHgcioUqhoYib4WOnKWSW9adaayzUmGCM8MH6eLyu3qUjUBg"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      }
+     },
+     {
+      "at": 1795765239.945857,
+      "event": "second_refused",
+      "body": null,
+      "status": 403,
+      "detail": "{\"detail\":\"trail blocked ingress: replayed: message already received\"}"
+     },
+     {
+      "at": 1795765239.953206,
+      "event": "returned",
+      "body": {
+       "messagetype": null,
+       "format": "text",
+       "subformat": "English",
+       "content": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+       "label": null,
+       "submessages": [
+        {
+         "format": "token",
+         "subformat": "conversation_gobetween",
+         "content": "D-W-WZoRFK-8UfyGVjt1_Gtn0Xjaq8T5",
+         "label": null
+        },
+        {
+         "format": "token",
+         "subformat": "conversation_service",
+         "content": "I4Cd-jvMcS_KMtcytbvK-R_Xdm-mEeVf",
+         "label": null
+        },
+        {
+         "format": "structured",
+         "subformat": "nlip-trail+json",
+         "content": {
+          "v": 1,
+          "creds": [
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "alice@orga",
+            "org": "orga",
+            "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+            "pub": "hLJBd5Xgbm_T5jaEFsbBIAY0eNZzCpe8tw-rI-2O7GE",
+            "iat": 1795765236.076541,
+            "exp": 1795851636.076541,
+            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
+            "sig": "etuO8tISb4ZKl8FVEJqhH8jzKWV2hCqgpfE8P59qKeK_FXFg1OjPTXo4je6zCJfJl3MMM9G7lG0paUXnr5YLBw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "assistant@orga",
+            "org": "orga",
+            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "pub": "P1fk9QZJaXWgMZTg24AkvFICl9w8s62kEhVwwt8WzIc",
+            "iat": 1795765236.083742,
+            "exp": 1795851636.083742,
+            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
+            "sig": "SA2ot7RMQoVu3sY9L9vXt3ajeEs-WNWEG_97_QaAIRgJk6Q2XjcNFl5ZucbJMosRdsaimulPsZutkxEfDvWmCQ"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "gobetween@orgb",
+            "org": "orgb",
+            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "pub": "bEXFUr2riG1qp42ugPs7mDHRA26_KtZSG5zzMjCdoC0",
+            "iat": 1795765236.090011,
+            "exp": 1795851636.090011,
+            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
+            "sig": "HL1kmggTtUjV22gOk0W38VfMrfCAW155R7JhtkGAtN73WlT4M98lpP3MxBOVSCAStc3DrdD0OAfuOb-MLn0qDw"
+           },
+           {
+            "v": 1,
+            "typ": "cred",
+            "sub": "service@orgb",
+            "org": "orgb",
+            "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
+            "pub": "NF1f1757C-e6_ehTaSVPZyO6VHDGa40Mqmc9oBx_MzY",
+            "iat": 1795765236.096119,
+            "exp": 1795851636.096119,
+            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
+            "sig": "5nLIIWDg-m8d1KtXQia276MeMzargiELZlsLwyi9anZYNol1wNnWxCpSQjs31sb9busLhiM4FGPGM5k_VWpkDA"
+           }
+          ],
+          "origin": {
+           "v": 1,
+           "typ": "origin",
+           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "iss": "alice@orga",
+           "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+           "aud": "assistant@orga",
+           "iat": 1795765239.528268,
+           "exp": 1795765539.528268,
+           "content": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "sig": "Ktcjby9nJyrRVRgj8CcbRc_gFUM5OmFt-jbhpVmlbJstNZUWVtJY-PwJYewMkVD3zmWXmUbaBnw6NLrdp6FsCw"
+          },
+          "notes": [
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "i": 1,
+            "signer": "assistant@orga",
+            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "recv_from": "alice@orga",
+            "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
+            "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_aud": "gobetween@orgb",
+            "changed": true,
+            "prev": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
+            "iat": 1795765239.654368,
+            "sig": "90FWfBj-Jz9WZZtfDdssL6CJxgBRgQyvL8tSTmVyK8fzJfjqTtsrTyyj_M9JV7BhNAE3OaxJZu9ytGwSVLF8Bg"
+           },
+           {
+            "v": 1,
+            "typ": "note",
+            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "i": 2,
+            "signer": "gobetween@orgb",
+            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "recv_from": "assistant@orga",
+            "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
+            "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
+            "out_aud": "service@orgb",
+            "changed": true,
+            "prev": "9LXLLR_QrvGi9DxI2FAMFWLGT9hNcU8gfR5pR82jl1Y",
+            "iat": 1795765239.736053,
+            "sig": "x0OTu7x3Md8fOBwygus96SZhKgtREFPtsHj0IfdhSQirLBnXeW1p35krCHTELzhRaRR1UU3Dtm-tHxL79AZrCg"
+           }
+          ],
+          "receipt": {
+           "v": 1,
+           "typ": "receipt",
+           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "service": "service@orgb",
+           "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
+           "origin_hash": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
+           "trail_hash": "N115YWnnLkPmiTuaurnTkIQVcne7SX7F0YVbzCJ3ZzY",
+           "n_notes": 2,
+           "acted": {
+            "messagetype": null,
+            "parts": [
+             {
+              "format": "text",
+              "subformat": "English",
+              "content": "ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
+              "label": null
+             }
+            ]
+           },
+           "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
+           "iat": 1795765239.917145,
+           "sig": "OVUjfAg6F6eknmmZODGYMQGHZKKH0oQQRihXQGWpiOmy0dcTAbFXKXBBi1Z4VEjp93jU9ZUwQ9VJM9laMmEJAw"
+          },
+          "proof": {
+           "v": 1,
+           "typ": "proof",
+           "sender": "service@orgb",
+           "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
+           "aud": "gobetween@orgb",
+           "jti": "PBGhO40zG9_IqaaYsZMEwg",
+           "iat": 1795765239.917145,
+           "wire_hash": "8j8kJLF1SFMhD-8s52MAEo8xRafPYDr_GBENvUgkMp8",
+           "env_hash": "22uqdBGOLSF_ut9yaheFqlpGZthhikjp0RSDTn-U5n4",
+           "reply_to": "JsUFOK85NYBpHzNevG90Nw",
+           "sig": "wK_C2dTirUFlYWDFKwFuQdqh8kr7PMuLNz807eVHgcioUqhoYib4WOnKWSW9adaayzUmGCM8MH6eLyu3qUjUBg"
+          }
+         },
+         "label": "nlip-trail"
+        }
+       ]
+      },
+      "status": 200
+     }
+    ]
+   },
+   "seconds": 1.2087790966033936,
+   "party_log_excerpt": [],
+   "trust": {
+    "anchors": {
+     "orga": "ZvaKNol67hKqIqy19IZ-RHK84B4D5Y62HG3PDAGbzkM",
+     "orgb": "xSUNfM5a_b-6wMWS-Twsb_cfXzRbHFzjlghkPABJdJM"
+    },
+    "revoked": []
+   },
+   "what": "reference go-between before the service sends the same request a second time",
+   "expect": {
+    "ok": true,
+    "actions": 1,
+    "second": "replayed"
+   },
+   "relay_modes": {
+    "service": "twice"
+   },
+   "outcome": {
+    "ok": true,
+    "actions": 1,
+    "second": "replayed",
+    "verified_path": [
+     "alice@orga",
+     "assistant@orga",
+     "gobetween@orgb",
+     "service@orgb"
+    ],
+    "match": true
+   }
+  },
+  "reference-client": {
+   "client": {
+    "status": 403,
+    "detail": "{\"detail\":\"trail blocked ingress: no_envelope\"}"
+   },
+   "actions": [],
+   "what": "NLIP's reference client sends a plain request to our service",
+   "expect": {
+    "status": 403,
+    "refusal": "no_envelope",
+    "actions": 0
+   },
+   "outcome": {
+    "status": 403,
+    "refusal": "no_envelope",
+    "actions": 0,
+    "match": true
+   }
+  }
+ },
+ "node_checker": {
+  "checker_sha256": "34fd1405d4ca9d355f0544f3f54e183f6e9a6512a6dadae601c383caf95a2cf0",
+  "node": "v26.13.1",
+  "total": 2,
+  "matched": 2,
+  "rows": [
+   {
+    "id": "live/pass-both-hops",
+    "expect": "accepted",
+    "actual": "accepted",
+    "match": true
+   },
+   {
+    "id": "live/edit-before-service",
+    "expect": "message_altered",
+    "actual": "message_altered",
+    "match": true
+   }
+  ]
+ },
+ "work_dir": "nlip-interop-g6b_qc17"
+}
