@@ -44,9 +44,14 @@ For individual server commands, model runs and result reproduction, see
 
 ## Status and limits
 
-The latest layout check passed 813 Python tests, 348 vectors in each conformance
-checker and three Node tests. Current status and outstanding verification are in
-[the completion ledger](docs/completion.json); detailed measurements are in [results/](results/).
+The 26 November layout check passed 813 Python tests, 348 vectors in each conformance
+checker and three Node tests. The [completion ledger](docs/completion.json) has been
+restored unchanged and records historical verification of particular source versions.
+Its gate can remain failing when source or evidence has changed, or evidence is omitted
+from the checkout; no hashes were refreshed to make it pass. Those records do not certify
+the current checkout. See [results/](results/) for measurements and the
+[run register](docs/run-register.md) for historical attempts and the variation run's
+exclusion from the report.
 
 This is an engineering demonstration. It does not establish research novelty or
 extra attribution security over signed HTTP with retained logs. Signatures do not
