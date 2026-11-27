@@ -10,7 +10,7 @@ A session is an NLIP conversation between a caller and a receiver; its session c
 First, a client that possesses the session code of another client's session receives that session's earlier messages.
 Second, successive requests carry every one-time value (nonce) that the server issued earlier.
 % source: src/tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_one_time_values_are_all_resent_every_turn)
-We did not test whether a resent nonce is accepted.
+We did not test whether a resent nonce is accepted twice.
 
 We address the problem with \emph{nlip-trail}, an identity integration for NLIP forwarding chains, and we evaluate it with three questions.
 \begin{description}
