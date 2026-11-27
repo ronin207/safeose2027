@@ -1,6 +1,7 @@
 #!/bin/sh
 # One command from a fresh machine: installs the pinned environment (uv.lock)
-# and runs every test that needs no AI model. Requires git, curl and tar.
+# and runs every test that needs no AI model. Requires git, curl and tar, and Node 20 or
+# newer for the interop run and the second checker.
 set -eu
 cd "$(dirname "$0")"
 if [ "$(uv --version 2>/dev/null | cut -d ' ' -f 2)" != "0.13.5" ]; then
@@ -21,3 +22,15 @@ if [ "$(git -C src/vendor/nlip-iam rev-parse HEAD)" != "$IAM_COMMIT" ] ||
   exit 1
 fi
 uv run pytest -q -m "not model" "$@"
+# The interop run and the second checker need Node 20 or newer. Setup does not install it.
+NODE_MAJOR=""
+if command -v node >/dev/null 2>&1; then
+  NODE_MAJOR="$(node --version | sed -E 's/^v([0-9]+).*/\1/')"
+fi
+case "$NODE_MAJOR" in
+  ''|*[!0-9]*) NODE_MAJOR=0 ;;
+esac
+if [ "$NODE_MAJOR" -lt 20 ]; then
+  echo "Node 20 or newer is needed for the interop run and the second checker: brew install node on macOS, or see nodejs.org." >&2
+  exit 1
+fi

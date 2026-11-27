@@ -17,7 +17,7 @@ See the [memo](memo.md) for the proposal and the [plan](plan.md) for the accepta
 
 ## Set up and run
 
-On macOS or Linux, with Git, curl and tar installed:
+On macOS or Linux, with Git, curl, tar and Node 20 or newer installed:
 
 ```sh
 ./setup.sh
