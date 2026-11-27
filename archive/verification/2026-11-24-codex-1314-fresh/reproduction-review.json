@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-24 JST",
+  "driver_exit": 0,
+  "fresh_setup": {
+    "tests": 813,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "setup_seconds": 237.99,
+  "evaluation": {
+    "steps": 87,
+    "not_as_expected": 0,
+    "rotation": [
+      {
+        "seconds_until_a_request_was_refused_before_any_action": 1.65,
+        "acted_on_and_reply_accepted": 0,
+        "acted_on_and_reply_refused_by_the_users_app": 0
+      },
+      {
+        "seconds_until_a_request_was_refused_before_any_action": 8.54,
+        "acted_on_and_reply_accepted": 0,
+        "acted_on_and_reply_refused_by_the_users_app": 19
+      },
+      {
+        "seconds_until_a_request_was_refused_before_any_action": 8.6,
+        "acted_on_and_reply_accepted": 0,
+        "acted_on_and_reply_refused_by_the_users_app": 19
+      }
+    ]
+  },
+  "node_version": "v22.14.0",
+  "both_checkers_matched": 348,
+  "node_tests_passed": 3,
+  "independent_probe_checks_passed": 38,
+  "guest_source": {
+    "checked": 129,
+    "changed": []
+  },
+  "host_source_files_unchanged": 130,
+  "host_mounts": false,
+  "preexisting_project_environment": false,
+  "vm_stopped": true,
+  "scope": "New local Ubuntu VM on this Mac, not separate hardware or organisationally independent replication. No model or paid calls."
+}
