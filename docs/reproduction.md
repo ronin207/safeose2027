@@ -165,9 +165,33 @@ PYTHONPATH=src .venv/bin/python \
   > "results/verification/$run_label/atomic-probes.json"
 ```
 
+### Historical driver and relocated paths
+
 The exact local-VM orchestration is retained in
-`archive/verification/2026-11-24-codex-1314-review/fresh_snapshot.sh`; its absolute
-host path and macOS ARM64 Lima setup describe that run, not a portable entry point.
-The commands above reproduce the third-plan checks in an already provisioned fresh
-environment. They do not rerun the earlier model or first/second-plan campaigns.
+`archive/verification/2026-11-24-codex-1314-review/fresh_snapshot.sh`, with the
+original commands in the adjacent `commands.txt`. Both describe the 24 November
+snapshot, before the repository was reorganised, and are preserved unchanged.
+The `/Users/takumi.otsuka` path identifies the original host environment; it is
+not a path a reviewer needs to create. The driver's macOS ARM64 Lima setup,
+source inventory and fixed historical label also belong to that run. Do not
+execute it unchanged against the current layout.
+
+When locating files named by those historical commands, use these mappings:
+
+| Historical path | Current location |
+| --- | --- |
+| `nlip_trail/` | `src/nlip_trail/` |
+| `tests/` | `src/tests/` |
+| `evaluation/` | `src/evaluation/` |
+| `conformance/` | `src/conformance/` |
+| `results/verification/2026-11-24-codex-1314-review/` | `archive/verification/2026-11-24-codex-1314-review/` |
+| `results/verification/2026-11-24-codex-1314-fresh/` | `archive/verification/2026-11-24-codex-1314-fresh/` |
+| `results/verification/2026-11-24-codex-third-plan/conformance-first.json` | `archive/verification/2026-11-24-codex-third-plan/conformance-first.json` |
+
+These mappings locate retained inputs and evidence; they are not instructions to
+overwrite an archive or to substitute paths throughout the old driver. Current
+commands above use `src/` and write new evidence to `results/verification/$run_label`.
+They reproduce the third-plan checks in an already provisioned fresh environment,
+not the earlier model or first/second-plan campaigns. A new run needs its own label
+and source record; it does not renew the historical verification hashes.
 
