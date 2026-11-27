@@ -8,7 +8,7 @@ In the \emph{TLS} setting, the client, the agents and the two login servers run 
 Our main baseline is the \emph{guidelines configuration}: sender-bound tokens (DPoP) with requests signed by a detached signature or by RFC 9421, as NLIP's guidelines recommend.
 It is our own implementation of selected guideline controls, and it retains every signed request and reply, which exceeds the guidelines' minimum logging.
 % source: docs/baseline-profile.md
-The lifecycle results are from 24 November 2026, on the host and on a fresh virtual machine, and the other results from 21 November 2026.
+The lifecycle results were obtained on the host and on a fresh virtual machine.
 The lifecycle runs enrol parties using one-time codes; other experiments that use credentials provision their keys and credentials centrally through the test harness.
 % source: src/nlip_trail/deploy.py (provision); src/nlip_trail/lifecycle_deploy.py (enrol)
 

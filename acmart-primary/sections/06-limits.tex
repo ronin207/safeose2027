@@ -13,7 +13,7 @@ With cancellation checking enabled, the service asks the user's login server abo
 By default, replay memory does not survive a restart, and our lifecycle deployment keeps it on disk.
 The installation retry covers the interruptions that we tested, and not a power loss at an arbitrary moment, concurrent writers, or a private key damaged after its credential was issued.
 % source: docs/acceptance-rules.md, rules 9, 11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py (docstrings)
-No independently implemented live endpoint has exchanged messages with ours.
+No independent implementation has created or verified our signed objects in a live exchange.
 
 \textbf{Privacy.}
 By default, every agent's server can read the user's original request.

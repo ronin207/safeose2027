@@ -34,13 +34,12 @@
 
 \begin{abstract}
 The Natural Language Interaction Protocol (NLIP) lets agents in different organisations pass a user's request along a chain, and the model in each agent may rewrite the request before forwarding it.
-We address how such a chain can authenticate its participants and its declared request history while it continues to enforce its rules as credentials change.
-We present nlip-trail, an identity integration built from existing standards on UIUC's NLIP security framework and NLIP's development login server.
-It provides cross-organisation credential verification, a credential lifecycle, an authenticated declared forwarding history and shared conformance checks.
-In the tested unextended implementation, we reproduce a session takeover and the retransmission of earlier nonce values.
-A matched comparison with sender-bound tokens and signed HTTP requests demonstrated no additional attribution, and the integration returns the signed objects with the reply at about three times the message bytes.
-In lifecycle runs over TLS on one machine, replacement keys carried later requests, and a revoked key remained usable until its remembered status expired.
-In the tested interruption and lost-reply sequences, retries installed the already-issued key and credential without duplicate issuance.
+The service at the end of the chain then acts on words that the user did not write, received from an agent that the user never contacted.
+We built nlip-trail, an identity integration for NLIP in which every party can check who sent each message and what each agent says it received and sent, and these checks keep working while keys are issued, replaced and revoked.
+It is built from existing standards on UIUC's NLIP security framework and NLIP's development login server.
+Without it, a client holding another session's code received that session's earlier messages in our test of UIUC's framework.
+In a matched audit against the protections that NLIP's guidelines recommend, both designs named the same agent when a sentence was added to a request; ours returns the signed evidence with the reply, at about three times the message bytes.
+In lifecycle runs on one machine, replacement keys carried later requests, a revoked key remained usable until its remembered status expired, and interrupted installations finished without a second key being issued.
 \end{abstract}
 
 \maketitle

@@ -5,11 +5,10 @@ A request can pass through a chain of agents that belong to different organisati
 
 Operating such a chain raises one practical problem: every party must authenticate the others and the declared history of a request while the request is rewritten on the way, and the chain must keep enforcing its rules while credentials are issued, replaced and revoked.
 
-Two observations motivate the work.
-They concern UIUC's framework at commit a93b66c with no extension loaded, a small test application and an in-process transport.
+Two observations motivate the work, both on UIUC's framework with no extension loaded (Section~\ref{sec:q1}).
 A session is an NLIP conversation between a caller and a receiver; its session code is carried in a conversation token.
 First, a client that possesses the session code of another client's session receives that session's earlier messages.
-Second, successive requests carry every nonce value that the server issued earlier.
+Second, successive requests carry every one-time value (nonce) that the server issued earlier.
 % source: src/tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_one_time_values_are_all_resent_every_turn)
 The second observation shows retransmission and not an accepted replay.
 
@@ -23,6 +22,6 @@ Our contributions are as follows.
 \begin{itemize}
   \item \textbf{Implementation.} Cross-organisation credential verification, credential lifecycle operations and an authenticated declared forwarding history, inside NLIP's message format and UIUC's extension hooks.
   \item \textbf{Comparison.} Against the selected guidelines configuration, we show which misuse cases each configuration enforces, and that carrying the signed history changes how evidence reaches the client, while a matched audit with disclosed evidence identifies the same agent under both.
-  \item \textbf{Verification.} In the tested sequences, lifecycle operations and recovery from interrupted installation behave as specified, and a second implementation checks 348 shared conformance vectors.
+  \item \textbf{Verification.} In the tested sequences, lifecycle operations and recovery from interrupted installation behave as specified, and a second checker written without our code agrees on 348 shared conformance vectors.
 \end{itemize}
 We build on existing mechanisms: the sender proof follows DPoP~\cite{rfc9449}, the chain of notes follows ARC~\cite{rfc8617}, and signed delegation ancestry~\cite{ancestry} already records forwarding history.
