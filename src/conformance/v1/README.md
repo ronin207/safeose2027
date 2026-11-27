@@ -1,11 +1,12 @@
 # nlip-trail conformance tests, version 1
 
-24 November 2026. Serves `plan.md` task 3.4: tests another NLIP implementation can run
+24 November 2026. Tests another NLIP implementation can run
 without this repository's code. Exported by `evaluation/export_vectors.py` from the code
 at export time.
 
-Status on 24 November 2026: Codex's independent JavaScript checker
-(`conformance/independent-node/`) reproduced all 218 verdicts of `objects.json` and
+Status on 24 November 2026: a second checker written for Node from this README and the
+JSON files, without this repository's Python code (`conformance/independent-node/`),
+reproduced all 218 verdicts of `objects.json` and
 `lifecycle.json`, and reported all 101 of `messages.json` as not implementable from this
 page, because the message rules were not written here. This revision adds those rules and
 one new file. No independent implementation has yet run the message files against it.
@@ -14,7 +15,7 @@ Changes in this revision, all on 24 November 2026:
 
 - Added the section "Checking a whole message". Nothing in it changes a verdict.
 - `objects.json`, `lifecycle.json`, `messages.json` and `schemas.json` are byte-for-byte
-  the files Codex's checker read (their SHA-256 values are in
+  the files the second checker read (their SHA-256 values are in
   `results/verification/2026-11-24-codex-third-plan/conformance-first.json`). No vector
   was regenerated and no expected verdict was changed.
 - Added `messages-signed-by-sender.json` (29 vectors, with keys of its own, exported by
@@ -24,7 +25,7 @@ Changes in this revision, all on 24 November 2026:
   to the next were never reached. In the new file the last sender signs a valid proof
   over the wrong trail.
 - `schemas.json` does not list the `credential` request added for S21 (it would change a
-  file Codex's checker hashed). Its shape is given in S21.
+  file the second checker hashed). Its shape is given in S21.
 - Server procedures: S6 reworded; S6b and S18 to S21 added, for behaviour fixed after
   review (stale codes, expiry, lost replies). S6b made precise and S6c to S6e added on
   24 November: the events that end a code are redemption of another code, revocation and

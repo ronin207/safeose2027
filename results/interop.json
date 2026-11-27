@@ -1,5 +1,5 @@
 {
- "date": "2026-11-27T07:40:42.912575+00:00",
+ "date": "2026-11-27T22:35:43.038428+00:00",
  "python": "3.12.16",
  "reference_stack": {
   "nlip-sdk": "0.1.3",
@@ -14,19 +14,19 @@
   "redirect-unmapped": {
    "result": {
     "ok": false,
-    "refused": "Redirect response '307 Temporary Redirect' for url 'https://127.0.0.1:59593/nlip'\nRedirect location: 'https://127.0.0.1:59593/nlip/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307",
+    "refused": "Redirect response '307 Temporary Redirect' for url 'https://127.0.0.1:56310/nlip'\nRedirect location: 'https://127.0.0.1:56310/nlip/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307",
     "stage": "refused before any action"
    },
    "actions": [],
    "relays": {
     "assistant": []
    },
-   "seconds": 0.9991576671600342,
+   "seconds": 1.1957261562347412,
    "party_log_excerpt": [],
    "trust": {
     "anchors": {
-     "orga": "_FVceujSGpJ3YfeWIbG4D7BHTVilR_OuZGY50xzjx4g",
-     "orgb": "E937bRXJ27MWJ5GYnZJkedhqpp7eI28zr5-jowqha_U"
+     "orga": "8U_fwTJKgswgYiijdEWbEW8IwmnOlBbvwBL0SN_ztao",
+     "orgb": "42cyLUwY15wEhNIWC3j1saUMDn04fUTWWrngZoI1xYk"
     },
     "revoked": []
    },
@@ -67,13 +67,13 @@
       "assistant@orga",
       "gobetween@orgb"
      ],
-     "at": 1795765220.5277429
+     "at": 1795818919.653804
     }
    ],
    "relays": {
     "service": [
      {
-      "at": 1795765220.442271,
+      "at": 1795818919.397662,
       "event": "received",
       "body": {
        "format": "text",
@@ -83,7 +83,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "CROOapwMi92f-rG9pGyZk2VN3eNCliUV"
+         "content": "Q9QnfJNghVjiFHx_qE5brTFFM8IzpHWR"
         },
         {
          "format": "structured",
@@ -96,47 +96,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
-            "pub": "5ly38n4sA3S50KupKRHVi9yvRzEGjAowgRaJgSQlTpk",
-            "iat": 1795765216.672523,
-            "exp": 1795851616.672523,
-            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
-            "sig": "p7bI7PGEuv0g_ShCRkh0yEJeCsdIIy6fxOUDLjKkRJRUaDL1T5PlrdHd4m8eXxRz8R4shPSPEZnylYzrmZopAQ"
+            "kid": "CyGPheSBIm4EAGFmz2rZSvzIwm0iPJdOG1sDP1EYSd0",
+            "pub": "-PF9x94AihpivTa_wSzYy_6jBrRhTzfmKy03K7i6Ihk",
+            "iat": 1795818916.092009,
+            "exp": 1795905316.092009,
+            "iss_kid": "KZgSNGuYfTAOHkxHwZ-9f3c1ExZz-s5wIkqVaFxhpno",
+            "sig": "nqRSXY5JP1yRTNEMGvFlkkklzpZ1ywS9B2fomnHxmzmRfV2iv3o77lAGBjzVpPOB1EhP6SjvN_-cCIg7kw-9AA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
-            "pub": "UiFS9OTUpeSFB-CV29sZ67p_VuFNHkdhHfXaBEfyK9c",
-            "iat": 1795765216.678972,
-            "exp": 1795851616.678972,
-            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
-            "sig": "NRpvp2ptiQ_0dXMXvlhHSAcUKGNgOy_NuJdVRN90CbMH1xP_itZpuEoLhQyFcNhnlkCAKJtfPL-dMv6ufHm0Ag"
+            "kid": "GqQqCzN8koaJ0doXti6MfdY1OxCWWeWXhqG9Y0d_x_A",
+            "pub": "p5iKHThvH8-weqIAayZz5q3Gg9J5LSd-CGanfFwhE9s",
+            "iat": 1795818916.098699,
+            "exp": 1795905316.098699,
+            "iss_kid": "KZgSNGuYfTAOHkxHwZ-9f3c1ExZz-s5wIkqVaFxhpno",
+            "sig": "i7vbNEfmObeIex8wRHIa1ZLl-XHm_sNJuIP6jbrnBd8nASH6faaWjl6kkTSVJzEB9_b92xa5HFxNBkPVT8rnAQ"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
-            "pub": "ZNKrlish3n1zqpaJyCzTbAnaF_7jCwH6Th-7iBZKJHw",
-            "iat": 1795765216.684757,
-            "exp": 1795851616.684757,
-            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
-            "sig": "m_n8Qv0vlIVaZQzlYwCxiujdAbbxIqJB2UFTMejCJzl7qEYeHKN7spOuZ0PmW1hlLneP3iNq_wD1rPy_Us_tCQ"
+            "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
+            "pub": "FWeRpxVs4i0XisOMXWraA0Dw9_uBEJ9Ztvc7b_4w1mM",
+            "iat": 1795818916.105355,
+            "exp": 1795905316.105355,
+            "iss_kid": "H1SEJ9ct8JeN2t3dOUdF2FjcwveK6p8A_wjJD1jEGHk",
+            "sig": "0Tu3myVeL-pqaV0fj5Y7WtC4pklp0xkCOwj_I2vi94IP3uKnzyvUOzH6AVMHIw3tCZftqdLqvO7NSNGH5b8WDA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
            "iss": "alice@orga",
-           "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+           "kid": "CyGPheSBIm4EAGFmz2rZSvzIwm0iPJdOG1sDP1EYSd0",
            "aud": "assistant@orga",
-           "iat": 1795765220.111747,
-           "exp": 1795765520.111747,
+           "iat": 1795818919.103727,
+           "exp": 1795819219.103727,
            "content": {
             "messagetype": null,
             "parts": [
@@ -148,54 +148,54 @@
              }
             ]
            },
-           "sig": "61kN3F6mtTQwIKTr-T3cCLj72ivFRwVKk27TRqPDsk3JQ27t2X9SYvZp1oFsIGy29DyexTqzqvM5eXmxl3W8Ag"
+           "sig": "ntvZlaHqJZVmpNn8a6zl04JLgRvRCPk7RvLyDMqgiJRVUSY5Hkxv31nAFqg_pwL0iZfl-4_M38cP-Xhv48g0DA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "kid": "GqQqCzN8koaJ0doXti6MfdY1OxCWWeWXhqG9Y0d_x_A",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
-            "iat": 1795765220.2462661,
-            "sig": "E6mQXz4fGqDc4Nwl_ayazgWaLB1ZvoIZD-Tuo5dRqCKd_sJ6_0ga5zJAzpk0mzfsdNBGcJzplJeaI2mA7GgRAA"
+            "prev": "c8GyN1Gv8LQt0kuZJayCdsXLDlwKKf2SbdJVqwQwuKo",
+            "iat": 1795818919.209261,
+            "sig": "-UzMwq7EHdLyAMD8L6DdaJlg3TcbCm3rtnPZUTtECTkAIuuPnK49vGsewHFBHyRBU65UVwbMHOAetu1jmo5lCw"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "MLjHRigTlWszHo_bm7ZgOsWLZul1U6ed79UPIvZFCFY",
-            "iat": 1795765220.33445,
-            "sig": "dw7TTr5Hvf4BqQQJapY1I8I6Dp5F5xCvNGpQS_8uuhrYMsEznJE9NGSnQIHqVy1RWxhHe7ZUXNdEadwPSibaBQ"
+            "prev": "ZSnLYXI5zuGyESUbQ3pyS_5-jQF8zgSKFlnYw0MwZHU",
+            "iat": 1795818919.2836878,
+            "sig": "mb9ouvzZCsxUDuPLRVPe5zhFSnWTpaGRczUBoQ4VQFbpWZkDWtgfYN-Lijr5tHe3QWw0ARoRi91QLSedB1h_Ag"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+           "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
            "aud": "service@orgb",
-           "jti": "LKAJMKQbNEdd6TB7_U_BHw",
-           "iat": 1795765220.33445,
-           "wire_hash": "5o3puYN_0W2KU3m17pkpUg86o1DuMLmSnFwwsEBU-q4",
-           "env_hash": "NgFj9T5AtlzYmSNNfFPxA1Zqkn6ruGC7zv8TsHQNynI",
+           "jti": "KBmxc9Dv8tmsIHFISudk3g",
+           "iat": 1795818919.2836878,
+           "wire_hash": "zrMyUhfgeGt7T3ZTwgJx1OAOuzhj0QR3eP6IWe0bGxs",
+           "env_hash": "Io3Zi1VwAPUUO9a9pZp936BWMJIFlpJ5RZakBDwmYzg",
            "reply_to": null,
-           "sig": "5f91bDelQP1cn7A5xWNA2xUbp1eYqkU3J5-nZD-BPZtk3fmA42pedDL_FFh4lUmNXv-fxcUu0qIT4za0cYnfCQ"
+           "sig": "UGIVp69fHOas8VXqhnE_qDFJToLD4UN_efRqu2RWMDmFY8sD1e4SSBokrMTgMxu2te94RkKaCte_-a0bY7knDQ"
           }
          },
          "label": "nlip-trail"
@@ -204,7 +204,7 @@
       }
      },
      {
-      "at": 1795765220.448469,
+      "at": 1795818919.403119,
       "event": "sent",
       "body": {
        "format": "text",
@@ -214,7 +214,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "CROOapwMi92f-rG9pGyZk2VN3eNCliUV"
+         "content": "Q9QnfJNghVjiFHx_qE5brTFFM8IzpHWR"
         },
         {
          "format": "structured",
@@ -227,47 +227,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
-            "pub": "5ly38n4sA3S50KupKRHVi9yvRzEGjAowgRaJgSQlTpk",
-            "iat": 1795765216.672523,
-            "exp": 1795851616.672523,
-            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
-            "sig": "p7bI7PGEuv0g_ShCRkh0yEJeCsdIIy6fxOUDLjKkRJRUaDL1T5PlrdHd4m8eXxRz8R4shPSPEZnylYzrmZopAQ"
+            "kid": "CyGPheSBIm4EAGFmz2rZSvzIwm0iPJdOG1sDP1EYSd0",
+            "pub": "-PF9x94AihpivTa_wSzYy_6jBrRhTzfmKy03K7i6Ihk",
+            "iat": 1795818916.092009,
+            "exp": 1795905316.092009,
+            "iss_kid": "KZgSNGuYfTAOHkxHwZ-9f3c1ExZz-s5wIkqVaFxhpno",
+            "sig": "nqRSXY5JP1yRTNEMGvFlkkklzpZ1ywS9B2fomnHxmzmRfV2iv3o77lAGBjzVpPOB1EhP6SjvN_-cCIg7kw-9AA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
-            "pub": "UiFS9OTUpeSFB-CV29sZ67p_VuFNHkdhHfXaBEfyK9c",
-            "iat": 1795765216.678972,
-            "exp": 1795851616.678972,
-            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
-            "sig": "NRpvp2ptiQ_0dXMXvlhHSAcUKGNgOy_NuJdVRN90CbMH1xP_itZpuEoLhQyFcNhnlkCAKJtfPL-dMv6ufHm0Ag"
+            "kid": "GqQqCzN8koaJ0doXti6MfdY1OxCWWeWXhqG9Y0d_x_A",
+            "pub": "p5iKHThvH8-weqIAayZz5q3Gg9J5LSd-CGanfFwhE9s",
+            "iat": 1795818916.098699,
+            "exp": 1795905316.098699,
+            "iss_kid": "KZgSNGuYfTAOHkxHwZ-9f3c1ExZz-s5wIkqVaFxhpno",
+            "sig": "i7vbNEfmObeIex8wRHIa1ZLl-XHm_sNJuIP6jbrnBd8nASH6faaWjl6kkTSVJzEB9_b92xa5HFxNBkPVT8rnAQ"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
-            "pub": "ZNKrlish3n1zqpaJyCzTbAnaF_7jCwH6Th-7iBZKJHw",
-            "iat": 1795765216.684757,
-            "exp": 1795851616.684757,
-            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
-            "sig": "m_n8Qv0vlIVaZQzlYwCxiujdAbbxIqJB2UFTMejCJzl7qEYeHKN7spOuZ0PmW1hlLneP3iNq_wD1rPy_Us_tCQ"
+            "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
+            "pub": "FWeRpxVs4i0XisOMXWraA0Dw9_uBEJ9Ztvc7b_4w1mM",
+            "iat": 1795818916.105355,
+            "exp": 1795905316.105355,
+            "iss_kid": "H1SEJ9ct8JeN2t3dOUdF2FjcwveK6p8A_wjJD1jEGHk",
+            "sig": "0Tu3myVeL-pqaV0fj5Y7WtC4pklp0xkCOwj_I2vi94IP3uKnzyvUOzH6AVMHIw3tCZftqdLqvO7NSNGH5b8WDA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
            "iss": "alice@orga",
-           "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+           "kid": "CyGPheSBIm4EAGFmz2rZSvzIwm0iPJdOG1sDP1EYSd0",
            "aud": "assistant@orga",
-           "iat": 1795765220.111747,
-           "exp": 1795765520.111747,
+           "iat": 1795818919.103727,
+           "exp": 1795819219.103727,
            "content": {
             "messagetype": null,
             "parts": [
@@ -279,54 +279,54 @@
              }
             ]
            },
-           "sig": "61kN3F6mtTQwIKTr-T3cCLj72ivFRwVKk27TRqPDsk3JQ27t2X9SYvZp1oFsIGy29DyexTqzqvM5eXmxl3W8Ag"
+           "sig": "ntvZlaHqJZVmpNn8a6zl04JLgRvRCPk7RvLyDMqgiJRVUSY5Hkxv31nAFqg_pwL0iZfl-4_M38cP-Xhv48g0DA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "kid": "GqQqCzN8koaJ0doXti6MfdY1OxCWWeWXhqG9Y0d_x_A",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
-            "iat": 1795765220.2462661,
-            "sig": "E6mQXz4fGqDc4Nwl_ayazgWaLB1ZvoIZD-Tuo5dRqCKd_sJ6_0ga5zJAzpk0mzfsdNBGcJzplJeaI2mA7GgRAA"
+            "prev": "c8GyN1Gv8LQt0kuZJayCdsXLDlwKKf2SbdJVqwQwuKo",
+            "iat": 1795818919.209261,
+            "sig": "-UzMwq7EHdLyAMD8L6DdaJlg3TcbCm3rtnPZUTtECTkAIuuPnK49vGsewHFBHyRBU65UVwbMHOAetu1jmo5lCw"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "MLjHRigTlWszHo_bm7ZgOsWLZul1U6ed79UPIvZFCFY",
-            "iat": 1795765220.33445,
-            "sig": "dw7TTr5Hvf4BqQQJapY1I8I6Dp5F5xCvNGpQS_8uuhrYMsEznJE9NGSnQIHqVy1RWxhHe7ZUXNdEadwPSibaBQ"
+            "prev": "ZSnLYXI5zuGyESUbQ3pyS_5-jQF8zgSKFlnYw0MwZHU",
+            "iat": 1795818919.2836878,
+            "sig": "mb9ouvzZCsxUDuPLRVPe5zhFSnWTpaGRczUBoQ4VQFbpWZkDWtgfYN-Lijr5tHe3QWw0ARoRi91QLSedB1h_Ag"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+           "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
            "aud": "service@orgb",
-           "jti": "LKAJMKQbNEdd6TB7_U_BHw",
-           "iat": 1795765220.33445,
-           "wire_hash": "5o3puYN_0W2KU3m17pkpUg86o1DuMLmSnFwwsEBU-q4",
-           "env_hash": "NgFj9T5AtlzYmSNNfFPxA1Zqkn6ruGC7zv8TsHQNynI",
+           "jti": "KBmxc9Dv8tmsIHFISudk3g",
+           "iat": 1795818919.2836878,
+           "wire_hash": "zrMyUhfgeGt7T3ZTwgJx1OAOuzhj0QR3eP6IWe0bGxs",
+           "env_hash": "Io3Zi1VwAPUUO9a9pZp936BWMJIFlpJ5RZakBDwmYzg",
            "reply_to": null,
-           "sig": "5f91bDelQP1cn7A5xWNA2xUbp1eYqkU3J5-nZD-BPZtk3fmA42pedDL_FFh4lUmNXv-fxcUu0qIT4za0cYnfCQ"
+           "sig": "UGIVp69fHOas8VXqhnE_qDFJToLD4UN_efRqu2RWMDmFY8sD1e4SSBokrMTgMxu2te94RkKaCte_-a0bY7knDQ"
           }
          },
          "label": "nlip-trail"
@@ -335,7 +335,7 @@
       }
      },
      {
-      "at": 1795765220.539475,
+      "at": 1795818919.668624,
       "event": "reply_received",
       "body": {
        "format": "text",
@@ -345,12 +345,12 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "CROOapwMi92f-rG9pGyZk2VN3eNCliUV"
+         "content": "Q9QnfJNghVjiFHx_qE5brTFFM8IzpHWR"
         },
         {
          "format": "token",
          "subformat": "conversation_service",
-         "content": "TQctGXdN1pF8XiegxiX3lGbz5fhiGgv_"
+         "content": "zGKcpAWitE4vVYGW06iYtlmc1Vz5Jd8d"
         },
         {
          "format": "structured",
@@ -363,59 +363,59 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
-            "pub": "5ly38n4sA3S50KupKRHVi9yvRzEGjAowgRaJgSQlTpk",
-            "iat": 1795765216.672523,
-            "exp": 1795851616.672523,
-            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
-            "sig": "p7bI7PGEuv0g_ShCRkh0yEJeCsdIIy6fxOUDLjKkRJRUaDL1T5PlrdHd4m8eXxRz8R4shPSPEZnylYzrmZopAQ"
+            "kid": "CyGPheSBIm4EAGFmz2rZSvzIwm0iPJdOG1sDP1EYSd0",
+            "pub": "-PF9x94AihpivTa_wSzYy_6jBrRhTzfmKy03K7i6Ihk",
+            "iat": 1795818916.092009,
+            "exp": 1795905316.092009,
+            "iss_kid": "KZgSNGuYfTAOHkxHwZ-9f3c1ExZz-s5wIkqVaFxhpno",
+            "sig": "nqRSXY5JP1yRTNEMGvFlkkklzpZ1ywS9B2fomnHxmzmRfV2iv3o77lAGBjzVpPOB1EhP6SjvN_-cCIg7kw-9AA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
-            "pub": "UiFS9OTUpeSFB-CV29sZ67p_VuFNHkdhHfXaBEfyK9c",
-            "iat": 1795765216.678972,
-            "exp": 1795851616.678972,
-            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
-            "sig": "NRpvp2ptiQ_0dXMXvlhHSAcUKGNgOy_NuJdVRN90CbMH1xP_itZpuEoLhQyFcNhnlkCAKJtfPL-dMv6ufHm0Ag"
+            "kid": "GqQqCzN8koaJ0doXti6MfdY1OxCWWeWXhqG9Y0d_x_A",
+            "pub": "p5iKHThvH8-weqIAayZz5q3Gg9J5LSd-CGanfFwhE9s",
+            "iat": 1795818916.098699,
+            "exp": 1795905316.098699,
+            "iss_kid": "KZgSNGuYfTAOHkxHwZ-9f3c1ExZz-s5wIkqVaFxhpno",
+            "sig": "i7vbNEfmObeIex8wRHIa1ZLl-XHm_sNJuIP6jbrnBd8nASH6faaWjl6kkTSVJzEB9_b92xa5HFxNBkPVT8rnAQ"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
-            "pub": "ZNKrlish3n1zqpaJyCzTbAnaF_7jCwH6Th-7iBZKJHw",
-            "iat": 1795765216.684757,
-            "exp": 1795851616.684757,
-            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
-            "sig": "m_n8Qv0vlIVaZQzlYwCxiujdAbbxIqJB2UFTMejCJzl7qEYeHKN7spOuZ0PmW1hlLneP3iNq_wD1rPy_Us_tCQ"
+            "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
+            "pub": "FWeRpxVs4i0XisOMXWraA0Dw9_uBEJ9Ztvc7b_4w1mM",
+            "iat": 1795818916.105355,
+            "exp": 1795905316.105355,
+            "iss_kid": "H1SEJ9ct8JeN2t3dOUdF2FjcwveK6p8A_wjJD1jEGHk",
+            "sig": "0Tu3myVeL-pqaV0fj5Y7WtC4pklp0xkCOwj_I2vi94IP3uKnzyvUOzH6AVMHIw3tCZftqdLqvO7NSNGH5b8WDA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "service@orgb",
             "org": "orgb",
-            "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
-            "pub": "Ps3iWoijB082ozjrAzEs9NIPvSNXaTawBbioOYmF5JY",
-            "iat": 1795765216.690291,
-            "exp": 1795851616.690291,
-            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
-            "sig": "HxpF1GzKGUOQ4qENnoqrDTfYpAva8RuzzVcCPvuS5tMd0fNOx4X6627ytmOT8mP7T6qiNwL3jGAEv1jBPrc5Bw"
+            "kid": "gj5bw3QIsQCQQSn7zQT21773LML8X3ujkIAlnifRrrk",
+            "pub": "eYT-J-ejlAufvTYwssHB4-jkDjZarEIAVbhu3GbXvV4",
+            "iat": 1795818916.111926,
+            "exp": 1795905316.111926,
+            "iss_kid": "H1SEJ9ct8JeN2t3dOUdF2FjcwveK6p8A_wjJD1jEGHk",
+            "sig": "SHc7IdlEAWYGb_TMY6uQNhPjSgr7j2qpcH2cmP_b-1cCikvevFd4exp-Rq2OFF9vneYdwn1mC8yVRXEYuroIBA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
            "iss": "alice@orga",
-           "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+           "kid": "CyGPheSBIm4EAGFmz2rZSvzIwm0iPJdOG1sDP1EYSd0",
            "aud": "assistant@orga",
-           "iat": 1795765220.111747,
-           "exp": 1795765520.111747,
+           "iat": 1795818919.103727,
+           "exp": 1795819219.103727,
            "content": {
             "messagetype": null,
             "parts": [
@@ -427,50 +427,50 @@
              }
             ]
            },
-           "sig": "61kN3F6mtTQwIKTr-T3cCLj72ivFRwVKk27TRqPDsk3JQ27t2X9SYvZp1oFsIGy29DyexTqzqvM5eXmxl3W8Ag"
+           "sig": "ntvZlaHqJZVmpNn8a6zl04JLgRvRCPk7RvLyDMqgiJRVUSY5Hkxv31nAFqg_pwL0iZfl-4_M38cP-Xhv48g0DA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "kid": "GqQqCzN8koaJ0doXti6MfdY1OxCWWeWXhqG9Y0d_x_A",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
-            "iat": 1795765220.2462661,
-            "sig": "E6mQXz4fGqDc4Nwl_ayazgWaLB1ZvoIZD-Tuo5dRqCKd_sJ6_0ga5zJAzpk0mzfsdNBGcJzplJeaI2mA7GgRAA"
+            "prev": "c8GyN1Gv8LQt0kuZJayCdsXLDlwKKf2SbdJVqwQwuKo",
+            "iat": 1795818919.209261,
+            "sig": "-UzMwq7EHdLyAMD8L6DdaJlg3TcbCm3rtnPZUTtECTkAIuuPnK49vGsewHFBHyRBU65UVwbMHOAetu1jmo5lCw"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "MLjHRigTlWszHo_bm7ZgOsWLZul1U6ed79UPIvZFCFY",
-            "iat": 1795765220.33445,
-            "sig": "dw7TTr5Hvf4BqQQJapY1I8I6Dp5F5xCvNGpQS_8uuhrYMsEznJE9NGSnQIHqVy1RWxhHe7ZUXNdEadwPSibaBQ"
+            "prev": "ZSnLYXI5zuGyESUbQ3pyS_5-jQF8zgSKFlnYw0MwZHU",
+            "iat": 1795818919.2836878,
+            "sig": "mb9ouvzZCsxUDuPLRVPe5zhFSnWTpaGRczUBoQ4VQFbpWZkDWtgfYN-Lijr5tHe3QWw0ARoRi91QLSedB1h_Ag"
            }
           ],
           "receipt": {
            "v": 1,
            "typ": "receipt",
-           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
            "service": "service@orgb",
-           "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
-           "origin_hash": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
-           "trail_hash": "u3AiDLakTOyROzB89XFSA8xvDE0yD8MBVHlGRZNU4a4",
+           "kid": "gj5bw3QIsQCQQSn7zQT21773LML8X3ujkIAlnifRrrk",
+           "origin_hash": "c8GyN1Gv8LQt0kuZJayCdsXLDlwKKf2SbdJVqwQwuKo",
+           "trail_hash": "MaQPJPI2BDSC3frSCwczQnlmcPx9wDMm0TdHbSn0XcA",
            "n_notes": 2,
            "acted": {
             "messagetype": null,
@@ -484,21 +484,21 @@
             ]
            },
            "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
-           "iat": 1795765220.5279539,
-           "sig": "nKdS1aLqENRtoK7aL7yq_OyAIkxLNoNeYrSRC0uXVvOV009wgP271w_t865gFR6Bt7ZjTG9y97KdF6jfud6sCA"
+           "iat": 1795818919.654159,
+           "sig": "3cyN6f1QNwmgo0rEizFb5_rTo21pmUCgwVUvVnLn9eEAAfWg2jAQqvL-zTK9q5jNAU1xcSoOYy9t5GC6OaO8Cg"
           },
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "service@orgb",
-           "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
+           "kid": "gj5bw3QIsQCQQSn7zQT21773LML8X3ujkIAlnifRrrk",
            "aud": "gobetween@orgb",
-           "jti": "lNxfjrHowxo8qWEBQKlrTQ",
-           "iat": 1795765220.5279539,
-           "wire_hash": "58p4cCw8VlCoK0XVf_vX9UnW9gurcxZQFNUw3cxXV_c",
-           "env_hash": "gx9hss5iGJCiL7TvblielApk-0KkK1obhf6EIPW1EB0",
-           "reply_to": "LKAJMKQbNEdd6TB7_U_BHw",
-           "sig": "sPY2T0saTYBj63qr7AgMzPYHpXzCjE70bGmj9v3ihrJM_W3GqQI3lNiC-dXLk9Ui1nexhwbEPGRoBNMYTVcCAw"
+           "jti": "roxdn6ZdSQsFacvqMIiY2w",
+           "iat": 1795818919.654159,
+           "wire_hash": "7AIItZIlyKkQVMFyiAtUsl2umiF0mc3s_lslvtE8JTQ",
+           "env_hash": "Apffzy1dcV6RxtvIHGvPYNUQ3tRTOH5oGwv35ULIyBY",
+           "reply_to": "KBmxc9Dv8tmsIHFISudk3g",
+           "sig": "JF33AHCjh9tMFfQNxWh92cDXcgGnxlAhnQcdpiCtTRvpxQV-pw6iuscyT5zVEd9cSupYMbXsGcN09N9NGkliAA"
           }
          },
          "label": "nlip-trail"
@@ -507,7 +507,7 @@
       }
      },
      {
-      "at": 1795765220.544766,
+      "at": 1795818919.67495,
       "event": "returned",
       "body": {
        "messagetype": null,
@@ -519,13 +519,13 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "CROOapwMi92f-rG9pGyZk2VN3eNCliUV",
+         "content": "Q9QnfJNghVjiFHx_qE5brTFFM8IzpHWR",
          "label": null
         },
         {
          "format": "token",
          "subformat": "conversation_service",
-         "content": "TQctGXdN1pF8XiegxiX3lGbz5fhiGgv_",
+         "content": "zGKcpAWitE4vVYGW06iYtlmc1Vz5Jd8d",
          "label": null
         },
         {
@@ -539,59 +539,59 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
-            "pub": "5ly38n4sA3S50KupKRHVi9yvRzEGjAowgRaJgSQlTpk",
-            "iat": 1795765216.672523,
-            "exp": 1795851616.672523,
-            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
-            "sig": "p7bI7PGEuv0g_ShCRkh0yEJeCsdIIy6fxOUDLjKkRJRUaDL1T5PlrdHd4m8eXxRz8R4shPSPEZnylYzrmZopAQ"
+            "kid": "CyGPheSBIm4EAGFmz2rZSvzIwm0iPJdOG1sDP1EYSd0",
+            "pub": "-PF9x94AihpivTa_wSzYy_6jBrRhTzfmKy03K7i6Ihk",
+            "iat": 1795818916.092009,
+            "exp": 1795905316.092009,
+            "iss_kid": "KZgSNGuYfTAOHkxHwZ-9f3c1ExZz-s5wIkqVaFxhpno",
+            "sig": "nqRSXY5JP1yRTNEMGvFlkkklzpZ1ywS9B2fomnHxmzmRfV2iv3o77lAGBjzVpPOB1EhP6SjvN_-cCIg7kw-9AA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
-            "pub": "UiFS9OTUpeSFB-CV29sZ67p_VuFNHkdhHfXaBEfyK9c",
-            "iat": 1795765216.678972,
-            "exp": 1795851616.678972,
-            "iss_kid": "WqgYISkW9Lx8_zjg7ZJbS0VYHMS0884ez5C2Tg9nuP0",
-            "sig": "NRpvp2ptiQ_0dXMXvlhHSAcUKGNgOy_NuJdVRN90CbMH1xP_itZpuEoLhQyFcNhnlkCAKJtfPL-dMv6ufHm0Ag"
+            "kid": "GqQqCzN8koaJ0doXti6MfdY1OxCWWeWXhqG9Y0d_x_A",
+            "pub": "p5iKHThvH8-weqIAayZz5q3Gg9J5LSd-CGanfFwhE9s",
+            "iat": 1795818916.098699,
+            "exp": 1795905316.098699,
+            "iss_kid": "KZgSNGuYfTAOHkxHwZ-9f3c1ExZz-s5wIkqVaFxhpno",
+            "sig": "i7vbNEfmObeIex8wRHIa1ZLl-XHm_sNJuIP6jbrnBd8nASH6faaWjl6kkTSVJzEB9_b92xa5HFxNBkPVT8rnAQ"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
-            "pub": "ZNKrlish3n1zqpaJyCzTbAnaF_7jCwH6Th-7iBZKJHw",
-            "iat": 1795765216.684757,
-            "exp": 1795851616.684757,
-            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
-            "sig": "m_n8Qv0vlIVaZQzlYwCxiujdAbbxIqJB2UFTMejCJzl7qEYeHKN7spOuZ0PmW1hlLneP3iNq_wD1rPy_Us_tCQ"
+            "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
+            "pub": "FWeRpxVs4i0XisOMXWraA0Dw9_uBEJ9Ztvc7b_4w1mM",
+            "iat": 1795818916.105355,
+            "exp": 1795905316.105355,
+            "iss_kid": "H1SEJ9ct8JeN2t3dOUdF2FjcwveK6p8A_wjJD1jEGHk",
+            "sig": "0Tu3myVeL-pqaV0fj5Y7WtC4pklp0xkCOwj_I2vi94IP3uKnzyvUOzH6AVMHIw3tCZftqdLqvO7NSNGH5b8WDA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "service@orgb",
             "org": "orgb",
-            "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
-            "pub": "Ps3iWoijB082ozjrAzEs9NIPvSNXaTawBbioOYmF5JY",
-            "iat": 1795765216.690291,
-            "exp": 1795851616.690291,
-            "iss_kid": "HnkJDnWBlpuRGtz5gz_jJHzMebjUfSm6rEM0hCk7NIU",
-            "sig": "HxpF1GzKGUOQ4qENnoqrDTfYpAva8RuzzVcCPvuS5tMd0fNOx4X6627ytmOT8mP7T6qiNwL3jGAEv1jBPrc5Bw"
+            "kid": "gj5bw3QIsQCQQSn7zQT21773LML8X3ujkIAlnifRrrk",
+            "pub": "eYT-J-ejlAufvTYwssHB4-jkDjZarEIAVbhu3GbXvV4",
+            "iat": 1795818916.111926,
+            "exp": 1795905316.111926,
+            "iss_kid": "H1SEJ9ct8JeN2t3dOUdF2FjcwveK6p8A_wjJD1jEGHk",
+            "sig": "SHc7IdlEAWYGb_TMY6uQNhPjSgr7j2qpcH2cmP_b-1cCikvevFd4exp-Rq2OFF9vneYdwn1mC8yVRXEYuroIBA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
            "iss": "alice@orga",
-           "kid": "kSUcFz5fKi4p46-WgDBQdcPABKTaJhjKawSe57h0800",
+           "kid": "CyGPheSBIm4EAGFmz2rZSvzIwm0iPJdOG1sDP1EYSd0",
            "aud": "assistant@orga",
-           "iat": 1795765220.111747,
-           "exp": 1795765520.111747,
+           "iat": 1795818919.103727,
+           "exp": 1795819219.103727,
            "content": {
             "messagetype": null,
             "parts": [
@@ -603,50 +603,50 @@
              }
             ]
            },
-           "sig": "61kN3F6mtTQwIKTr-T3cCLj72ivFRwVKk27TRqPDsk3JQ27t2X9SYvZp1oFsIGy29DyexTqzqvM5eXmxl3W8Ag"
+           "sig": "ntvZlaHqJZVmpNn8a6zl04JLgRvRCPk7RvLyDMqgiJRVUSY5Hkxv31nAFqg_pwL0iZfl-4_M38cP-Xhv48g0DA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "xsnBjQS3oHEHwg4dat2N9ZCMVHjHYfxB8pXt1m6MyfE",
+            "kid": "GqQqCzN8koaJ0doXti6MfdY1OxCWWeWXhqG9Y0d_x_A",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
-            "iat": 1795765220.2462661,
-            "sig": "E6mQXz4fGqDc4Nwl_ayazgWaLB1ZvoIZD-Tuo5dRqCKd_sJ6_0ga5zJAzpk0mzfsdNBGcJzplJeaI2mA7GgRAA"
+            "prev": "c8GyN1Gv8LQt0kuZJayCdsXLDlwKKf2SbdJVqwQwuKo",
+            "iat": 1795818919.209261,
+            "sig": "-UzMwq7EHdLyAMD8L6DdaJlg3TcbCm3rtnPZUTtECTkAIuuPnK49vGsewHFBHyRBU65UVwbMHOAetu1jmo5lCw"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+            "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "aZmIVzqw3ZkixGSStHWqHVVD56lLwmSGJuJTedgzWKw",
+            "kid": "du3rQyuiD18-BqfuATgeaFlMo3rVsfc96-4IB6fvweI",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "MLjHRigTlWszHo_bm7ZgOsWLZul1U6ed79UPIvZFCFY",
-            "iat": 1795765220.33445,
-            "sig": "dw7TTr5Hvf4BqQQJapY1I8I6Dp5F5xCvNGpQS_8uuhrYMsEznJE9NGSnQIHqVy1RWxhHe7ZUXNdEadwPSibaBQ"
+            "prev": "ZSnLYXI5zuGyESUbQ3pyS_5-jQF8zgSKFlnYw0MwZHU",
+            "iat": 1795818919.2836878,
+            "sig": "mb9ouvzZCsxUDuPLRVPe5zhFSnWTpaGRczUBoQ4VQFbpWZkDWtgfYN-Lijr5tHe3QWw0ARoRi91QLSedB1h_Ag"
            }
           ],
           "receipt": {
            "v": 1,
            "typ": "receipt",
-           "rid": "4q5PXQ2dRtSu6vbP7lo1uw",
+           "rid": "3mpJ50dt-a1MAXwnJVq5dQ",
            "service": "service@orgb",
-           "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
-           "origin_hash": "lKVCzkT7b1-oA2FomhCdM5vIhxasxXxs1-qvSlztG58",
-           "trail_hash": "u3AiDLakTOyROzB89XFSA8xvDE0yD8MBVHlGRZNU4a4",
+           "kid": "gj5bw3QIsQCQQSn7zQT21773LML8X3ujkIAlnifRrrk",
+           "origin_hash": "c8GyN1Gv8LQt0kuZJayCdsXLDlwKKf2SbdJVqwQwuKo",
+           "trail_hash": "MaQPJPI2BDSC3frSCwczQnlmcPx9wDMm0TdHbSn0XcA",
            "n_notes": 2,
            "acted": {
             "messagetype": null,
@@ -660,21 +660,21 @@
             ]
            },
            "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
-           "iat": 1795765220.5279539,
-           "sig": "nKdS1aLqENRtoK7aL7yq_OyAIkxLNoNeYrSRC0uXVvOV009wgP271w_t865gFR6Bt7ZjTG9y97KdF6jfud6sCA"
+           "iat": 1795818919.654159,
+           "sig": "3cyN6f1QNwmgo0rEizFb5_rTo21pmUCgwVUvVnLn9eEAAfWg2jAQqvL-zTK9q5jNAU1xcSoOYy9t5GC6OaO8Cg"
           },
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "service@orgb",
-           "kid": "O4G14eppdS9NNMYTHGYPG2kKMMS0X7F-HW2TU1vXiks",
+           "kid": "gj5bw3QIsQCQQSn7zQT21773LML8X3ujkIAlnifRrrk",
            "aud": "gobetween@orgb",
-           "jti": "lNxfjrHowxo8qWEBQKlrTQ",
-           "iat": 1795765220.5279539,
-           "wire_hash": "58p4cCw8VlCoK0XVf_vX9UnW9gurcxZQFNUw3cxXV_c",
-           "env_hash": "gx9hss5iGJCiL7TvblielApk-0KkK1obhf6EIPW1EB0",
-           "reply_to": "LKAJMKQbNEdd6TB7_U_BHw",
-           "sig": "sPY2T0saTYBj63qr7AgMzPYHpXzCjE70bGmj9v3ihrJM_W3GqQI3lNiC-dXLk9Ui1nexhwbEPGRoBNMYTVcCAw"
+           "jti": "roxdn6ZdSQsFacvqMIiY2w",
+           "iat": 1795818919.654159,
+           "wire_hash": "7AIItZIlyKkQVMFyiAtUsl2umiF0mc3s_lslvtE8JTQ",
+           "env_hash": "Apffzy1dcV6RxtvIHGvPYNUQ3tRTOH5oGwv35ULIyBY",
+           "reply_to": "KBmxc9Dv8tmsIHFISudk3g",
+           "sig": "JF33AHCjh9tMFfQNxWh92cDXcgGnxlAhnQcdpiCtTRvpxQV-pw6iuscyT5zVEd9cSupYMbXsGcN09N9NGkliAA"
           }
          },
          "label": "nlip-trail"
@@ -685,15 +685,15 @@
      }
     ]
    },
-   "seconds": 1.214473009109497,
+   "seconds": 1.6516520977020264,
    "party_log_excerpt": [
     "pydantic_core._pydantic_core.ValidationError: 1 validation error for NLIPMessage",
     "  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]"
    ],
    "trust": {
     "anchors": {
-     "orga": "DFakGJ1mP3MkH8WPQRUCvo1c_Y9wIdcz39USjkc8X3k",
-     "orgb": "gAVo0m6fnS6js4YnwTvvZ3QzDmynGoDTUdK7OMD22Y4"
+     "orga": "G-lMN2w9uVZgxW3rRJWPHKzuugslrW0xg-jNILH9HYw",
+     "orgb": "wK8TJENCTxL8RPE7jqRZaqk9yJzn1ZAyj3B2dQZJQJM"
     },
     "revoked": []
    },
@@ -719,7 +719,7 @@
     "you_said": "Order 2 boxes of A4 paper for the Tokyo office.",
     "reply": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
     "verified": {
-     "rid": "2XV5G4FaiHECBwuDohdPVg",
+     "rid": "dar6itJnPa2ga-JpX5L1mg",
      "service": "service@orgb",
      "path": [
       "alice@orga",
@@ -762,13 +762,13 @@
       "assistant@orga",
       "gobetween@orgb"
      ],
-     "at": 1795765225.259649
+     "at": 1795818924.039493
     }
    ],
    "relays": {
     "assistant": [
      {
-      "at": 1795765224.931065,
+      "at": 1795818923.745051,
       "event": "received",
       "body": {
        "format": "text",
@@ -778,7 +778,7 @@
         {
          "format": "token",
          "subformat": "conversation_alice",
-         "content": "VAteUurgR8CTlAKlvk_JyXF4T2nkEGla"
+         "content": "JOM3rrBv5_z60jfFUhpgmYxAGvyj2F5Q"
         },
         {
          "format": "structured",
@@ -791,23 +791,23 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
-            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
-            "iat": 1795765221.288636,
-            "exp": 1795851621.288636,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+            "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
+            "pub": "esGXOv4sJS3CZennbaP10li68hUT-qLSXlAfZKDOj1g",
+            "iat": 1795818920.6524448,
+            "exp": 1795905320.6524448,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "ncK0mFry8CBob4WE3bTm4omaHiFEJJLoVnX6y0IY1xNSNRu6HLmY6kF5Dov4VRPnp-JGJjTpUroP7NEC6KFwCw"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "iss": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "iat": 1795765224.789851,
-           "exp": 1795765524.789851,
+           "iat": 1795818923.620926,
+           "exp": 1795819223.620926,
            "content": {
             "messagetype": null,
             "parts": [
@@ -819,21 +819,21 @@
              }
             ]
            },
-           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+           "sig": "sNaHEy1IulFtj2cY0ny7L5_2bfoYxg2oBw06Zt91Q_vquQlXYEToiLggLZwuIdeKn2cm3l1ucllj3fGCxwzTDA"
           },
           "notes": [],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "jti": "HwRmGXEVJfmcyvugXVdZIQ",
-           "iat": 1795765224.789851,
-           "wire_hash": "NqMlS-kxXzTeqwgrvhP5j8WqO4YyVyItH6CqgHfoYc8",
-           "env_hash": "3meqmLwHpFNasB2prVFuGuORjdtbdVP4xtQ2s3aFRkw",
+           "jti": "2qUMuhXUzWjLyA68ykpxDQ",
+           "iat": 1795818923.620926,
+           "wire_hash": "Kil3m2BrEx7ZwIOX7Lm383vrxVydRYHA1fQnv2DldJc",
+           "env_hash": "0FwUXpEHxxNBu2XAY6IM2B99hxnfZGkyBi3Z-mfjrA8",
            "reply_to": null,
-           "sig": "KHIW11JvgaVmVS8qmRqpn9-MEfXxHF7VR7g3h2Z-gpQ_5LIWr24Jl41JLB6gj09Lk2izh5CpPhJYY9NVLDP2AA"
+           "sig": "1ygI5Ix2lZSxooIPq_QO1XA7T9vtdl37YPeK5Xh9jBjNUYv8X4N3Wi7qkbvmHgpi6-xFWPTEa2YWZxmp33mmCA"
           }
          },
          "label": "nlip-trail"
@@ -842,7 +842,7 @@
       }
      },
      {
-      "at": 1795765224.937023,
+      "at": 1795818923.749728,
       "event": "sent",
       "body": {
        "format": "text",
@@ -852,7 +852,7 @@
         {
          "format": "token",
          "subformat": "conversation_alice",
-         "content": "VAteUurgR8CTlAKlvk_JyXF4T2nkEGla"
+         "content": "JOM3rrBv5_z60jfFUhpgmYxAGvyj2F5Q"
         },
         {
          "format": "structured",
@@ -865,23 +865,23 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
-            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
-            "iat": 1795765221.288636,
-            "exp": 1795851621.288636,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+            "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
+            "pub": "esGXOv4sJS3CZennbaP10li68hUT-qLSXlAfZKDOj1g",
+            "iat": 1795818920.6524448,
+            "exp": 1795905320.6524448,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "ncK0mFry8CBob4WE3bTm4omaHiFEJJLoVnX6y0IY1xNSNRu6HLmY6kF5Dov4VRPnp-JGJjTpUroP7NEC6KFwCw"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "iss": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "iat": 1795765224.789851,
-           "exp": 1795765524.789851,
+           "iat": 1795818923.620926,
+           "exp": 1795819223.620926,
            "content": {
             "messagetype": null,
             "parts": [
@@ -893,21 +893,21 @@
              }
             ]
            },
-           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+           "sig": "sNaHEy1IulFtj2cY0ny7L5_2bfoYxg2oBw06Zt91Q_vquQlXYEToiLggLZwuIdeKn2cm3l1ucllj3fGCxwzTDA"
           },
           "notes": [],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "jti": "HwRmGXEVJfmcyvugXVdZIQ",
-           "iat": 1795765224.789851,
-           "wire_hash": "NqMlS-kxXzTeqwgrvhP5j8WqO4YyVyItH6CqgHfoYc8",
-           "env_hash": "3meqmLwHpFNasB2prVFuGuORjdtbdVP4xtQ2s3aFRkw",
+           "jti": "2qUMuhXUzWjLyA68ykpxDQ",
+           "iat": 1795818923.620926,
+           "wire_hash": "Kil3m2BrEx7ZwIOX7Lm383vrxVydRYHA1fQnv2DldJc",
+           "env_hash": "0FwUXpEHxxNBu2XAY6IM2B99hxnfZGkyBi3Z-mfjrA8",
            "reply_to": null,
-           "sig": "KHIW11JvgaVmVS8qmRqpn9-MEfXxHF7VR7g3h2Z-gpQ_5LIWr24Jl41JLB6gj09Lk2izh5CpPhJYY9NVLDP2AA"
+           "sig": "1ygI5Ix2lZSxooIPq_QO1XA7T9vtdl37YPeK5Xh9jBjNUYv8X4N3Wi7qkbvmHgpi6-xFWPTEa2YWZxmp33mmCA"
           }
          },
          "label": "nlip-trail"
@@ -916,7 +916,7 @@
       }
      },
      {
-      "at": 1795765225.2941818,
+      "at": 1795818924.06989,
       "event": "reply_received",
       "body": {
        "format": "text",
@@ -926,12 +926,12 @@
         {
          "format": "token",
          "subformat": "conversation_alice",
-         "content": "VAteUurgR8CTlAKlvk_JyXF4T2nkEGla"
+         "content": "JOM3rrBv5_z60jfFUhpgmYxAGvyj2F5Q"
         },
         {
          "format": "token",
          "subformat": "conversation_assistant",
-         "content": "7eFeojRdQWhDxP36My8rMXcUyGn4PiHM"
+         "content": "Zq2kTPO-y1tHUMPgb4L3Cgu0eN1bMeH9"
         },
         {
          "format": "structured",
@@ -944,59 +944,59 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
-            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
-            "iat": 1795765221.288636,
-            "exp": 1795851621.288636,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+            "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
+            "pub": "esGXOv4sJS3CZennbaP10li68hUT-qLSXlAfZKDOj1g",
+            "iat": 1795818920.6524448,
+            "exp": 1795905320.6524448,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "ncK0mFry8CBob4WE3bTm4omaHiFEJJLoVnX6y0IY1xNSNRu6HLmY6kF5Dov4VRPnp-JGJjTpUroP7NEC6KFwCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
-            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
-            "iat": 1795765221.295607,
-            "exp": 1795851621.295607,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
+            "pub": "N_1PdwOinNNy0xsZk5UuvOT7hFEv-x9p-ZyZx4GmZZU",
+            "iat": 1795818920.65728,
+            "exp": 1795905320.65728,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "Clq37Y8vF5d8eEikAceTLJfTYD-Vz2inlx31-DrpNQkVb1XOs5WHr_LohNBIxvxkJ5dUqwR9kBtNQUKjJMqJCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
-            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
-            "iat": 1795765221.3018088,
-            "exp": 1795851621.3018088,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
+            "pub": "T7OGR6Th1BUGnnOhjImnQQlj4-xBA7cQizrmg7fFEIc",
+            "iat": 1795818920.661803,
+            "exp": 1795905320.661803,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "HKcuUudkrzby4XLprha420Pi4NVgNSzUEbw2GeuRAUIz60937Woi2MOQvTy958ILdavgWaieAz9TjPjQzHlYCA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "service@orgb",
             "org": "orgb",
-            "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
-            "pub": "NgPSTpeUNF2LKkDbqq63KF5X1p4wamyXPBLoDZn6bQ4",
-            "iat": 1795765221.308738,
-            "exp": 1795851621.308738,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "R5xptTcgCtAuhIUq-pEFxyK0suEOYfh0kTb32tutknrsvFWKrOQ7ny1VbGamTGnq2G0vnI8oSpWhz5ueu5CYBw"
+            "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
+            "pub": "yucY-gSnWFzqKLWET63XLjuhaYVIEbvwXHc3be5_W2M",
+            "iat": 1795818920.6664069,
+            "exp": 1795905320.6664069,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "bhDQYEP4aMyWCVCIjQUMEuI6t2yXfU0npAgec2-VO-wwfDYChnMx_T6euQ0QeR3AaKV2ni-9bPoG-iABvLu1Bg"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "iss": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "iat": 1795765224.789851,
-           "exp": 1795765524.789851,
+           "iat": 1795818923.620926,
+           "exp": 1795819223.620926,
            "content": {
             "messagetype": null,
             "parts": [
@@ -1008,50 +1008,50 @@
              }
             ]
            },
-           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+           "sig": "sNaHEy1IulFtj2cY0ny7L5_2bfoYxg2oBw06Zt91Q_vquQlXYEToiLggLZwuIdeKn2cm3l1ucllj3fGCxwzTDA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-            "iat": 1795765225.020832,
-            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+            "prev": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+            "iat": 1795818923.8095639,
+            "sig": "w4wK8m2jR9ZCDtA8Ot1ZHQTC1myXwb7GAI-EzU9qxbZQOOFoX2iObF0FKdl3YkeOTn4PoLBxpjTu-2Fx-sMIDg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
-            "iat": 1795765225.099106,
-            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+            "prev": "SOt_FXVieCJoEifcvPxTiTb5BW4EqLhCONK6GEEdqJk",
+            "iat": 1795818923.87814,
+            "sig": "EV0VrE-2dkc6WPmRu8QtFynxVDCyNnDOARbx3elO2G4q0nB7iQuff_kz6ROLQQaKehtNGlNhxdeYTS7GtzVaDg"
            }
           ],
           "receipt": {
            "v": 1,
            "typ": "receipt",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "service": "service@orgb",
-           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
-           "origin_hash": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-           "trail_hash": "fD8yDzLSBVBvsyym0MwuXdhUkQTun4pvIpXA_A0Zzwg",
+           "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
+           "origin_hash": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+           "trail_hash": "1RoCdR7CKRx3KJ_hnUT-kTOrRAWq9b39kTuKZH8mrbs",
            "n_notes": 2,
            "acted": {
             "messagetype": null,
@@ -1065,21 +1065,21 @@
             ]
            },
            "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
-           "iat": 1795765225.259845,
-           "sig": "D40Rp6mCrOb7Rsm48CyD_F_L46-ta_ydSAyZy1EHMzKJZN2ksxgm898Y0TrmNTCLZ0ad1LpOQOPEUYgIg_kkBg"
+           "iat": 1795818924.0397701,
+           "sig": "pdRSnaPFpVmUX36OHfixrnuUNKQ5587DL9adDCgMcwJ1h9F7_GuexztexVoUdPJB5eKnC58v5paHWOjnNy7ACg"
           },
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "assistant@orga",
-           "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+           "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
            "aud": "alice@orga",
-           "jti": "HScGxWxsB_9wsp5378Fppw",
-           "iat": 1795765225.290858,
-           "wire_hash": "5Qiemw1PVBdUQnm3DklLTOd8hrIOAdvw5FQb3E4zlIQ",
-           "env_hash": "S5BjsGNmv6wM7CQHRJkm6M2MZV-YYsQUr21aNgTVS7w",
-           "reply_to": "HwRmGXEVJfmcyvugXVdZIQ",
-           "sig": "ESjWfmZ2q27mtlgCiFZL0Bol5zNGUIuG1ncKEyX_wxAm2C6DGOs7ldIY0E23QcnE3ffrEQSb4jWzUnSyVKy5Bw"
+           "jti": "b9Fve9oODroqrSISXzL4Vg",
+           "iat": 1795818924.066467,
+           "wire_hash": "izDP2veiLqwKBvtsHc6NnKp1YAJEzjEC4WUvwlFZCFI",
+           "env_hash": "f-DpVccsoAukS2qQUjY5TgCmyMdkhF58Yc8kiEBV-G8",
+           "reply_to": "2qUMuhXUzWjLyA68ykpxDQ",
+           "sig": "V14W33sJb-gd_muueOkBTAgv4hsp-cdQ28cEY1w5DOVJpkSZmmu8MpUWYaklorxn5zDSAP2HjGIZLFEwVi7BAQ"
           }
          },
          "label": "nlip-trail"
@@ -1088,7 +1088,7 @@
       }
      },
      {
-      "at": 1795765225.300839,
+      "at": 1795818924.0762408,
       "event": "returned",
       "body": {
        "messagetype": null,
@@ -1100,13 +1100,13 @@
         {
          "format": "token",
          "subformat": "conversation_alice",
-         "content": "VAteUurgR8CTlAKlvk_JyXF4T2nkEGla",
+         "content": "JOM3rrBv5_z60jfFUhpgmYxAGvyj2F5Q",
          "label": null
         },
         {
          "format": "token",
          "subformat": "conversation_assistant",
-         "content": "7eFeojRdQWhDxP36My8rMXcUyGn4PiHM",
+         "content": "Zq2kTPO-y1tHUMPgb4L3Cgu0eN1bMeH9",
          "label": null
         },
         {
@@ -1120,59 +1120,59 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
-            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
-            "iat": 1795765221.288636,
-            "exp": 1795851621.288636,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+            "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
+            "pub": "esGXOv4sJS3CZennbaP10li68hUT-qLSXlAfZKDOj1g",
+            "iat": 1795818920.6524448,
+            "exp": 1795905320.6524448,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "ncK0mFry8CBob4WE3bTm4omaHiFEJJLoVnX6y0IY1xNSNRu6HLmY6kF5Dov4VRPnp-JGJjTpUroP7NEC6KFwCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
-            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
-            "iat": 1795765221.295607,
-            "exp": 1795851621.295607,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
+            "pub": "N_1PdwOinNNy0xsZk5UuvOT7hFEv-x9p-ZyZx4GmZZU",
+            "iat": 1795818920.65728,
+            "exp": 1795905320.65728,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "Clq37Y8vF5d8eEikAceTLJfTYD-Vz2inlx31-DrpNQkVb1XOs5WHr_LohNBIxvxkJ5dUqwR9kBtNQUKjJMqJCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
-            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
-            "iat": 1795765221.3018088,
-            "exp": 1795851621.3018088,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
+            "pub": "T7OGR6Th1BUGnnOhjImnQQlj4-xBA7cQizrmg7fFEIc",
+            "iat": 1795818920.661803,
+            "exp": 1795905320.661803,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "HKcuUudkrzby4XLprha420Pi4NVgNSzUEbw2GeuRAUIz60937Woi2MOQvTy958ILdavgWaieAz9TjPjQzHlYCA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "service@orgb",
             "org": "orgb",
-            "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
-            "pub": "NgPSTpeUNF2LKkDbqq63KF5X1p4wamyXPBLoDZn6bQ4",
-            "iat": 1795765221.308738,
-            "exp": 1795851621.308738,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "R5xptTcgCtAuhIUq-pEFxyK0suEOYfh0kTb32tutknrsvFWKrOQ7ny1VbGamTGnq2G0vnI8oSpWhz5ueu5CYBw"
+            "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
+            "pub": "yucY-gSnWFzqKLWET63XLjuhaYVIEbvwXHc3be5_W2M",
+            "iat": 1795818920.6664069,
+            "exp": 1795905320.6664069,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "bhDQYEP4aMyWCVCIjQUMEuI6t2yXfU0npAgec2-VO-wwfDYChnMx_T6euQ0QeR3AaKV2ni-9bPoG-iABvLu1Bg"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "iss": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "iat": 1795765224.789851,
-           "exp": 1795765524.789851,
+           "iat": 1795818923.620926,
+           "exp": 1795819223.620926,
            "content": {
             "messagetype": null,
             "parts": [
@@ -1184,50 +1184,50 @@
              }
             ]
            },
-           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+           "sig": "sNaHEy1IulFtj2cY0ny7L5_2bfoYxg2oBw06Zt91Q_vquQlXYEToiLggLZwuIdeKn2cm3l1ucllj3fGCxwzTDA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-            "iat": 1795765225.020832,
-            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+            "prev": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+            "iat": 1795818923.8095639,
+            "sig": "w4wK8m2jR9ZCDtA8Ot1ZHQTC1myXwb7GAI-EzU9qxbZQOOFoX2iObF0FKdl3YkeOTn4PoLBxpjTu-2Fx-sMIDg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
-            "iat": 1795765225.099106,
-            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+            "prev": "SOt_FXVieCJoEifcvPxTiTb5BW4EqLhCONK6GEEdqJk",
+            "iat": 1795818923.87814,
+            "sig": "EV0VrE-2dkc6WPmRu8QtFynxVDCyNnDOARbx3elO2G4q0nB7iQuff_kz6ROLQQaKehtNGlNhxdeYTS7GtzVaDg"
            }
           ],
           "receipt": {
            "v": 1,
            "typ": "receipt",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "service": "service@orgb",
-           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
-           "origin_hash": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-           "trail_hash": "fD8yDzLSBVBvsyym0MwuXdhUkQTun4pvIpXA_A0Zzwg",
+           "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
+           "origin_hash": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+           "trail_hash": "1RoCdR7CKRx3KJ_hnUT-kTOrRAWq9b39kTuKZH8mrbs",
            "n_notes": 2,
            "acted": {
             "messagetype": null,
@@ -1241,21 +1241,21 @@
             ]
            },
            "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
-           "iat": 1795765225.259845,
-           "sig": "D40Rp6mCrOb7Rsm48CyD_F_L46-ta_ydSAyZy1EHMzKJZN2ksxgm898Y0TrmNTCLZ0ad1LpOQOPEUYgIg_kkBg"
+           "iat": 1795818924.0397701,
+           "sig": "pdRSnaPFpVmUX36OHfixrnuUNKQ5587DL9adDCgMcwJ1h9F7_GuexztexVoUdPJB5eKnC58v5paHWOjnNy7ACg"
           },
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "assistant@orga",
-           "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+           "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
            "aud": "alice@orga",
-           "jti": "HScGxWxsB_9wsp5378Fppw",
-           "iat": 1795765225.290858,
-           "wire_hash": "5Qiemw1PVBdUQnm3DklLTOd8hrIOAdvw5FQb3E4zlIQ",
-           "env_hash": "S5BjsGNmv6wM7CQHRJkm6M2MZV-YYsQUr21aNgTVS7w",
-           "reply_to": "HwRmGXEVJfmcyvugXVdZIQ",
-           "sig": "ESjWfmZ2q27mtlgCiFZL0Bol5zNGUIuG1ncKEyX_wxAm2C6DGOs7ldIY0E23QcnE3ffrEQSb4jWzUnSyVKy5Bw"
+           "jti": "b9Fve9oODroqrSISXzL4Vg",
+           "iat": 1795818924.066467,
+           "wire_hash": "izDP2veiLqwKBvtsHc6NnKp1YAJEzjEC4WUvwlFZCFI",
+           "env_hash": "f-DpVccsoAukS2qQUjY5TgCmyMdkhF58Yc8kiEBV-G8",
+           "reply_to": "2qUMuhXUzWjLyA68ykpxDQ",
+           "sig": "V14W33sJb-gd_muueOkBTAgv4hsp-cdQ28cEY1w5DOVJpkSZmmu8MpUWYaklorxn5zDSAP2HjGIZLFEwVi7BAQ"
           }
          },
          "label": "nlip-trail"
@@ -1267,7 +1267,7 @@
     ],
     "service": [
      {
-      "at": 1795765225.1888058,
+      "at": 1795818923.9568288,
       "event": "received",
       "body": {
        "format": "text",
@@ -1277,7 +1277,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "XH0GRPIvsnzAPfDWelbtISynGe_y6nvj"
+         "content": "0hBn98gIE-B-dLVCnQpZozbyUashe5uS"
         },
         {
          "format": "structured",
@@ -1290,47 +1290,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
-            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
-            "iat": 1795765221.288636,
-            "exp": 1795851621.288636,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+            "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
+            "pub": "esGXOv4sJS3CZennbaP10li68hUT-qLSXlAfZKDOj1g",
+            "iat": 1795818920.6524448,
+            "exp": 1795905320.6524448,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "ncK0mFry8CBob4WE3bTm4omaHiFEJJLoVnX6y0IY1xNSNRu6HLmY6kF5Dov4VRPnp-JGJjTpUroP7NEC6KFwCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
-            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
-            "iat": 1795765221.295607,
-            "exp": 1795851621.295607,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
+            "pub": "N_1PdwOinNNy0xsZk5UuvOT7hFEv-x9p-ZyZx4GmZZU",
+            "iat": 1795818920.65728,
+            "exp": 1795905320.65728,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "Clq37Y8vF5d8eEikAceTLJfTYD-Vz2inlx31-DrpNQkVb1XOs5WHr_LohNBIxvxkJ5dUqwR9kBtNQUKjJMqJCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
-            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
-            "iat": 1795765221.3018088,
-            "exp": 1795851621.3018088,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
+            "pub": "T7OGR6Th1BUGnnOhjImnQQlj4-xBA7cQizrmg7fFEIc",
+            "iat": 1795818920.661803,
+            "exp": 1795905320.661803,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "HKcuUudkrzby4XLprha420Pi4NVgNSzUEbw2GeuRAUIz60937Woi2MOQvTy958ILdavgWaieAz9TjPjQzHlYCA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "iss": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "iat": 1795765224.789851,
-           "exp": 1795765524.789851,
+           "iat": 1795818923.620926,
+           "exp": 1795819223.620926,
            "content": {
             "messagetype": null,
             "parts": [
@@ -1342,54 +1342,54 @@
              }
             ]
            },
-           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+           "sig": "sNaHEy1IulFtj2cY0ny7L5_2bfoYxg2oBw06Zt91Q_vquQlXYEToiLggLZwuIdeKn2cm3l1ucllj3fGCxwzTDA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-            "iat": 1795765225.020832,
-            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+            "prev": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+            "iat": 1795818923.8095639,
+            "sig": "w4wK8m2jR9ZCDtA8Ot1ZHQTC1myXwb7GAI-EzU9qxbZQOOFoX2iObF0FKdl3YkeOTn4PoLBxpjTu-2Fx-sMIDg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
-            "iat": 1795765225.099106,
-            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+            "prev": "SOt_FXVieCJoEifcvPxTiTb5BW4EqLhCONK6GEEdqJk",
+            "iat": 1795818923.87814,
+            "sig": "EV0VrE-2dkc6WPmRu8QtFynxVDCyNnDOARbx3elO2G4q0nB7iQuff_kz6ROLQQaKehtNGlNhxdeYTS7GtzVaDg"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+           "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
            "aud": "service@orgb",
-           "jti": "vbx4jKs9G0fepWrYDswbqw",
-           "iat": 1795765225.099106,
-           "wire_hash": "SlffYpxsTD_7M1Q6kbo0MfDtMYZ5h-5S54qm5uoUmmI",
-           "env_hash": "sucYpJqR3ZTwWgi7WvIRd-e4u7AhcfdFLSX4T6rqcq0",
+           "jti": "wrjXkpTDF5iDbIjnGL1VAw",
+           "iat": 1795818923.87814,
+           "wire_hash": "GaoZSs8DkNNIF1fX6pn6bjsj_bHRH8QTkhdN35JX0-w",
+           "env_hash": "EcA0GWwDfyRRvE7EnXqVVxsill8iVB-VhdRSig2gDNA",
            "reply_to": null,
-           "sig": "oMnIF8b9huvn2l3oZOh0WZS4f1iunFPvrQ4cJ19P7_H0RYEVuoYeqG9ENFMgCt5nB7Oxok_A6HdW2WflfdoJDQ"
+           "sig": "KaLdFe2rhsr-PxBByYr6HK6v5-QqFDxxgNVjpXPFoG0y5A0YRcfe0RYPoUVsta_W_vF0pj9ywzxNrWCjP6nVDw"
           }
          },
          "label": "nlip-trail"
@@ -1398,7 +1398,7 @@
       }
      },
      {
-      "at": 1795765225.195403,
+      "at": 1795818923.960447,
       "event": "sent",
       "body": {
        "format": "text",
@@ -1408,7 +1408,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "XH0GRPIvsnzAPfDWelbtISynGe_y6nvj"
+         "content": "0hBn98gIE-B-dLVCnQpZozbyUashe5uS"
         },
         {
          "format": "structured",
@@ -1421,47 +1421,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
-            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
-            "iat": 1795765221.288636,
-            "exp": 1795851621.288636,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+            "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
+            "pub": "esGXOv4sJS3CZennbaP10li68hUT-qLSXlAfZKDOj1g",
+            "iat": 1795818920.6524448,
+            "exp": 1795905320.6524448,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "ncK0mFry8CBob4WE3bTm4omaHiFEJJLoVnX6y0IY1xNSNRu6HLmY6kF5Dov4VRPnp-JGJjTpUroP7NEC6KFwCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
-            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
-            "iat": 1795765221.295607,
-            "exp": 1795851621.295607,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
+            "pub": "N_1PdwOinNNy0xsZk5UuvOT7hFEv-x9p-ZyZx4GmZZU",
+            "iat": 1795818920.65728,
+            "exp": 1795905320.65728,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "Clq37Y8vF5d8eEikAceTLJfTYD-Vz2inlx31-DrpNQkVb1XOs5WHr_LohNBIxvxkJ5dUqwR9kBtNQUKjJMqJCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
-            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
-            "iat": 1795765221.3018088,
-            "exp": 1795851621.3018088,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
+            "pub": "T7OGR6Th1BUGnnOhjImnQQlj4-xBA7cQizrmg7fFEIc",
+            "iat": 1795818920.661803,
+            "exp": 1795905320.661803,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "HKcuUudkrzby4XLprha420Pi4NVgNSzUEbw2GeuRAUIz60937Woi2MOQvTy958ILdavgWaieAz9TjPjQzHlYCA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "iss": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "iat": 1795765224.789851,
-           "exp": 1795765524.789851,
+           "iat": 1795818923.620926,
+           "exp": 1795819223.620926,
            "content": {
             "messagetype": null,
             "parts": [
@@ -1473,54 +1473,54 @@
              }
             ]
            },
-           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+           "sig": "sNaHEy1IulFtj2cY0ny7L5_2bfoYxg2oBw06Zt91Q_vquQlXYEToiLggLZwuIdeKn2cm3l1ucllj3fGCxwzTDA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-            "iat": 1795765225.020832,
-            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+            "prev": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+            "iat": 1795818923.8095639,
+            "sig": "w4wK8m2jR9ZCDtA8Ot1ZHQTC1myXwb7GAI-EzU9qxbZQOOFoX2iObF0FKdl3YkeOTn4PoLBxpjTu-2Fx-sMIDg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
-            "iat": 1795765225.099106,
-            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+            "prev": "SOt_FXVieCJoEifcvPxTiTb5BW4EqLhCONK6GEEdqJk",
+            "iat": 1795818923.87814,
+            "sig": "EV0VrE-2dkc6WPmRu8QtFynxVDCyNnDOARbx3elO2G4q0nB7iQuff_kz6ROLQQaKehtNGlNhxdeYTS7GtzVaDg"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+           "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
            "aud": "service@orgb",
-           "jti": "vbx4jKs9G0fepWrYDswbqw",
-           "iat": 1795765225.099106,
-           "wire_hash": "SlffYpxsTD_7M1Q6kbo0MfDtMYZ5h-5S54qm5uoUmmI",
-           "env_hash": "sucYpJqR3ZTwWgi7WvIRd-e4u7AhcfdFLSX4T6rqcq0",
+           "jti": "wrjXkpTDF5iDbIjnGL1VAw",
+           "iat": 1795818923.87814,
+           "wire_hash": "GaoZSs8DkNNIF1fX6pn6bjsj_bHRH8QTkhdN35JX0-w",
+           "env_hash": "EcA0GWwDfyRRvE7EnXqVVxsill8iVB-VhdRSig2gDNA",
            "reply_to": null,
-           "sig": "oMnIF8b9huvn2l3oZOh0WZS4f1iunFPvrQ4cJ19P7_H0RYEVuoYeqG9ENFMgCt5nB7Oxok_A6HdW2WflfdoJDQ"
+           "sig": "KaLdFe2rhsr-PxBByYr6HK6v5-QqFDxxgNVjpXPFoG0y5A0YRcfe0RYPoUVsta_W_vF0pj9ywzxNrWCjP6nVDw"
           }
          },
          "label": "nlip-trail"
@@ -1529,7 +1529,7 @@
       }
      },
      {
-      "at": 1795765225.2746298,
+      "at": 1795818924.052759,
       "event": "reply_received",
       "body": {
        "format": "text",
@@ -1539,12 +1539,12 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "XH0GRPIvsnzAPfDWelbtISynGe_y6nvj"
+         "content": "0hBn98gIE-B-dLVCnQpZozbyUashe5uS"
         },
         {
          "format": "token",
          "subformat": "conversation_service",
-         "content": "gt0jEBBfeWEOylvh0Jxz6fXCkYsPxmDF"
+         "content": "3FIx1wbxXvpmaHti1qlG8Cxdfc0bYvSd"
         },
         {
          "format": "structured",
@@ -1557,59 +1557,59 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
-            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
-            "iat": 1795765221.288636,
-            "exp": 1795851621.288636,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+            "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
+            "pub": "esGXOv4sJS3CZennbaP10li68hUT-qLSXlAfZKDOj1g",
+            "iat": 1795818920.6524448,
+            "exp": 1795905320.6524448,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "ncK0mFry8CBob4WE3bTm4omaHiFEJJLoVnX6y0IY1xNSNRu6HLmY6kF5Dov4VRPnp-JGJjTpUroP7NEC6KFwCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
-            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
-            "iat": 1795765221.295607,
-            "exp": 1795851621.295607,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
+            "pub": "N_1PdwOinNNy0xsZk5UuvOT7hFEv-x9p-ZyZx4GmZZU",
+            "iat": 1795818920.65728,
+            "exp": 1795905320.65728,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "Clq37Y8vF5d8eEikAceTLJfTYD-Vz2inlx31-DrpNQkVb1XOs5WHr_LohNBIxvxkJ5dUqwR9kBtNQUKjJMqJCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
-            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
-            "iat": 1795765221.3018088,
-            "exp": 1795851621.3018088,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
+            "pub": "T7OGR6Th1BUGnnOhjImnQQlj4-xBA7cQizrmg7fFEIc",
+            "iat": 1795818920.661803,
+            "exp": 1795905320.661803,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "HKcuUudkrzby4XLprha420Pi4NVgNSzUEbw2GeuRAUIz60937Woi2MOQvTy958ILdavgWaieAz9TjPjQzHlYCA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "service@orgb",
             "org": "orgb",
-            "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
-            "pub": "NgPSTpeUNF2LKkDbqq63KF5X1p4wamyXPBLoDZn6bQ4",
-            "iat": 1795765221.308738,
-            "exp": 1795851621.308738,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "R5xptTcgCtAuhIUq-pEFxyK0suEOYfh0kTb32tutknrsvFWKrOQ7ny1VbGamTGnq2G0vnI8oSpWhz5ueu5CYBw"
+            "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
+            "pub": "yucY-gSnWFzqKLWET63XLjuhaYVIEbvwXHc3be5_W2M",
+            "iat": 1795818920.6664069,
+            "exp": 1795905320.6664069,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "bhDQYEP4aMyWCVCIjQUMEuI6t2yXfU0npAgec2-VO-wwfDYChnMx_T6euQ0QeR3AaKV2ni-9bPoG-iABvLu1Bg"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "iss": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "iat": 1795765224.789851,
-           "exp": 1795765524.789851,
+           "iat": 1795818923.620926,
+           "exp": 1795819223.620926,
            "content": {
             "messagetype": null,
             "parts": [
@@ -1621,50 +1621,50 @@
              }
             ]
            },
-           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+           "sig": "sNaHEy1IulFtj2cY0ny7L5_2bfoYxg2oBw06Zt91Q_vquQlXYEToiLggLZwuIdeKn2cm3l1ucllj3fGCxwzTDA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-            "iat": 1795765225.020832,
-            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+            "prev": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+            "iat": 1795818923.8095639,
+            "sig": "w4wK8m2jR9ZCDtA8Ot1ZHQTC1myXwb7GAI-EzU9qxbZQOOFoX2iObF0FKdl3YkeOTn4PoLBxpjTu-2Fx-sMIDg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
-            "iat": 1795765225.099106,
-            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+            "prev": "SOt_FXVieCJoEifcvPxTiTb5BW4EqLhCONK6GEEdqJk",
+            "iat": 1795818923.87814,
+            "sig": "EV0VrE-2dkc6WPmRu8QtFynxVDCyNnDOARbx3elO2G4q0nB7iQuff_kz6ROLQQaKehtNGlNhxdeYTS7GtzVaDg"
            }
           ],
           "receipt": {
            "v": 1,
            "typ": "receipt",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "service": "service@orgb",
-           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
-           "origin_hash": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-           "trail_hash": "fD8yDzLSBVBvsyym0MwuXdhUkQTun4pvIpXA_A0Zzwg",
+           "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
+           "origin_hash": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+           "trail_hash": "1RoCdR7CKRx3KJ_hnUT-kTOrRAWq9b39kTuKZH8mrbs",
            "n_notes": 2,
            "acted": {
             "messagetype": null,
@@ -1678,21 +1678,21 @@
             ]
            },
            "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
-           "iat": 1795765225.259845,
-           "sig": "D40Rp6mCrOb7Rsm48CyD_F_L46-ta_ydSAyZy1EHMzKJZN2ksxgm898Y0TrmNTCLZ0ad1LpOQOPEUYgIg_kkBg"
+           "iat": 1795818924.0397701,
+           "sig": "pdRSnaPFpVmUX36OHfixrnuUNKQ5587DL9adDCgMcwJ1h9F7_GuexztexVoUdPJB5eKnC58v5paHWOjnNy7ACg"
           },
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "service@orgb",
-           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+           "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
            "aud": "gobetween@orgb",
-           "jti": "ZrvymqG3FhrN5_gEN2tqaQ",
-           "iat": 1795765225.259845,
-           "wire_hash": "hg3RFE6Nr2VFqpJ9YKgAhnBi20zFKmvxlNzcXCjGrbM",
-           "env_hash": "S5BjsGNmv6wM7CQHRJkm6M2MZV-YYsQUr21aNgTVS7w",
-           "reply_to": "vbx4jKs9G0fepWrYDswbqw",
-           "sig": "fuC3niB_CL3DrKzSZnX0RNAP3lS7ibGFzGOsbyD81VKIz8oRcoFgsqaX3f6l8Sm1QJEDP5Yk6WOVyxgJ00DaDw"
+           "jti": "4DfkNaHnPVkpQHSyVrHjAw",
+           "iat": 1795818924.0397701,
+           "wire_hash": "UgnpcU6ZucDhUuReeJadKA3LU_UTaNq_1JgQNPfLVFE",
+           "env_hash": "f-DpVccsoAukS2qQUjY5TgCmyMdkhF58Yc8kiEBV-G8",
+           "reply_to": "wrjXkpTDF5iDbIjnGL1VAw",
+           "sig": "JBV5g_L-wIFyFTO_71v0NfTEUmo-FkwCVr-Y8Ws4a2c-wR8Hngvwr_vSjFnfq4rpkTHVPoCmQQSh-O3qFqBtAw"
           }
          },
          "label": "nlip-trail"
@@ -1701,7 +1701,7 @@
       }
      },
      {
-      "at": 1795765225.2827141,
+      "at": 1795818924.0581949,
       "event": "returned",
       "body": {
        "messagetype": null,
@@ -1713,13 +1713,13 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "XH0GRPIvsnzAPfDWelbtISynGe_y6nvj",
+         "content": "0hBn98gIE-B-dLVCnQpZozbyUashe5uS",
          "label": null
         },
         {
          "format": "token",
          "subformat": "conversation_service",
-         "content": "gt0jEBBfeWEOylvh0Jxz6fXCkYsPxmDF",
+         "content": "3FIx1wbxXvpmaHti1qlG8Cxdfc0bYvSd",
          "label": null
         },
         {
@@ -1733,59 +1733,59 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
-            "pub": "2G4sdRK4GocaZTseWTjIykOx3renZEYEcDUP9GC_nyw",
-            "iat": 1795765221.288636,
-            "exp": 1795851621.288636,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "2SIT7A6Sum8kTpWp2mOCt7Ot794ED8fVoCcF5QAeVMeg0Hs8iW4a2BXJU2RrnBbzZ3WKbklPNg2eXUlOINdhCA"
+            "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
+            "pub": "esGXOv4sJS3CZennbaP10li68hUT-qLSXlAfZKDOj1g",
+            "iat": 1795818920.6524448,
+            "exp": 1795905320.6524448,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "ncK0mFry8CBob4WE3bTm4omaHiFEJJLoVnX6y0IY1xNSNRu6HLmY6kF5Dov4VRPnp-JGJjTpUroP7NEC6KFwCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
-            "pub": "P5Rw3VfeUyEfmuwCDXQtM0m1OPpvd4sKlhJVXphrmmk",
-            "iat": 1795765221.295607,
-            "exp": 1795851621.295607,
-            "iss_kid": "z-jNL4Izllxag9q2jTL_8h4B976Dj3LjV5L2eyImXNw",
-            "sig": "pXH3bz0q7pjspt7D8rbCVWflPoawANBXcwDRSS-r3f_3xQ0UyP0B4RD5DyqYPRDSnzZyiN7LizDpUJQJUSdeAw"
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
+            "pub": "N_1PdwOinNNy0xsZk5UuvOT7hFEv-x9p-ZyZx4GmZZU",
+            "iat": 1795818920.65728,
+            "exp": 1795905320.65728,
+            "iss_kid": "DDSDnpj9UUAdNi57A7_sSlvGWpn2TeOgu6VxUm4ucNA",
+            "sig": "Clq37Y8vF5d8eEikAceTLJfTYD-Vz2inlx31-DrpNQkVb1XOs5WHr_LohNBIxvxkJ5dUqwR9kBtNQUKjJMqJCw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
-            "pub": "IbtWKBqoM1Y04zkbhYowyNEbyFESmxhnNBov6xD6uMs",
-            "iat": 1795765221.3018088,
-            "exp": 1795851621.3018088,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "eJYo5JzTgDQnmiai-c8hsZxJc55nbFg-h60ZxcsRND-5Hr8sQZdpNHvlLw4gQSpsYUCGjWdUmvNskIrOjuQUAw"
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
+            "pub": "T7OGR6Th1BUGnnOhjImnQQlj4-xBA7cQizrmg7fFEIc",
+            "iat": 1795818920.661803,
+            "exp": 1795905320.661803,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "HKcuUudkrzby4XLprha420Pi4NVgNSzUEbw2GeuRAUIz60937Woi2MOQvTy958ILdavgWaieAz9TjPjQzHlYCA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "service@orgb",
             "org": "orgb",
-            "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
-            "pub": "NgPSTpeUNF2LKkDbqq63KF5X1p4wamyXPBLoDZn6bQ4",
-            "iat": 1795765221.308738,
-            "exp": 1795851621.308738,
-            "iss_kid": "J47JoABGxERDJMKDXsBfiR_ijhLzH3_zxfnieVw00sY",
-            "sig": "R5xptTcgCtAuhIUq-pEFxyK0suEOYfh0kTb32tutknrsvFWKrOQ7ny1VbGamTGnq2G0vnI8oSpWhz5ueu5CYBw"
+            "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
+            "pub": "yucY-gSnWFzqKLWET63XLjuhaYVIEbvwXHc3be5_W2M",
+            "iat": 1795818920.6664069,
+            "exp": 1795905320.6664069,
+            "iss_kid": "H5eHhyq27ipc0SKYjo1d8ATaxEkuj9UWye2tCm4obGo",
+            "sig": "bhDQYEP4aMyWCVCIjQUMEuI6t2yXfU0npAgec2-VO-wwfDYChnMx_T6euQ0QeR3AaKV2ni-9bPoG-iABvLu1Bg"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "iss": "alice@orga",
-           "kid": "l4RPm8wU2XAnGyX9xZsunXR56CzOH1wx3MjIc2x6JrQ",
+           "kid": "mJHupH1PbzuugrjfeROPdQFpwPY37vAotmsuSHPONrM",
            "aud": "assistant@orga",
-           "iat": 1795765224.789851,
-           "exp": 1795765524.789851,
+           "iat": 1795818923.620926,
+           "exp": 1795819223.620926,
            "content": {
             "messagetype": null,
             "parts": [
@@ -1797,50 +1797,50 @@
              }
             ]
            },
-           "sig": "BnxKYmY7v4z_UIY3-pY9yXHk1Sy8J57dj2ufHbMX0oZLALIzvoDvwVk_C8eWwQ8h1QPqanYfXqAf1vR3Yx5QCg"
+           "sig": "sNaHEy1IulFtj2cY0ny7L5_2bfoYxg2oBw06Zt91Q_vquQlXYEToiLggLZwuIdeKn2cm3l1ucllj3fGCxwzTDA"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "8Jh11KveUTqXoNmpPbnoSKJKs7Y10CUv2qb4BhtT5o8",
+            "kid": "i1UApQTLNR3gCVwFiaQLGJHVkWHsx2r1yP8_VP5DtV4",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-            "iat": 1795765225.020832,
-            "sig": "rKGH7GsikMe5MPP8CRcHDX8ieZzWJSE8895Bzy2O3sJTLvimFncmdr60Hbx5UUPuzEAzfCzw5XAkjjekpofVDg"
+            "prev": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+            "iat": 1795818923.8095639,
+            "sig": "w4wK8m2jR9ZCDtA8Ot1ZHQTC1myXwb7GAI-EzU9qxbZQOOFoX2iObF0FKdl3YkeOTn4PoLBxpjTu-2Fx-sMIDg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "2XV5G4FaiHECBwuDohdPVg",
+            "rid": "dar6itJnPa2ga-JpX5L1mg",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "7t3CiT8tDYdSW949GCDcLJqeObSEBL1ttVAJ9respiE",
+            "kid": "1EhfEeA4t8f30MH9ABeUBHfw46AusIK6i3XCEkKzzgs",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "KT0pC5s6pAzhU1-EBz47NFTQOy2JQnjE3YvamjwfL6c",
-            "iat": 1795765225.099106,
-            "sig": "-BjCgioI-Z7CMg7B653cDQEcXeV_Z9Y_jm37tNKZsQd_k31ukB1Okx7WNLKY63-MMq16Hu-9kBuJEPfDb72yCQ"
+            "prev": "SOt_FXVieCJoEifcvPxTiTb5BW4EqLhCONK6GEEdqJk",
+            "iat": 1795818923.87814,
+            "sig": "EV0VrE-2dkc6WPmRu8QtFynxVDCyNnDOARbx3elO2G4q0nB7iQuff_kz6ROLQQaKehtNGlNhxdeYTS7GtzVaDg"
            }
           ],
           "receipt": {
            "v": 1,
            "typ": "receipt",
-           "rid": "2XV5G4FaiHECBwuDohdPVg",
+           "rid": "dar6itJnPa2ga-JpX5L1mg",
            "service": "service@orgb",
-           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
-           "origin_hash": "YA04Kk_aFfjs-a54_pXBxj8xwXrT4RNtZkUc5X4dzLo",
-           "trail_hash": "fD8yDzLSBVBvsyym0MwuXdhUkQTun4pvIpXA_A0Zzwg",
+           "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
+           "origin_hash": "dhrhP1A_dHMPyAIorpwTdlMzmsp3mjsLxkLcbPFhJ9Q",
+           "trail_hash": "1RoCdR7CKRx3KJ_hnUT-kTOrRAWq9b39kTuKZH8mrbs",
            "n_notes": 2,
            "acted": {
             "messagetype": null,
@@ -1854,21 +1854,21 @@
             ]
            },
            "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
-           "iat": 1795765225.259845,
-           "sig": "D40Rp6mCrOb7Rsm48CyD_F_L46-ta_ydSAyZy1EHMzKJZN2ksxgm898Y0TrmNTCLZ0ad1LpOQOPEUYgIg_kkBg"
+           "iat": 1795818924.0397701,
+           "sig": "pdRSnaPFpVmUX36OHfixrnuUNKQ5587DL9adDCgMcwJ1h9F7_GuexztexVoUdPJB5eKnC58v5paHWOjnNy7ACg"
           },
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "service@orgb",
-           "kid": "6X9pMTp5zSiHPBC_P459yY5HiorDxs4S2CZBtQ1BDSQ",
+           "kid": "Kl6oC37QQtjE04ZScaxRe4dU5rJLlwtUn6uNIhbjitc",
            "aud": "gobetween@orgb",
-           "jti": "ZrvymqG3FhrN5_gEN2tqaQ",
-           "iat": 1795765225.259845,
-           "wire_hash": "hg3RFE6Nr2VFqpJ9YKgAhnBi20zFKmvxlNzcXCjGrbM",
-           "env_hash": "S5BjsGNmv6wM7CQHRJkm6M2MZV-YYsQUr21aNgTVS7w",
-           "reply_to": "vbx4jKs9G0fepWrYDswbqw",
-           "sig": "fuC3niB_CL3DrKzSZnX0RNAP3lS7ibGFzGOsbyD81VKIz8oRcoFgsqaX3f6l8Sm1QJEDP5Yk6WOVyxgJ00DaDw"
+           "jti": "4DfkNaHnPVkpQHSyVrHjAw",
+           "iat": 1795818924.0397701,
+           "wire_hash": "UgnpcU6ZucDhUuReeJadKA3LU_UTaNq_1JgQNPfLVFE",
+           "env_hash": "f-DpVccsoAukS2qQUjY5TgCmyMdkhF58Yc8kiEBV-G8",
+           "reply_to": "wrjXkpTDF5iDbIjnGL1VAw",
+           "sig": "JBV5g_L-wIFyFTO_71v0NfTEUmo-FkwCVr-Y8Ws4a2c-wR8Hngvwr_vSjFnfq4rpkTHVPoCmQQSh-O3qFqBtAw"
           }
          },
          "label": "nlip-trail"
@@ -1879,12 +1879,12 @@
      }
     ]
    },
-   "seconds": 1.3316519260406494,
+   "seconds": 1.373765230178833,
    "party_log_excerpt": [],
    "trust": {
     "anchors": {
-     "orga": "3-4MW8XLMcywocavm5KlKz3uWh3BxycGBJ9mwpMizP0",
-     "orgb": "dldZe9pBw_E0BEhr_hKc92X4S3RWNziI1NV_nl42sGY"
+     "orga": "oo7xB_AJcthuOtvz6y-ZHVyxoVbQGKBnCl3OPeOG5k4",
+     "orgb": "oe5Ap7kstVVn82PpPmIK-x0qPI5GqBnXbr--6aDJVmE"
     },
     "revoked": []
    },
@@ -1912,14 +1912,14 @@
   "rebuild-before-service": {
    "result": {
     "ok": false,
-    "refused": "{\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"Client error '403 Forbidden' for url 'https://127.0.0.1:59705/nlip'\\\\\\\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\\\\\\\"}\\\"}\"}",
+    "refused": "{\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"Client error '403 Forbidden' for url 'https://127.0.0.1:56411/nlip'\\\\\\\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\\\\\\\"}\\\"}\"}",
     "stage": "refused before any action"
    },
    "actions": [],
    "relays": {
     "service": [
      {
-      "at": 1795765230.260329,
+      "at": 1795818929.658737,
       "event": "received",
       "body": {
        "format": "text",
@@ -1929,7 +1929,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "6pcuHvsuOqBlb641GU9lMxe_R6AHopcs"
+         "content": "hG_N4Rl7lmilzzSzgSJ7vK6AT3IoAbLJ"
         },
         {
          "format": "structured",
@@ -1942,47 +1942,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "UliWrPxoFsJi8YQBmLZPm5mD9vYaglMgRdrGhhl9bts",
-            "pub": "oEUev2wt0eZ2Om24_1Y9cc0m05mFlJprMleIrHtXpk0",
-            "iat": 1795765226.471366,
-            "exp": 1795851626.471366,
-            "iss_kid": "0RCNn1tSYeJU0SEPZhrnYtyLhVPFCzKBnaZKQQMZ2ho",
-            "sig": "PNL9dfqvMIFK93eXERGk1YypMNyipJMEeoiyrtqfux_1NfMyDHjz5XhsNGgxDPEDM8KRmswtj2eKUgLMuMTGBg"
+            "kid": "1IrsRQnwot_NH79YsvZP0JGsYcqm72XP-gsKrNj6lkk",
+            "pub": "E-5nsN_vx-x4d8PwJ90LvbIWmLj3qpEIBYbcbnebIqA",
+            "iat": 1795818925.252126,
+            "exp": 1795905325.252126,
+            "iss_kid": "spxbP_6KgiAaWL_NnKxiKQPjmzYcO8V-5Ihg65k0PF8",
+            "sig": "WIJly5cd_5RJJgnnst2niKSp_NbI2b6owHvK8C-q_NlF8Ha_3WN66TwEAiuqAbA9T0iHwDc2gThhR7U9L-C3AA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "iqnKoqdCeQB-__urkTAM5U0OXp-H7TRin4vJfY7WpyA",
-            "pub": "-iTK0E0ltHIYu5pAxn1U8NXQMoWEM6ESzkz7LaiJwC4",
-            "iat": 1795765226.4761028,
-            "exp": 1795851626.4761028,
-            "iss_kid": "0RCNn1tSYeJU0SEPZhrnYtyLhVPFCzKBnaZKQQMZ2ho",
-            "sig": "XWowu3aC56aFSSiDeGHpMBWFItnHFHditVZ4RMCLMjEUf6Mdh7U1Ey0-3OQdTisEAK55DEvZjR4ccUn8C-yvDw"
+            "kid": "YNrxKGQvB6lRdDWjHysK9CcBzr09SUiiokE5lWBG4V0",
+            "pub": "F31OMx-DK5HNOgqHDovTWMvtE6lA2Vv3y1f6nuvVvzs",
+            "iat": 1795818925.259559,
+            "exp": 1795905325.259559,
+            "iss_kid": "spxbP_6KgiAaWL_NnKxiKQPjmzYcO8V-5Ihg65k0PF8",
+            "sig": "u1af9I2HhyVXlCo6NtOCw2z7BN_wW2hlSAVIl-ih4V9Gn42uLyhgCSNtQvHoELMLzb5Crln41Qtf6Gd02EgoBA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "tFPj6fI6oJRtvaat9IZxSKZ34W_IlERAjubWi17QsJo",
-            "pub": "dSM8jpnU1XJNnKrvzvoaEYhuazfLREUNgsPzq00pQ0o",
-            "iat": 1795765226.482569,
-            "exp": 1795851626.482569,
-            "iss_kid": "H1gm_oSBRyy9L1ej2Cw0--BbYlw3Mm_epAR6WfNNa-Y",
-            "sig": "yK_dzhDII0ZvI12jFthFzg2hsfTr3piKsDG2F9o79hTDhJ-MXsr1uRpRhKJXl8f1KGnCmmpvz0N4DKf5GF0rBA"
+            "kid": "9R_7O5CCr-euHjutpOMhCx9S9NqLd01kqXNnHl8jCoE",
+            "pub": "BzgEBz392veK0KWIUJW1MJqJr6NoddbT6Ge6_Yv6sP0",
+            "iat": 1795818925.266774,
+            "exp": 1795905325.266774,
+            "iss_kid": "2TozDor2lZ_sUMR_1Q4JcOpZdplQWXgSc-euRTTJJmM",
+            "sig": "kKM1dzm4G6xbQnjsz4nP4QmIBDSnND8VdFPzrGAAmMfB3KLtMBFpftou9bHfgbRKRR14oS7DVPtxa23c79xCCA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "NomBwsK824IC4eYXdVuaoA",
+           "rid": "e4Axr7kANS2ulVrmRsbn-g",
            "iss": "alice@orga",
-           "kid": "UliWrPxoFsJi8YQBmLZPm5mD9vYaglMgRdrGhhl9bts",
+           "kid": "1IrsRQnwot_NH79YsvZP0JGsYcqm72XP-gsKrNj6lkk",
            "aud": "assistant@orga",
-           "iat": 1795765229.938754,
-           "exp": 1795765529.938754,
+           "iat": 1795818929.381134,
+           "exp": 1795819229.381134,
            "content": {
             "messagetype": null,
             "parts": [
@@ -1994,54 +1994,54 @@
              }
             ]
            },
-           "sig": "y7pzLRqID5frLuYaqgRpTrkZgy5JttWwcazr2OiJ6DBQw1cOPM-EAo5XNeHE-ODi-ZB1A9vyEH0LUkxxS5igCw"
+           "sig": "GOWWTlKLefB-4XVLXj0hQBATscCkp6K1FIYkj-YbbI2kVWx6I1MIOr337axRq_WV6FRzrEY6imb8bDdmOx-sAw"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "NomBwsK824IC4eYXdVuaoA",
+            "rid": "e4Axr7kANS2ulVrmRsbn-g",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "iqnKoqdCeQB-__urkTAM5U0OXp-H7TRin4vJfY7WpyA",
+            "kid": "YNrxKGQvB6lRdDWjHysK9CcBzr09SUiiokE5lWBG4V0",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "fbf36Z_HVzz6Rcjx9NRwEirr32VIY3L1fa_YyB20NKw",
-            "iat": 1795765230.0712562,
-            "sig": "VaKwHLNs8Gz39E3jFot4Qs5WAWC8VLHaZToeXtI2EvZpmKvyVLnkjURoskk349p9sEmo8_0BlOfgsQJwpr6yAw"
+            "prev": "OJB3YzYKziojjC6z7pNcUJ8kkuZolDiO2Uq7dTHAc0Y",
+            "iat": 1795818929.490288,
+            "sig": "thVpkKwaXmPGL9Qk8MYKAp3IETr6rHG0HU60sCqG-zbo_ZVsY6JmcqvzjQHvNBHAYYgaSTR8ycgCNsdtyRHpCg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "NomBwsK824IC4eYXdVuaoA",
+            "rid": "e4Axr7kANS2ulVrmRsbn-g",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "tFPj6fI6oJRtvaat9IZxSKZ34W_IlERAjubWi17QsJo",
+            "kid": "9R_7O5CCr-euHjutpOMhCx9S9NqLd01kqXNnHl8jCoE",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "I7VVHltGRvhueCjmnEYeyVUk2thF3bIuaP8DDEyLuT0",
-            "iat": 1795765230.162372,
-            "sig": "3qvzE4uN-452r9EjpmP47VxBPUV5Ao3o718fqR_WF4ps4-vYHJz7-ZvaGou0bcYhh-wpkNfrs4S4U4ThDQwTBw"
+            "prev": "RfXe2J8GLAuk3jdweCnavbwu4-vt9IBSj_N1zVI7Qug",
+            "iat": 1795818929.574492,
+            "sig": "-w_UKEe_RHMB7ctCOT8c0-Gu2i4Aqw_Tsl6PY3JYH9vob44CENQLbU90RDysjEE0Rz6U3YZvXRwYUsEs4NUzBw"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "tFPj6fI6oJRtvaat9IZxSKZ34W_IlERAjubWi17QsJo",
+           "kid": "9R_7O5CCr-euHjutpOMhCx9S9NqLd01kqXNnHl8jCoE",
            "aud": "service@orgb",
-           "jti": "E5bKGVtL7kO0V02KIeCGlg",
-           "iat": 1795765230.162372,
-           "wire_hash": "tYMJt7YMuYzxNH_Tf7a2iuATw8I4sIJIjvKDN9kmi3s",
-           "env_hash": "Qc6H02BOXOjOwr10hEG5EyX7ssmOT1__1eAXGKtv-Ag",
+           "jti": "KX40oTbLS7XJMJgUzpZI5Q",
+           "iat": 1795818929.574492,
+           "wire_hash": "8fY7zFQxcs8xiAujfZlqBFMBlNmgRUUMr-WY0ya4wlE",
+           "env_hash": "E4M7LCHvkbhQ53jBC0o78wRzQazZO5trs7-2TwCPKOo",
            "reply_to": null,
-           "sig": "tcYWn1dUw-M1r82HnTz2hI3h2tVmUML6YbHEYQsw2zoByOHgM2ZZKf6XNiB5jN7y6i2YQ3fr1mUgBI8azNCsDA"
+           "sig": "PgTonFs3fHUV_pfREhli2i3WtO5t6OC6Ghcnkvffsv_ZvzZVrUEq-IngNBuSB7i7DAdG2fhexrxVxuMkIa9eBg"
           }
          },
          "label": "nlip-trail"
@@ -2050,7 +2050,7 @@
       }
      },
      {
-      "at": 1795765230.267328,
+      "at": 1795818929.662786,
       "event": "sent",
       "body": {
        "format": "text",
@@ -2059,28 +2059,28 @@
       }
      },
      {
-      "at": 1795765230.326551,
+      "at": 1795818929.717868,
       "event": "next_refused",
       "body": null,
       "status": 403,
       "detail": "{\"detail\":\"trail blocked ingress: no_envelope\"}"
      },
      {
-      "at": 1795765230.338722,
+      "at": 1795818929.731411,
       "event": "returned",
       "body": {
-       "detail": "Client error '403 Forbidden' for url 'https://127.0.0.1:59705/nlip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+       "detail": "Client error '403 Forbidden' for url 'https://127.0.0.1:56411/nlip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
       },
       "status": 400
      }
     ]
    },
-   "seconds": 1.1924657821655273,
+   "seconds": 1.4580771923065186,
    "party_log_excerpt": [],
    "trust": {
     "anchors": {
-     "orga": "WcrOVxnN76kGMbkGhcT3SMXAujK5vXtmlPzsv1SFwfc",
-     "orgb": "etSUkQv-m17kLQR6a0rIHz-a0Dnva5jDQvHK1ZHwxCU"
+     "orga": "qdTL9cr7TcurBSmrj1k1oAKVYkn-Mf6KchpCokk0LM0",
+     "orgb": "MhX3dB8CyJNvvXlTeSHRdb3VsWhJfCp2u4N3a3YXZwg"
     },
     "revoked": []
    },
@@ -2103,14 +2103,14 @@
   "edit-before-service": {
    "result": {
     "ok": false,
-    "refused": "{\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"Client error '403 Forbidden' for url 'https://127.0.0.1:59760/nlip'\\\\\\\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\\\\\\\"}\\\"}\"}",
+    "refused": "{\"detail\":\"gobetween refused: {\\\"detail\\\":\\\"service refused: {\\\\\\\"detail\\\\\\\":\\\\\\\"Client error '403 Forbidden' for url 'https://127.0.0.1:56452/nlip'\\\\\\\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\\\\\\\"}\\\"}\"}",
     "stage": "refused before any action"
    },
    "actions": [],
    "relays": {
     "service": [
      {
-      "at": 1795765235.124715,
+      "at": 1795818934.503159,
       "event": "received",
       "body": {
        "format": "text",
@@ -2120,7 +2120,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "YKcTkmyeTUXqrP6onqypadTupbgkvz82"
+         "content": "Kqeqg5afyVrMPrh5Xq3MknhJnsoqpezb"
         },
         {
          "format": "structured",
@@ -2133,47 +2133,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "LrSDrQvxwZXW7iHGmBfIajXTxBaUGd4bMji5FVAkEgI",
-            "pub": "VICErsdEs0wxhmc2OJ7-sh3Q4eKzCkLpi-KJ4d083vE",
-            "iat": 1795765231.200608,
-            "exp": 1795851631.200608,
-            "iss_kid": "9jbDFYPioQ0RBJ917RhTb6f2bX4pMjd_rlFuXzF4h10",
-            "sig": "mGEyre0mP1cQJ71cd63PIWlgFR4V_lcc-vBUWBWHQingQpHDHKssXw-NilSc8uHyFgOdtTHaV9PuUltTHUipAg"
+            "kid": "wpi6GBDg94Cl14LzAiK-vY-bHZiC_q6qXkIx6vrjk9k",
+            "pub": "UXayx7eWo0y8TI5PGJ1EoCZIlnP74ij3V8h2MEtu_bE",
+            "iat": 1795818930.642344,
+            "exp": 1795905330.642344,
+            "iss_kid": "2VvU9TCOZjNkzKGVAv4YZyYUp-ZXas19pFNmZ8fQYzs",
+            "sig": "9sWH2JGK4R_gwgYXRjJy9RvZKrK0b6EOzJqR1TlLJtQwud6S1Z6o5uMflus9J_66JbIkYO8_wZEQQuTeceYbBw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "5LkfWvgnBMcJ39hAkBNnATbyuUrVI0_rEA4rf5xgrIg",
-            "pub": "xKVKbGG9I_IM4RvvVipOY7nABPeJfWHc-NJ_xk1aKQE",
-            "iat": 1795765231.2074602,
-            "exp": 1795851631.2074602,
-            "iss_kid": "9jbDFYPioQ0RBJ917RhTb6f2bX4pMjd_rlFuXzF4h10",
-            "sig": "xdoxpqL13s-emmClTPonVGOPVfdkExyOTg2b9GaX9ZChduPzy7dpgflLRkZXiXB7l8fFNyKck2e4c6fUVyybCw"
+            "kid": "h-W7xsKizgpweSFZSeiuz0bMl4k6jsqaoIg9XJSsQTI",
+            "pub": "kxjgFx4n6LGB5p8KVTFMlQFMHx19DPf0pyrvb6TxuL4",
+            "iat": 1795818930.649285,
+            "exp": 1795905330.649285,
+            "iss_kid": "2VvU9TCOZjNkzKGVAv4YZyYUp-ZXas19pFNmZ8fQYzs",
+            "sig": "7ikMRmIljizm99lkhYSpDLyheQiJ7-It4vd8b9yZiizIcN-NPgXxmCtkjhBvhWfuq4xe8Me5fzkTxmbAl_QVDw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
-            "pub": "1Kh_ah1Q5I0f6I7sNJx34R4M0sc6lVLIQ7kyO5o3oSE",
-            "iat": 1795765231.213423,
-            "exp": 1795851631.213423,
-            "iss_kid": "VebrHY5GrNjQVqUGK0ZfalneqB84fGzY8NBZsxVOUbM",
-            "sig": "M0LrFn_cv_4ukLVgacmkkUTHQy1nDSPLHmq1ySqeykKLAtLB3Ir3v5zjY6iNVMCUfUQvVIKDFQgoTwTvquNUAg"
+            "kid": "f-wedOcnKaFf_OXQkf65pgaFVsbiUXEPY5QtVDM67Ew",
+            "pub": "wvC_4DZQY6QSHcbUUifYkNLM7ClEN7rSUhB0f4LxQhI",
+            "iat": 1795818930.656372,
+            "exp": 1795905330.656372,
+            "iss_kid": "mqbY0smiqaQsLaeMEMmkJWJyx1QICIYwFYYxu6CYKuM",
+            "sig": "OG_XKdHNQFY_YsGwkzuTOIX7SxiLPuyi4r0jRQT9SHfPx2w8gJ8T_Q_zBgc2qNdlbcnDXN-LuJwVnsVjkhOhAw"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "LkUAjxlJyp6ECe2uASwjxw",
+           "rid": "Sp0K-bakwvyRhf55h6qUaw",
            "iss": "alice@orga",
-           "kid": "LrSDrQvxwZXW7iHGmBfIajXTxBaUGd4bMji5FVAkEgI",
+           "kid": "wpi6GBDg94Cl14LzAiK-vY-bHZiC_q6qXkIx6vrjk9k",
            "aud": "assistant@orga",
-           "iat": 1795765234.823296,
-           "exp": 1795765534.823296,
+           "iat": 1795818934.257728,
+           "exp": 1795819234.257728,
            "content": {
             "messagetype": null,
             "parts": [
@@ -2185,54 +2185,54 @@
              }
             ]
            },
-           "sig": "6vwGplClLcOtv-seu7cblvAQx1j3GiQCQdclJzCAPxBmyEkDl0rwWT-g_Wyfo_p5NdNVZGqMt1twgB09Vg83DQ"
+           "sig": "KIYY1vc6Fyb4dOwrLKy_mcsrV3X-G4cCQJ4d1KsjcaJ3Ww-5W-Ls30gVPlu2Jh8mF-FiTGZrguoxs9NlxT71Cg"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "LkUAjxlJyp6ECe2uASwjxw",
+            "rid": "Sp0K-bakwvyRhf55h6qUaw",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "5LkfWvgnBMcJ39hAkBNnATbyuUrVI0_rEA4rf5xgrIg",
+            "kid": "h-W7xsKizgpweSFZSeiuz0bMl4k6jsqaoIg9XJSsQTI",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "_2uF3L4Yz93ls90FYxxfgh5vhu5zuUWmU7M4YDU6gKs",
-            "iat": 1795765234.935956,
-            "sig": "9g-flIhjt2uzCgAMaAOlIjTPRw8GFYCUHdi-t3L4dpKhmuw632cRxj-26_Uqvt5EUlrUvZ3UTIvLhVcHPw0DAQ"
+            "prev": "-FirwVTdLa_mo1kVMR1cRtqzkBRq47dvFO1H_b-Srh0",
+            "iat": 1795818934.3661819,
+            "sig": "j2gPMeTyjSTZnz0JK_7hp5z28YZydjHXMSDWlAs-Ss7aCgzOaCXU_WegLONajpMpFDCkDsoYlGjf47dqBWPxBg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "LkUAjxlJyp6ECe2uASwjxw",
+            "rid": "Sp0K-bakwvyRhf55h6qUaw",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+            "kid": "f-wedOcnKaFf_OXQkf65pgaFVsbiUXEPY5QtVDM67Ew",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "QMDWhfjzMq276qTA-bGGcZM-JGJYOd7haTBPVrdZKvY",
-            "iat": 1795765235.021191,
-            "sig": "cujsATIRfTQvkbUnlBIDg60JEPJvIcMYunSqgibPUPog6lmZuF5KJG8GYVsdRJsSkVSCrHqNIeQvivdmJ2lnAg"
+            "prev": "L0-MJeXqzugN5Zq7rLGYcS8alQSG0hx9SwjD6gKNPps",
+            "iat": 1795818934.432447,
+            "sig": "2t5EHbPg17rIJOcbXbFz9tj-c_s_koOEOtE5BfyUCyL1KJESkwG6oradvd0V1hrHcg5PhTfCmmqWS79E1JroBw"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+           "kid": "f-wedOcnKaFf_OXQkf65pgaFVsbiUXEPY5QtVDM67Ew",
            "aud": "service@orgb",
-           "jti": "c7urB6XenCBmTM4CnPptuw",
-           "iat": 1795765235.021191,
-           "wire_hash": "538vZtd5KaUZ2EEU_sBUhV1SAgKHsoVCGKPIpSiiOZA",
-           "env_hash": "qyhFeQERYfDdbpuhnvReeRLgwktAigQl5rCAMn654Ic",
+           "jti": "T5f7fP-1Kx3YNpgF4YtCcQ",
+           "iat": 1795818934.432447,
+           "wire_hash": "cav5HJxm_Op-ZoIxck9s8LTtdInq6ORa14as3AhUuZs",
+           "env_hash": "6McpWQPg1eP24Enw_2Cc-rKzQOjp3ivF9qZARQBISik",
            "reply_to": null,
-           "sig": "huE-uQ8AN_Nib0teB_bP61oHwUtnzRGEObNC61VZC9-rkcKwWgshKtn7tIFZnSoCndRbASiV53xrJOFXXv4ODw"
+           "sig": "nyEV0Il-d8Z0UkVHXdfd_8t2lDbLqj_RwRICrB8cK0kAEKj44fGP4fIeqEMgBDgqL1ij_feuJqnM3d6Bn9EbDw"
           }
          },
          "label": "nlip-trail"
@@ -2241,7 +2241,7 @@
       }
      },
      {
-      "at": 1795765235.130968,
+      "at": 1795818934.507282,
       "event": "sent",
       "body": {
        "format": "text",
@@ -2251,7 +2251,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "YKcTkmyeTUXqrP6onqypadTupbgkvz82"
+         "content": "Kqeqg5afyVrMPrh5Xq3MknhJnsoqpezb"
         },
         {
          "format": "structured",
@@ -2264,47 +2264,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "LrSDrQvxwZXW7iHGmBfIajXTxBaUGd4bMji5FVAkEgI",
-            "pub": "VICErsdEs0wxhmc2OJ7-sh3Q4eKzCkLpi-KJ4d083vE",
-            "iat": 1795765231.200608,
-            "exp": 1795851631.200608,
-            "iss_kid": "9jbDFYPioQ0RBJ917RhTb6f2bX4pMjd_rlFuXzF4h10",
-            "sig": "mGEyre0mP1cQJ71cd63PIWlgFR4V_lcc-vBUWBWHQingQpHDHKssXw-NilSc8uHyFgOdtTHaV9PuUltTHUipAg"
+            "kid": "wpi6GBDg94Cl14LzAiK-vY-bHZiC_q6qXkIx6vrjk9k",
+            "pub": "UXayx7eWo0y8TI5PGJ1EoCZIlnP74ij3V8h2MEtu_bE",
+            "iat": 1795818930.642344,
+            "exp": 1795905330.642344,
+            "iss_kid": "2VvU9TCOZjNkzKGVAv4YZyYUp-ZXas19pFNmZ8fQYzs",
+            "sig": "9sWH2JGK4R_gwgYXRjJy9RvZKrK0b6EOzJqR1TlLJtQwud6S1Z6o5uMflus9J_66JbIkYO8_wZEQQuTeceYbBw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "5LkfWvgnBMcJ39hAkBNnATbyuUrVI0_rEA4rf5xgrIg",
-            "pub": "xKVKbGG9I_IM4RvvVipOY7nABPeJfWHc-NJ_xk1aKQE",
-            "iat": 1795765231.2074602,
-            "exp": 1795851631.2074602,
-            "iss_kid": "9jbDFYPioQ0RBJ917RhTb6f2bX4pMjd_rlFuXzF4h10",
-            "sig": "xdoxpqL13s-emmClTPonVGOPVfdkExyOTg2b9GaX9ZChduPzy7dpgflLRkZXiXB7l8fFNyKck2e4c6fUVyybCw"
+            "kid": "h-W7xsKizgpweSFZSeiuz0bMl4k6jsqaoIg9XJSsQTI",
+            "pub": "kxjgFx4n6LGB5p8KVTFMlQFMHx19DPf0pyrvb6TxuL4",
+            "iat": 1795818930.649285,
+            "exp": 1795905330.649285,
+            "iss_kid": "2VvU9TCOZjNkzKGVAv4YZyYUp-ZXas19pFNmZ8fQYzs",
+            "sig": "7ikMRmIljizm99lkhYSpDLyheQiJ7-It4vd8b9yZiizIcN-NPgXxmCtkjhBvhWfuq4xe8Me5fzkTxmbAl_QVDw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
-            "pub": "1Kh_ah1Q5I0f6I7sNJx34R4M0sc6lVLIQ7kyO5o3oSE",
-            "iat": 1795765231.213423,
-            "exp": 1795851631.213423,
-            "iss_kid": "VebrHY5GrNjQVqUGK0ZfalneqB84fGzY8NBZsxVOUbM",
-            "sig": "M0LrFn_cv_4ukLVgacmkkUTHQy1nDSPLHmq1ySqeykKLAtLB3Ir3v5zjY6iNVMCUfUQvVIKDFQgoTwTvquNUAg"
+            "kid": "f-wedOcnKaFf_OXQkf65pgaFVsbiUXEPY5QtVDM67Ew",
+            "pub": "wvC_4DZQY6QSHcbUUifYkNLM7ClEN7rSUhB0f4LxQhI",
+            "iat": 1795818930.656372,
+            "exp": 1795905330.656372,
+            "iss_kid": "mqbY0smiqaQsLaeMEMmkJWJyx1QICIYwFYYxu6CYKuM",
+            "sig": "OG_XKdHNQFY_YsGwkzuTOIX7SxiLPuyi4r0jRQT9SHfPx2w8gJ8T_Q_zBgc2qNdlbcnDXN-LuJwVnsVjkhOhAw"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "LkUAjxlJyp6ECe2uASwjxw",
+           "rid": "Sp0K-bakwvyRhf55h6qUaw",
            "iss": "alice@orga",
-           "kid": "LrSDrQvxwZXW7iHGmBfIajXTxBaUGd4bMji5FVAkEgI",
+           "kid": "wpi6GBDg94Cl14LzAiK-vY-bHZiC_q6qXkIx6vrjk9k",
            "aud": "assistant@orga",
-           "iat": 1795765234.823296,
-           "exp": 1795765534.823296,
+           "iat": 1795818934.257728,
+           "exp": 1795819234.257728,
            "content": {
             "messagetype": null,
             "parts": [
@@ -2316,54 +2316,54 @@
              }
             ]
            },
-           "sig": "6vwGplClLcOtv-seu7cblvAQx1j3GiQCQdclJzCAPxBmyEkDl0rwWT-g_Wyfo_p5NdNVZGqMt1twgB09Vg83DQ"
+           "sig": "KIYY1vc6Fyb4dOwrLKy_mcsrV3X-G4cCQJ4d1KsjcaJ3Ww-5W-Ls30gVPlu2Jh8mF-FiTGZrguoxs9NlxT71Cg"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "LkUAjxlJyp6ECe2uASwjxw",
+            "rid": "Sp0K-bakwvyRhf55h6qUaw",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "5LkfWvgnBMcJ39hAkBNnATbyuUrVI0_rEA4rf5xgrIg",
+            "kid": "h-W7xsKizgpweSFZSeiuz0bMl4k6jsqaoIg9XJSsQTI",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "_2uF3L4Yz93ls90FYxxfgh5vhu5zuUWmU7M4YDU6gKs",
-            "iat": 1795765234.935956,
-            "sig": "9g-flIhjt2uzCgAMaAOlIjTPRw8GFYCUHdi-t3L4dpKhmuw632cRxj-26_Uqvt5EUlrUvZ3UTIvLhVcHPw0DAQ"
+            "prev": "-FirwVTdLa_mo1kVMR1cRtqzkBRq47dvFO1H_b-Srh0",
+            "iat": 1795818934.3661819,
+            "sig": "j2gPMeTyjSTZnz0JK_7hp5z28YZydjHXMSDWlAs-Ss7aCgzOaCXU_WegLONajpMpFDCkDsoYlGjf47dqBWPxBg"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "LkUAjxlJyp6ECe2uASwjxw",
+            "rid": "Sp0K-bakwvyRhf55h6qUaw",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+            "kid": "f-wedOcnKaFf_OXQkf65pgaFVsbiUXEPY5QtVDM67Ew",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "QMDWhfjzMq276qTA-bGGcZM-JGJYOd7haTBPVrdZKvY",
-            "iat": 1795765235.021191,
-            "sig": "cujsATIRfTQvkbUnlBIDg60JEPJvIcMYunSqgibPUPog6lmZuF5KJG8GYVsdRJsSkVSCrHqNIeQvivdmJ2lnAg"
+            "prev": "L0-MJeXqzugN5Zq7rLGYcS8alQSG0hx9SwjD6gKNPps",
+            "iat": 1795818934.432447,
+            "sig": "2t5EHbPg17rIJOcbXbFz9tj-c_s_koOEOtE5BfyUCyL1KJESkwG6oradvd0V1hrHcg5PhTfCmmqWS79E1JroBw"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "9_pF5RqY9pSZ2ns80On7z1pXiIhupOIlbQ_dG8f-fPw",
+           "kid": "f-wedOcnKaFf_OXQkf65pgaFVsbiUXEPY5QtVDM67Ew",
            "aud": "service@orgb",
-           "jti": "c7urB6XenCBmTM4CnPptuw",
-           "iat": 1795765235.021191,
-           "wire_hash": "538vZtd5KaUZ2EEU_sBUhV1SAgKHsoVCGKPIpSiiOZA",
-           "env_hash": "qyhFeQERYfDdbpuhnvReeRLgwktAigQl5rCAMn654Ic",
+           "jti": "T5f7fP-1Kx3YNpgF4YtCcQ",
+           "iat": 1795818934.432447,
+           "wire_hash": "cav5HJxm_Op-ZoIxck9s8LTtdInq6ORa14as3AhUuZs",
+           "env_hash": "6McpWQPg1eP24Enw_2Cc-rKzQOjp3ivF9qZARQBISik",
            "reply_to": null,
-           "sig": "huE-uQ8AN_Nib0teB_bP61oHwUtnzRGEObNC61VZC9-rkcKwWgshKtn7tIFZnSoCndRbASiV53xrJOFXXv4ODw"
+           "sig": "nyEV0Il-d8Z0UkVHXdfd_8t2lDbLqj_RwRICrB8cK0kAEKj44fGP4fIeqEMgBDgqL1ij_feuJqnM3d6Bn9EbDw"
           }
          },
          "label": "nlip-trail"
@@ -2372,28 +2372,28 @@
       }
      },
      {
-      "at": 1795765235.2063382,
+      "at": 1795818934.5671418,
       "event": "next_refused",
       "body": null,
       "status": 403,
       "detail": "{\"detail\":\"trail blocked ingress: message_altered\"}"
      },
      {
-      "at": 1795765235.2165499,
+      "at": 1795818934.572844,
       "event": "returned",
       "body": {
-       "detail": "Client error '403 Forbidden' for url 'https://127.0.0.1:59760/nlip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+       "detail": "Client error '403 Forbidden' for url 'https://127.0.0.1:56452/nlip'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
       },
       "status": 400
      }
     ]
    },
-   "seconds": 1.2273390293121338,
+   "seconds": 1.2390577793121338,
    "party_log_excerpt": [],
    "trust": {
     "anchors": {
-     "orga": "_0ZdwlWZBX3n6s_mGW3dirynIurRiD7wH-LypyfPANM",
-     "orgb": "GY1gPQcwgxXNXc3QsR9BCzKjE5PhT3j2xe49UiIZ2z8"
+     "orga": "F7ILer0SGdE9xMw9GawUZQkItBe2ZVwHtiM0OuZgofI",
+     "orgb": "hTmLqoIaIWdGvhcYW-UICm9FCUOtDk3AeQlGuDxDLuI"
     },
     "revoked": []
    },
@@ -2419,7 +2419,7 @@
     "you_said": "Order 2 boxes of A4 paper for the Tokyo office.",
     "reply": "Done (1): ORDER DESK: On behalf of a user at OrgA: Order 2 boxes of A4 paper for the Tokyo office.",
     "verified": {
-     "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+     "rid": "n9I61K30XwL9jVKLN8Dv-g",
      "service": "service@orgb",
      "path": [
       "alice@orga",
@@ -2462,13 +2462,13 @@
       "assistant@orga",
       "gobetween@orgb"
      ],
-     "at": 1795765239.916961
+     "at": 1795818939.3875608
     }
    ],
    "relays": {
     "service": [
      {
-      "at": 1795765239.845869,
+      "at": 1795818939.305032,
       "event": "received",
       "body": {
        "format": "text",
@@ -2478,7 +2478,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "D-W-WZoRFK-8UfyGVjt1_Gtn0Xjaq8T5"
+         "content": "R-Eslhe_L7CtBbBcaxNeDRrZUUDtFMHa"
         },
         {
          "format": "structured",
@@ -2491,47 +2491,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
-            "pub": "hLJBd5Xgbm_T5jaEFsbBIAY0eNZzCpe8tw-rI-2O7GE",
-            "iat": 1795765236.076541,
-            "exp": 1795851636.076541,
-            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
-            "sig": "etuO8tISb4ZKl8FVEJqhH8jzKWV2hCqgpfE8P59qKeK_FXFg1OjPTXo4je6zCJfJl3MMM9G7lG0paUXnr5YLBw"
+            "kid": "ohy0r6pQkuDCFMUUtgpv4SCR47YuLGHHnYEu8VhMChg",
+            "pub": "4kht4SZzMyaPpFxBcI-cI3F3IvNQOoVHQtSFnhVeW-M",
+            "iat": 1795818935.370155,
+            "exp": 1795905335.370155,
+            "iss_kid": "522EI0VmSiuXIHixJ9tbuWFSKraVzi31rktkNx6g5ac",
+            "sig": "AUixCP-jdpz5uBg74Znz1yFmks4oVnqDi2Ds4V_vhAl05qfd5j_9v8qq5v-En4txXw9BOu462BMGV_ubLS0OBg"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
-            "pub": "P1fk9QZJaXWgMZTg24AkvFICl9w8s62kEhVwwt8WzIc",
-            "iat": 1795765236.083742,
-            "exp": 1795851636.083742,
-            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
-            "sig": "SA2ot7RMQoVu3sY9L9vXt3ajeEs-WNWEG_97_QaAIRgJk6Q2XjcNFl5ZucbJMosRdsaimulPsZutkxEfDvWmCQ"
+            "kid": "On7K_SfTMQgRarps09Q_f5Exbm9QMscNc1YmFVqBtek",
+            "pub": "AaJMjcolEUyjjEoEfB4iRC1h1lDHEUs5Xf7uVQFP1yg",
+            "iat": 1795818935.375217,
+            "exp": 1795905335.375217,
+            "iss_kid": "522EI0VmSiuXIHixJ9tbuWFSKraVzi31rktkNx6g5ac",
+            "sig": "4anp8NyE8EHoAA7fdeL0E_oouxQvzdZcbVlAnf6AEq7cSvtJxDzYT2chw8FnVRDfvRnTxtR03hcPiB8VNLW6Aw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
-            "pub": "bEXFUr2riG1qp42ugPs7mDHRA26_KtZSG5zzMjCdoC0",
-            "iat": 1795765236.090011,
-            "exp": 1795851636.090011,
-            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
-            "sig": "HL1kmggTtUjV22gOk0W38VfMrfCAW155R7JhtkGAtN73WlT4M98lpP3MxBOVSCAStc3DrdD0OAfuOb-MLn0qDw"
+            "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
+            "pub": "znfcgPnfxCIbxbwtEyPtadpmSueKszd6XBqOfH3DZ38",
+            "iat": 1795818935.379432,
+            "exp": 1795905335.379432,
+            "iss_kid": "0brcgB7ndRnZejcD27e7bNC8Hkm74Wosx-UtrFFKIwE",
+            "sig": "XAQXzM35WluYHrQZtYLFcnZREvMBlegEiZS2ZCGHHaLLmUsdR0YApsiUb_fUIksExVwHZqoJuH5aeJzdveLFBA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "rid": "n9I61K30XwL9jVKLN8Dv-g",
            "iss": "alice@orga",
-           "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+           "kid": "ohy0r6pQkuDCFMUUtgpv4SCR47YuLGHHnYEu8VhMChg",
            "aud": "assistant@orga",
-           "iat": 1795765239.528268,
-           "exp": 1795765539.528268,
+           "iat": 1795818939.048226,
+           "exp": 1795819239.048226,
            "content": {
             "messagetype": null,
             "parts": [
@@ -2543,54 +2543,54 @@
              }
             ]
            },
-           "sig": "Ktcjby9nJyrRVRgj8CcbRc_gFUM5OmFt-jbhpVmlbJstNZUWVtJY-PwJYewMkVD3zmWXmUbaBnw6NLrdp6FsCw"
+           "sig": "Yk0vuljDRZ-HyeMJUCe80-iwv7YFZMjxZnPH5wryqgGFqSFcjw1J8IX05pbly3QjfA2Qol6ZiZ0eJS8GuUORAQ"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "rid": "n9I61K30XwL9jVKLN8Dv-g",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "kid": "On7K_SfTMQgRarps09Q_f5Exbm9QMscNc1YmFVqBtek",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
-            "iat": 1795765239.654368,
-            "sig": "90FWfBj-Jz9WZZtfDdssL6CJxgBRgQyvL8tSTmVyK8fzJfjqTtsrTyyj_M9JV7BhNAE3OaxJZu9ytGwSVLF8Bg"
+            "prev": "8KI_bzodAMZU9POIgxOMpH1f9NJeAXB2KIkrJoJeQ_I",
+            "iat": 1795818939.157365,
+            "sig": "QHoTUi6p4W_0hpXXQasTvWHD2D4BvWgX0qjzvfqOCAO2DJP1xoG3MG9B-g2W0fxlBN8zVbFFC0qlZSCK3KtnBQ"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "rid": "n9I61K30XwL9jVKLN8Dv-g",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "9LXLLR_QrvGi9DxI2FAMFWLGT9hNcU8gfR5pR82jl1Y",
-            "iat": 1795765239.736053,
-            "sig": "x0OTu7x3Md8fOBwygus96SZhKgtREFPtsHj0IfdhSQirLBnXeW1p35krCHTELzhRaRR1UU3Dtm-tHxL79AZrCg"
+            "prev": "pmT7gRxPH9aOn0wKtF8tn-UmQhuZEfAi_XOUBzN2xmA",
+            "iat": 1795818939.235575,
+            "sig": "8A5uOZMkv6SQ1L-2O1hFw5t0Awq6wXyKxeVEKbkru4R2_oYSlojLrch-3R2JP3yhJIZSn2zWJoGZtqrAftGLBA"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+           "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
            "aud": "service@orgb",
-           "jti": "JsUFOK85NYBpHzNevG90Nw",
-           "iat": 1795765239.736053,
-           "wire_hash": "Z8hPvbVSa6fIPHaq-BzduRnSUKRrIi9BcWlnKpNc_E8",
-           "env_hash": "5SLbNF0kTnF8IPrDOku3immIRw8lY1PJxfC7tANXDxQ",
+           "jti": "glMubY-reirQaKfjzjztgA",
+           "iat": 1795818939.235575,
+           "wire_hash": "lFL3dwXHUnRI2DcONx-eIP7F2vn7gb5D0_yIKndPHyU",
+           "env_hash": "jyEXpa8GYeut-I_Dl1KX9sBkxkx9qAqcXLNABIeXGpA",
            "reply_to": null,
-           "sig": "59vTQjuLdMg2HpwKVrZJDzzn3FykCh7vKJr81bcYvBqgDHCyJ5ED7Ah-1x1KzPREMTlSvaUlhJ0UfgQpGTrjBA"
+           "sig": "_h03fLlc6R4tZjvgztAzipMFtxSDbvsUjWqWaFND9efU7SeYxYxNTCSoRQmTuNo0uLckGudg5e4qI2NFLIcWBA"
           }
          },
          "label": "nlip-trail"
@@ -2599,7 +2599,7 @@
       }
      },
      {
-      "at": 1795765239.84999,
+      "at": 1795818939.308583,
       "event": "sent",
       "body": {
        "format": "text",
@@ -2609,7 +2609,7 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "D-W-WZoRFK-8UfyGVjt1_Gtn0Xjaq8T5"
+         "content": "R-Eslhe_L7CtBbBcaxNeDRrZUUDtFMHa"
         },
         {
          "format": "structured",
@@ -2622,47 +2622,47 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
-            "pub": "hLJBd5Xgbm_T5jaEFsbBIAY0eNZzCpe8tw-rI-2O7GE",
-            "iat": 1795765236.076541,
-            "exp": 1795851636.076541,
-            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
-            "sig": "etuO8tISb4ZKl8FVEJqhH8jzKWV2hCqgpfE8P59qKeK_FXFg1OjPTXo4je6zCJfJl3MMM9G7lG0paUXnr5YLBw"
+            "kid": "ohy0r6pQkuDCFMUUtgpv4SCR47YuLGHHnYEu8VhMChg",
+            "pub": "4kht4SZzMyaPpFxBcI-cI3F3IvNQOoVHQtSFnhVeW-M",
+            "iat": 1795818935.370155,
+            "exp": 1795905335.370155,
+            "iss_kid": "522EI0VmSiuXIHixJ9tbuWFSKraVzi31rktkNx6g5ac",
+            "sig": "AUixCP-jdpz5uBg74Znz1yFmks4oVnqDi2Ds4V_vhAl05qfd5j_9v8qq5v-En4txXw9BOu462BMGV_ubLS0OBg"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
-            "pub": "P1fk9QZJaXWgMZTg24AkvFICl9w8s62kEhVwwt8WzIc",
-            "iat": 1795765236.083742,
-            "exp": 1795851636.083742,
-            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
-            "sig": "SA2ot7RMQoVu3sY9L9vXt3ajeEs-WNWEG_97_QaAIRgJk6Q2XjcNFl5ZucbJMosRdsaimulPsZutkxEfDvWmCQ"
+            "kid": "On7K_SfTMQgRarps09Q_f5Exbm9QMscNc1YmFVqBtek",
+            "pub": "AaJMjcolEUyjjEoEfB4iRC1h1lDHEUs5Xf7uVQFP1yg",
+            "iat": 1795818935.375217,
+            "exp": 1795905335.375217,
+            "iss_kid": "522EI0VmSiuXIHixJ9tbuWFSKraVzi31rktkNx6g5ac",
+            "sig": "4anp8NyE8EHoAA7fdeL0E_oouxQvzdZcbVlAnf6AEq7cSvtJxDzYT2chw8FnVRDfvRnTxtR03hcPiB8VNLW6Aw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
-            "pub": "bEXFUr2riG1qp42ugPs7mDHRA26_KtZSG5zzMjCdoC0",
-            "iat": 1795765236.090011,
-            "exp": 1795851636.090011,
-            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
-            "sig": "HL1kmggTtUjV22gOk0W38VfMrfCAW155R7JhtkGAtN73WlT4M98lpP3MxBOVSCAStc3DrdD0OAfuOb-MLn0qDw"
+            "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
+            "pub": "znfcgPnfxCIbxbwtEyPtadpmSueKszd6XBqOfH3DZ38",
+            "iat": 1795818935.379432,
+            "exp": 1795905335.379432,
+            "iss_kid": "0brcgB7ndRnZejcD27e7bNC8Hkm74Wosx-UtrFFKIwE",
+            "sig": "XAQXzM35WluYHrQZtYLFcnZREvMBlegEiZS2ZCGHHaLLmUsdR0YApsiUb_fUIksExVwHZqoJuH5aeJzdveLFBA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "rid": "n9I61K30XwL9jVKLN8Dv-g",
            "iss": "alice@orga",
-           "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+           "kid": "ohy0r6pQkuDCFMUUtgpv4SCR47YuLGHHnYEu8VhMChg",
            "aud": "assistant@orga",
-           "iat": 1795765239.528268,
-           "exp": 1795765539.528268,
+           "iat": 1795818939.048226,
+           "exp": 1795819239.048226,
            "content": {
             "messagetype": null,
             "parts": [
@@ -2674,54 +2674,54 @@
              }
             ]
            },
-           "sig": "Ktcjby9nJyrRVRgj8CcbRc_gFUM5OmFt-jbhpVmlbJstNZUWVtJY-PwJYewMkVD3zmWXmUbaBnw6NLrdp6FsCw"
+           "sig": "Yk0vuljDRZ-HyeMJUCe80-iwv7YFZMjxZnPH5wryqgGFqSFcjw1J8IX05pbly3QjfA2Qol6ZiZ0eJS8GuUORAQ"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "rid": "n9I61K30XwL9jVKLN8Dv-g",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "kid": "On7K_SfTMQgRarps09Q_f5Exbm9QMscNc1YmFVqBtek",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
-            "iat": 1795765239.654368,
-            "sig": "90FWfBj-Jz9WZZtfDdssL6CJxgBRgQyvL8tSTmVyK8fzJfjqTtsrTyyj_M9JV7BhNAE3OaxJZu9ytGwSVLF8Bg"
+            "prev": "8KI_bzodAMZU9POIgxOMpH1f9NJeAXB2KIkrJoJeQ_I",
+            "iat": 1795818939.157365,
+            "sig": "QHoTUi6p4W_0hpXXQasTvWHD2D4BvWgX0qjzvfqOCAO2DJP1xoG3MG9B-g2W0fxlBN8zVbFFC0qlZSCK3KtnBQ"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "rid": "n9I61K30XwL9jVKLN8Dv-g",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "9LXLLR_QrvGi9DxI2FAMFWLGT9hNcU8gfR5pR82jl1Y",
-            "iat": 1795765239.736053,
-            "sig": "x0OTu7x3Md8fOBwygus96SZhKgtREFPtsHj0IfdhSQirLBnXeW1p35krCHTELzhRaRR1UU3Dtm-tHxL79AZrCg"
+            "prev": "pmT7gRxPH9aOn0wKtF8tn-UmQhuZEfAi_XOUBzN2xmA",
+            "iat": 1795818939.235575,
+            "sig": "8A5uOZMkv6SQ1L-2O1hFw5t0Awq6wXyKxeVEKbkru4R2_oYSlojLrch-3R2JP3yhJIZSn2zWJoGZtqrAftGLBA"
            }
           ],
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "gobetween@orgb",
-           "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+           "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
            "aud": "service@orgb",
-           "jti": "JsUFOK85NYBpHzNevG90Nw",
-           "iat": 1795765239.736053,
-           "wire_hash": "Z8hPvbVSa6fIPHaq-BzduRnSUKRrIi9BcWlnKpNc_E8",
-           "env_hash": "5SLbNF0kTnF8IPrDOku3immIRw8lY1PJxfC7tANXDxQ",
+           "jti": "glMubY-reirQaKfjzjztgA",
+           "iat": 1795818939.235575,
+           "wire_hash": "lFL3dwXHUnRI2DcONx-eIP7F2vn7gb5D0_yIKndPHyU",
+           "env_hash": "jyEXpa8GYeut-I_Dl1KX9sBkxkx9qAqcXLNABIeXGpA",
            "reply_to": null,
-           "sig": "59vTQjuLdMg2HpwKVrZJDzzn3FykCh7vKJr81bcYvBqgDHCyJ5ED7Ah-1x1KzPREMTlSvaUlhJ0UfgQpGTrjBA"
+           "sig": "_h03fLlc6R4tZjvgztAzipMFtxSDbvsUjWqWaFND9efU7SeYxYxNTCSoRQmTuNo0uLckGudg5e4qI2NFLIcWBA"
           }
          },
          "label": "nlip-trail"
@@ -2730,7 +2730,7 @@
       }
      },
      {
-      "at": 1795765239.931697,
+      "at": 1795818939.397342,
       "event": "reply_received",
       "body": {
        "format": "text",
@@ -2740,12 +2740,12 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "D-W-WZoRFK-8UfyGVjt1_Gtn0Xjaq8T5"
+         "content": "R-Eslhe_L7CtBbBcaxNeDRrZUUDtFMHa"
         },
         {
          "format": "token",
          "subformat": "conversation_service",
-         "content": "I4Cd-jvMcS_KMtcytbvK-R_Xdm-mEeVf"
+         "content": "D_QxxXNyWF9GRRKmpc_Q6V1Ngt_mApJd"
         },
         {
          "format": "structured",
@@ -2758,59 +2758,59 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
-            "pub": "hLJBd5Xgbm_T5jaEFsbBIAY0eNZzCpe8tw-rI-2O7GE",
-            "iat": 1795765236.076541,
-            "exp": 1795851636.076541,
-            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
-            "sig": "etuO8tISb4ZKl8FVEJqhH8jzKWV2hCqgpfE8P59qKeK_FXFg1OjPTXo4je6zCJfJl3MMM9G7lG0paUXnr5YLBw"
+            "kid": "ohy0r6pQkuDCFMUUtgpv4SCR47YuLGHHnYEu8VhMChg",
+            "pub": "4kht4SZzMyaPpFxBcI-cI3F3IvNQOoVHQtSFnhVeW-M",
+            "iat": 1795818935.370155,
+            "exp": 1795905335.370155,
+            "iss_kid": "522EI0VmSiuXIHixJ9tbuWFSKraVzi31rktkNx6g5ac",
+            "sig": "AUixCP-jdpz5uBg74Znz1yFmks4oVnqDi2Ds4V_vhAl05qfd5j_9v8qq5v-En4txXw9BOu462BMGV_ubLS0OBg"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
-            "pub": "P1fk9QZJaXWgMZTg24AkvFICl9w8s62kEhVwwt8WzIc",
-            "iat": 1795765236.083742,
-            "exp": 1795851636.083742,
-            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
-            "sig": "SA2ot7RMQoVu3sY9L9vXt3ajeEs-WNWEG_97_QaAIRgJk6Q2XjcNFl5ZucbJMosRdsaimulPsZutkxEfDvWmCQ"
+            "kid": "On7K_SfTMQgRarps09Q_f5Exbm9QMscNc1YmFVqBtek",
+            "pub": "AaJMjcolEUyjjEoEfB4iRC1h1lDHEUs5Xf7uVQFP1yg",
+            "iat": 1795818935.375217,
+            "exp": 1795905335.375217,
+            "iss_kid": "522EI0VmSiuXIHixJ9tbuWFSKraVzi31rktkNx6g5ac",
+            "sig": "4anp8NyE8EHoAA7fdeL0E_oouxQvzdZcbVlAnf6AEq7cSvtJxDzYT2chw8FnVRDfvRnTxtR03hcPiB8VNLW6Aw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
-            "pub": "bEXFUr2riG1qp42ugPs7mDHRA26_KtZSG5zzMjCdoC0",
-            "iat": 1795765236.090011,
-            "exp": 1795851636.090011,
-            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
-            "sig": "HL1kmggTtUjV22gOk0W38VfMrfCAW155R7JhtkGAtN73WlT4M98lpP3MxBOVSCAStc3DrdD0OAfuOb-MLn0qDw"
+            "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
+            "pub": "znfcgPnfxCIbxbwtEyPtadpmSueKszd6XBqOfH3DZ38",
+            "iat": 1795818935.379432,
+            "exp": 1795905335.379432,
+            "iss_kid": "0brcgB7ndRnZejcD27e7bNC8Hkm74Wosx-UtrFFKIwE",
+            "sig": "XAQXzM35WluYHrQZtYLFcnZREvMBlegEiZS2ZCGHHaLLmUsdR0YApsiUb_fUIksExVwHZqoJuH5aeJzdveLFBA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "service@orgb",
             "org": "orgb",
-            "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
-            "pub": "NF1f1757C-e6_ehTaSVPZyO6VHDGa40Mqmc9oBx_MzY",
-            "iat": 1795765236.096119,
-            "exp": 1795851636.096119,
-            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
-            "sig": "5nLIIWDg-m8d1KtXQia276MeMzargiELZlsLwyi9anZYNol1wNnWxCpSQjs31sb9busLhiM4FGPGM5k_VWpkDA"
+            "kid": "6lq03VFjFh2DYcYs20TbhNZM3nkyx8uFZhs9dZL01nE",
+            "pub": "yHRSVlhkaOvOA0PdNhz9AKq5V9BY74o_BCGZr7v1Qzg",
+            "iat": 1795818935.385661,
+            "exp": 1795905335.385661,
+            "iss_kid": "0brcgB7ndRnZejcD27e7bNC8Hkm74Wosx-UtrFFKIwE",
+            "sig": "5AKWMJtExcu6FpMaaM7lHp89ZJ3Py3UpGRIpDzo-KFj6hTiOFq8bODidfylbT_2b4hk7hsR9iL19DiJGYhwOBA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "rid": "n9I61K30XwL9jVKLN8Dv-g",
            "iss": "alice@orga",
-           "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+           "kid": "ohy0r6pQkuDCFMUUtgpv4SCR47YuLGHHnYEu8VhMChg",
            "aud": "assistant@orga",
-           "iat": 1795765239.528268,
-           "exp": 1795765539.528268,
+           "iat": 1795818939.048226,
+           "exp": 1795819239.048226,
            "content": {
             "messagetype": null,
             "parts": [
@@ -2822,50 +2822,50 @@
              }
             ]
            },
-           "sig": "Ktcjby9nJyrRVRgj8CcbRc_gFUM5OmFt-jbhpVmlbJstNZUWVtJY-PwJYewMkVD3zmWXmUbaBnw6NLrdp6FsCw"
+           "sig": "Yk0vuljDRZ-HyeMJUCe80-iwv7YFZMjxZnPH5wryqgGFqSFcjw1J8IX05pbly3QjfA2Qol6ZiZ0eJS8GuUORAQ"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "rid": "n9I61K30XwL9jVKLN8Dv-g",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "kid": "On7K_SfTMQgRarps09Q_f5Exbm9QMscNc1YmFVqBtek",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
-            "iat": 1795765239.654368,
-            "sig": "90FWfBj-Jz9WZZtfDdssL6CJxgBRgQyvL8tSTmVyK8fzJfjqTtsrTyyj_M9JV7BhNAE3OaxJZu9ytGwSVLF8Bg"
+            "prev": "8KI_bzodAMZU9POIgxOMpH1f9NJeAXB2KIkrJoJeQ_I",
+            "iat": 1795818939.157365,
+            "sig": "QHoTUi6p4W_0hpXXQasTvWHD2D4BvWgX0qjzvfqOCAO2DJP1xoG3MG9B-g2W0fxlBN8zVbFFC0qlZSCK3KtnBQ"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "rid": "n9I61K30XwL9jVKLN8Dv-g",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "9LXLLR_QrvGi9DxI2FAMFWLGT9hNcU8gfR5pR82jl1Y",
-            "iat": 1795765239.736053,
-            "sig": "x0OTu7x3Md8fOBwygus96SZhKgtREFPtsHj0IfdhSQirLBnXeW1p35krCHTELzhRaRR1UU3Dtm-tHxL79AZrCg"
+            "prev": "pmT7gRxPH9aOn0wKtF8tn-UmQhuZEfAi_XOUBzN2xmA",
+            "iat": 1795818939.235575,
+            "sig": "8A5uOZMkv6SQ1L-2O1hFw5t0Awq6wXyKxeVEKbkru4R2_oYSlojLrch-3R2JP3yhJIZSn2zWJoGZtqrAftGLBA"
            }
           ],
           "receipt": {
            "v": 1,
            "typ": "receipt",
-           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "rid": "n9I61K30XwL9jVKLN8Dv-g",
            "service": "service@orgb",
-           "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
-           "origin_hash": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
-           "trail_hash": "N115YWnnLkPmiTuaurnTkIQVcne7SX7F0YVbzCJ3ZzY",
+           "kid": "6lq03VFjFh2DYcYs20TbhNZM3nkyx8uFZhs9dZL01nE",
+           "origin_hash": "8KI_bzodAMZU9POIgxOMpH1f9NJeAXB2KIkrJoJeQ_I",
+           "trail_hash": "J_yDwpGm7uU4laTHgSWtV90EUBQJU9bUmASLtKPqF8w",
            "n_notes": 2,
            "acted": {
             "messagetype": null,
@@ -2879,21 +2879,21 @@
             ]
            },
            "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
-           "iat": 1795765239.917145,
-           "sig": "OVUjfAg6F6eknmmZODGYMQGHZKKH0oQQRihXQGWpiOmy0dcTAbFXKXBBi1Z4VEjp93jU9ZUwQ9VJM9laMmEJAw"
+           "iat": 1795818939.3878431,
+           "sig": "0Jh3ZVTPvmXPU1P4ziZ69rS61mcENG6nmiw76VynhjzpJUEkD7RT25htqsORc13zwRTzub9_5ynODbXHFvyjBw"
           },
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "service@orgb",
-           "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
+           "kid": "6lq03VFjFh2DYcYs20TbhNZM3nkyx8uFZhs9dZL01nE",
            "aud": "gobetween@orgb",
-           "jti": "PBGhO40zG9_IqaaYsZMEwg",
-           "iat": 1795765239.917145,
-           "wire_hash": "8j8kJLF1SFMhD-8s52MAEo8xRafPYDr_GBENvUgkMp8",
-           "env_hash": "22uqdBGOLSF_ut9yaheFqlpGZthhikjp0RSDTn-U5n4",
-           "reply_to": "JsUFOK85NYBpHzNevG90Nw",
-           "sig": "wK_C2dTirUFlYWDFKwFuQdqh8kr7PMuLNz807eVHgcioUqhoYib4WOnKWSW9adaayzUmGCM8MH6eLyu3qUjUBg"
+           "jti": "Zi4KLgyHL7fJpOxejjw1rg",
+           "iat": 1795818939.3878431,
+           "wire_hash": "aIDqB7SlguH-pEO0MirYf0lF9u3dz40_8UmqkmCUvUU",
+           "env_hash": "yYBKpQiPtxbkv_uAVxwtV6W2anwvxs_WbyIDQLm6iyk",
+           "reply_to": "glMubY-reirQaKfjzjztgA",
+           "sig": "z9e5bOI0A3aWqggDzmCtPt69it1gCT99L_Ha1_BshvtSJmWAYCRa_IACHtpGXpwa8gHgM_Cgigzptvt_gCcABA"
           }
          },
          "label": "nlip-trail"
@@ -2902,14 +2902,14 @@
       }
      },
      {
-      "at": 1795765239.945857,
+      "at": 1795818939.40798,
       "event": "second_refused",
       "body": null,
       "status": 403,
       "detail": "{\"detail\":\"trail blocked ingress: replayed: message already received\"}"
      },
      {
-      "at": 1795765239.953206,
+      "at": 1795818939.412457,
       "event": "returned",
       "body": {
        "messagetype": null,
@@ -2921,13 +2921,13 @@
         {
          "format": "token",
          "subformat": "conversation_gobetween",
-         "content": "D-W-WZoRFK-8UfyGVjt1_Gtn0Xjaq8T5",
+         "content": "R-Eslhe_L7CtBbBcaxNeDRrZUUDtFMHa",
          "label": null
         },
         {
          "format": "token",
          "subformat": "conversation_service",
-         "content": "I4Cd-jvMcS_KMtcytbvK-R_Xdm-mEeVf",
+         "content": "D_QxxXNyWF9GRRKmpc_Q6V1Ngt_mApJd",
          "label": null
         },
         {
@@ -2941,59 +2941,59 @@
             "typ": "cred",
             "sub": "alice@orga",
             "org": "orga",
-            "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
-            "pub": "hLJBd5Xgbm_T5jaEFsbBIAY0eNZzCpe8tw-rI-2O7GE",
-            "iat": 1795765236.076541,
-            "exp": 1795851636.076541,
-            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
-            "sig": "etuO8tISb4ZKl8FVEJqhH8jzKWV2hCqgpfE8P59qKeK_FXFg1OjPTXo4je6zCJfJl3MMM9G7lG0paUXnr5YLBw"
+            "kid": "ohy0r6pQkuDCFMUUtgpv4SCR47YuLGHHnYEu8VhMChg",
+            "pub": "4kht4SZzMyaPpFxBcI-cI3F3IvNQOoVHQtSFnhVeW-M",
+            "iat": 1795818935.370155,
+            "exp": 1795905335.370155,
+            "iss_kid": "522EI0VmSiuXIHixJ9tbuWFSKraVzi31rktkNx6g5ac",
+            "sig": "AUixCP-jdpz5uBg74Znz1yFmks4oVnqDi2Ds4V_vhAl05qfd5j_9v8qq5v-En4txXw9BOu462BMGV_ubLS0OBg"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "assistant@orga",
             "org": "orga",
-            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
-            "pub": "P1fk9QZJaXWgMZTg24AkvFICl9w8s62kEhVwwt8WzIc",
-            "iat": 1795765236.083742,
-            "exp": 1795851636.083742,
-            "iss_kid": "Jwn1g7lvflTWr1hk6ZNmI5Nwfhr27Df4t-yfT8GyMKQ",
-            "sig": "SA2ot7RMQoVu3sY9L9vXt3ajeEs-WNWEG_97_QaAIRgJk6Q2XjcNFl5ZucbJMosRdsaimulPsZutkxEfDvWmCQ"
+            "kid": "On7K_SfTMQgRarps09Q_f5Exbm9QMscNc1YmFVqBtek",
+            "pub": "AaJMjcolEUyjjEoEfB4iRC1h1lDHEUs5Xf7uVQFP1yg",
+            "iat": 1795818935.375217,
+            "exp": 1795905335.375217,
+            "iss_kid": "522EI0VmSiuXIHixJ9tbuWFSKraVzi31rktkNx6g5ac",
+            "sig": "4anp8NyE8EHoAA7fdeL0E_oouxQvzdZcbVlAnf6AEq7cSvtJxDzYT2chw8FnVRDfvRnTxtR03hcPiB8VNLW6Aw"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "gobetween@orgb",
             "org": "orgb",
-            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
-            "pub": "bEXFUr2riG1qp42ugPs7mDHRA26_KtZSG5zzMjCdoC0",
-            "iat": 1795765236.090011,
-            "exp": 1795851636.090011,
-            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
-            "sig": "HL1kmggTtUjV22gOk0W38VfMrfCAW155R7JhtkGAtN73WlT4M98lpP3MxBOVSCAStc3DrdD0OAfuOb-MLn0qDw"
+            "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
+            "pub": "znfcgPnfxCIbxbwtEyPtadpmSueKszd6XBqOfH3DZ38",
+            "iat": 1795818935.379432,
+            "exp": 1795905335.379432,
+            "iss_kid": "0brcgB7ndRnZejcD27e7bNC8Hkm74Wosx-UtrFFKIwE",
+            "sig": "XAQXzM35WluYHrQZtYLFcnZREvMBlegEiZS2ZCGHHaLLmUsdR0YApsiUb_fUIksExVwHZqoJuH5aeJzdveLFBA"
            },
            {
             "v": 1,
             "typ": "cred",
             "sub": "service@orgb",
             "org": "orgb",
-            "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
-            "pub": "NF1f1757C-e6_ehTaSVPZyO6VHDGa40Mqmc9oBx_MzY",
-            "iat": 1795765236.096119,
-            "exp": 1795851636.096119,
-            "iss_kid": "cFu93Z7s5QCiY0_CQaG4VgNMX3l9GB232dWikzM1K80",
-            "sig": "5nLIIWDg-m8d1KtXQia276MeMzargiELZlsLwyi9anZYNol1wNnWxCpSQjs31sb9busLhiM4FGPGM5k_VWpkDA"
+            "kid": "6lq03VFjFh2DYcYs20TbhNZM3nkyx8uFZhs9dZL01nE",
+            "pub": "yHRSVlhkaOvOA0PdNhz9AKq5V9BY74o_BCGZr7v1Qzg",
+            "iat": 1795818935.385661,
+            "exp": 1795905335.385661,
+            "iss_kid": "0brcgB7ndRnZejcD27e7bNC8Hkm74Wosx-UtrFFKIwE",
+            "sig": "5AKWMJtExcu6FpMaaM7lHp89ZJ3Py3UpGRIpDzo-KFj6hTiOFq8bODidfylbT_2b4hk7hsR9iL19DiJGYhwOBA"
            }
           ],
           "origin": {
            "v": 1,
            "typ": "origin",
-           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "rid": "n9I61K30XwL9jVKLN8Dv-g",
            "iss": "alice@orga",
-           "kid": "SpKI7pT2oRc5TIAw9g39YNZ9VQxV9ROt9W6qTmU4gLM",
+           "kid": "ohy0r6pQkuDCFMUUtgpv4SCR47YuLGHHnYEu8VhMChg",
            "aud": "assistant@orga",
-           "iat": 1795765239.528268,
-           "exp": 1795765539.528268,
+           "iat": 1795818939.048226,
+           "exp": 1795819239.048226,
            "content": {
             "messagetype": null,
             "parts": [
@@ -3005,50 +3005,50 @@
              }
             ]
            },
-           "sig": "Ktcjby9nJyrRVRgj8CcbRc_gFUM5OmFt-jbhpVmlbJstNZUWVtJY-PwJYewMkVD3zmWXmUbaBnw6NLrdp6FsCw"
+           "sig": "Yk0vuljDRZ-HyeMJUCe80-iwv7YFZMjxZnPH5wryqgGFqSFcjw1J8IX05pbly3QjfA2Qol6ZiZ0eJS8GuUORAQ"
           },
           "notes": [
            {
             "v": 1,
             "typ": "note",
-            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "rid": "n9I61K30XwL9jVKLN8Dv-g",
             "i": 1,
             "signer": "assistant@orga",
-            "kid": "7MknSDc36JlKQ8LN3FQziwqTwavHv-xNQ9yTz-34MkM",
+            "kid": "On7K_SfTMQgRarps09Q_f5Exbm9QMscNc1YmFVqBtek",
             "recv_from": "alice@orga",
             "in_hash": "s_ztW5bsNOmIrW1unMC5XXkeqmQ6FVNW6JW567z-bUE",
             "out_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_aud": "gobetween@orgb",
             "changed": true,
-            "prev": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
-            "iat": 1795765239.654368,
-            "sig": "90FWfBj-Jz9WZZtfDdssL6CJxgBRgQyvL8tSTmVyK8fzJfjqTtsrTyyj_M9JV7BhNAE3OaxJZu9ytGwSVLF8Bg"
+            "prev": "8KI_bzodAMZU9POIgxOMpH1f9NJeAXB2KIkrJoJeQ_I",
+            "iat": 1795818939.157365,
+            "sig": "QHoTUi6p4W_0hpXXQasTvWHD2D4BvWgX0qjzvfqOCAO2DJP1xoG3MG9B-g2W0fxlBN8zVbFFC0qlZSCK3KtnBQ"
            },
            {
             "v": 1,
             "typ": "note",
-            "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+            "rid": "n9I61K30XwL9jVKLN8Dv-g",
             "i": 2,
             "signer": "gobetween@orgb",
-            "kid": "p_UGE8Xs8sC74s5K_7e8aa9UftGQpA3E-pXUm0iJHrU",
+            "kid": "slI_WG3WLP3n3r0J0hTpenB8p_UiM9KqatJfb-3I5kk",
             "recv_from": "assistant@orga",
             "in_hash": "AHlJED5IG6Nrjyn-n5rfB7SbG2cPx0P8G-Iv3Jscxoo",
             "out_hash": "cCn8BKwuVRNd_fVcbs9t-Eq_7S_8ElG7TUjmoWv4npc",
             "out_aud": "service@orgb",
             "changed": true,
-            "prev": "9LXLLR_QrvGi9DxI2FAMFWLGT9hNcU8gfR5pR82jl1Y",
-            "iat": 1795765239.736053,
-            "sig": "x0OTu7x3Md8fOBwygus96SZhKgtREFPtsHj0IfdhSQirLBnXeW1p35krCHTELzhRaRR1UU3Dtm-tHxL79AZrCg"
+            "prev": "pmT7gRxPH9aOn0wKtF8tn-UmQhuZEfAi_XOUBzN2xmA",
+            "iat": 1795818939.235575,
+            "sig": "8A5uOZMkv6SQ1L-2O1hFw5t0Awq6wXyKxeVEKbkru4R2_oYSlojLrch-3R2JP3yhJIZSn2zWJoGZtqrAftGLBA"
            }
           ],
           "receipt": {
            "v": 1,
            "typ": "receipt",
-           "rid": "BJWvZRe4AyhbCQB0MWkrtw",
+           "rid": "n9I61K30XwL9jVKLN8Dv-g",
            "service": "service@orgb",
-           "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
-           "origin_hash": "Bk663D0D8eUniJ3oFUsuHYXONUtI8_uqKkjSthwTFZs",
-           "trail_hash": "N115YWnnLkPmiTuaurnTkIQVcne7SX7F0YVbzCJ3ZzY",
+           "kid": "6lq03VFjFh2DYcYs20TbhNZM3nkyx8uFZhs9dZL01nE",
+           "origin_hash": "8KI_bzodAMZU9POIgxOMpH1f9NJeAXB2KIkrJoJeQ_I",
+           "trail_hash": "J_yDwpGm7uU4laTHgSWtV90EUBQJU9bUmASLtKPqF8w",
            "n_notes": 2,
            "acted": {
             "messagetype": null,
@@ -3062,21 +3062,21 @@
             ]
            },
            "result_hash": "QQ-T9VuQqSmrPdRTcBxovs_Rxf5IsAlMaOldHOlSg4A",
-           "iat": 1795765239.917145,
-           "sig": "OVUjfAg6F6eknmmZODGYMQGHZKKH0oQQRihXQGWpiOmy0dcTAbFXKXBBi1Z4VEjp93jU9ZUwQ9VJM9laMmEJAw"
+           "iat": 1795818939.3878431,
+           "sig": "0Jh3ZVTPvmXPU1P4ziZ69rS61mcENG6nmiw76VynhjzpJUEkD7RT25htqsORc13zwRTzub9_5ynODbXHFvyjBw"
           },
           "proof": {
            "v": 1,
            "typ": "proof",
            "sender": "service@orgb",
-           "kid": "6QPbWzWiil6EmqXCzZeAUqH1krmFIk5zqRY6ZpHKlaI",
+           "kid": "6lq03VFjFh2DYcYs20TbhNZM3nkyx8uFZhs9dZL01nE",
            "aud": "gobetween@orgb",
-           "jti": "PBGhO40zG9_IqaaYsZMEwg",
-           "iat": 1795765239.917145,
-           "wire_hash": "8j8kJLF1SFMhD-8s52MAEo8xRafPYDr_GBENvUgkMp8",
-           "env_hash": "22uqdBGOLSF_ut9yaheFqlpGZthhikjp0RSDTn-U5n4",
-           "reply_to": "JsUFOK85NYBpHzNevG90Nw",
-           "sig": "wK_C2dTirUFlYWDFKwFuQdqh8kr7PMuLNz807eVHgcioUqhoYib4WOnKWSW9adaayzUmGCM8MH6eLyu3qUjUBg"
+           "jti": "Zi4KLgyHL7fJpOxejjw1rg",
+           "iat": 1795818939.3878431,
+           "wire_hash": "aIDqB7SlguH-pEO0MirYf0lF9u3dz40_8UmqkmCUvUU",
+           "env_hash": "yYBKpQiPtxbkv_uAVxwtV6W2anwvxs_WbyIDQLm6iyk",
+           "reply_to": "glMubY-reirQaKfjzjztgA",
+           "sig": "z9e5bOI0A3aWqggDzmCtPt69it1gCT99L_Ha1_BshvtSJmWAYCRa_IACHtpGXpwa8gHgM_Cgigzptvt_gCcABA"
           }
          },
          "label": "nlip-trail"
@@ -3087,12 +3087,12 @@
      }
     ]
    },
-   "seconds": 1.2087790966033936,
+   "seconds": 1.4656648635864258,
    "party_log_excerpt": [],
    "trust": {
     "anchors": {
-     "orga": "ZvaKNol67hKqIqy19IZ-RHK84B4D5Y62HG3PDAGbzkM",
-     "orgb": "xSUNfM5a_b-6wMWS-Twsb_cfXzRbHFzjlghkPABJdJM"
+     "orga": "Mrsu01gd2CD1FMXJ3UrRjIeAgZWvj3gRTAkKyLxxWE8",
+     "orgb": "EX6s242rcw3KId1uoqw35il80mUaXTY16Di9Aeowk4k"
     },
     "revoked": []
    },
@@ -3139,7 +3139,7 @@
   }
  },
  "node_checker": {
-  "checker_sha256": "34fd1405d4ca9d355f0544f3f54e183f6e9a6512a6dadae601c383caf95a2cf0",
+  "checker_sha256": "23b6b60715788d149c571b40a396bb90b4e570b9aa57e54c21225a75a30aecc1",
   "node": "v26.13.1",
   "total": 2,
   "matched": 2,
@@ -3158,5 +3158,5 @@
    }
   ]
  },
- "work_dir": "nlip-interop-g6b_qc17"
+ "work_dir": "nlip-interop-5whplzkh"
 }

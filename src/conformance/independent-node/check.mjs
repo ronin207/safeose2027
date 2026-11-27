@@ -1,4 +1,4 @@
-// Task 3.4. Codex implementation from v1 README and JSON only.
+// A second checker written for Node from the v1 README and the JSON files, without this repository's Python code.
 // No project runtime imports; expect is consulted only after computing a verdict.
 import {readFileSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
