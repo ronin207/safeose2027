@@ -1,4 +1,4 @@
-# Variation run disposition — 27 November 2026
+# Variation run disposition: 27 November 2026
 
 Written in an independent review, at Takumi's direction. This is a review of retained evidence, not a new
 experiment or a new adjudication of the semantic labels. The original

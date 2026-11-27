@@ -62,7 +62,7 @@ everywhere.
 | C | Who checks a cancellation | the acting service only | every agent on the path (one more login-server call per agent) |
 | D | Status memory | 10 seconds | shorter (more calls) or longer (slower revocation) |
 
-## Implementation clarification — 27 November 2026
+## Implementation clarification: 27 November 2026
 
 Rule 1 above preserves the agreement of 19 November. In the implemented deployment,
 each party's `rules.json` lists trusted organisations and the exact identities allowed
