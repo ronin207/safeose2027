@@ -103,6 +103,6 @@ Decision-bearing primary-text passages checked for the report:
 - Official hackathon submission/Area 02/judging sections: format and criteria checked.
   This does not authorize excluded recording/video or release actions.
 
-Report claim and numeric audit: `docs/codex-report-review-2026-11-24.md`.
+Report claim and numeric audit: an independent review dated 24 November 2026, kept outside this repository.
 The broader question stays unchanged. This audit supports bounded engineering
 reporting, not closure of a research question, novelty or a new prior-work campaign.

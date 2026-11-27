@@ -4,6 +4,10 @@
 failed attempt or make an older measurement evidence for changed code. This register
 covers the recorded artifacts available in this project, not unobserved work elsewhere.
 
+Paths under `results/archive/` and `results/verification/` in this register name folders
+that are kept locally and are absent from this repository. The evidence included here is
+under `archive/`.
+
 ## Added 27 November 2026: variation run of 22 November
 
 The [retained variation run](../archive/variation/2026-11-22-run1/) contains the

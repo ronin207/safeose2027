@@ -21,7 +21,7 @@ Defects found by review on 24 November and fixed before run 4:
 
 The first run's raw files were not kept; the figures above are from this session's output.
 
-## Runs after Codex's second pass (24 November 2026, JST)
+## Runs after the independent review's second pass (24 November 2026, JST)
 
 Each run has its own folder under `results/verification/` with commands, exit statuses,
 logs, source hashes and its own copy of `third_plan.md` and `.json`. None was overwritten.
@@ -37,7 +37,7 @@ logs, source hashes and its own copy of `third_plan.md` and `.json`. None was ov
 The expiry checks now take every wait from the credentials' own expiry times (45-second
 credentials) and use one-second codes only for the one step that tests a code's expiry.
 
-## Run after Codex's final review (24 November 2026, JST)
+## Run after the final independent review (24 November 2026, JST)
 
 | Folder | Tests | Evaluation steps | Outcome |
 | --- | --- | --- | --- |

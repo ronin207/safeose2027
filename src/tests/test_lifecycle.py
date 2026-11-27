@@ -25,7 +25,7 @@ Matrix. Rows are the signed or secret objects; columns are what was tried.
 
 | installation INTERRUPTED after the server issued (enrol, rotate, recovery), at each step: keeping the old key, writing the credential, replacing the credential file, writing the key, replacing the key file, removing the pending files | - | the pending key is still on disk after the failure; the retry installs that same key and its credential; the server issued nothing more; pending files go only at the end | - | - | - | - | - |
 
-| a file WRITE cut short after some bytes (24 November, found by Codex): the first pending key (enrol, rotate, recover); the archived copy of the old key (rotate, recover); the archived copy of the old credential (rotate, recover) | - | pending key: nothing was sent, no pending file exists, the retry issues exactly one key. Archive copies: the issued key is still in pending-key.pem, the retry installs that pair, repairs the archive (key and its own credential), issues nothing more | - | - | - | - | old key stays revoked |
+| a file WRITE cut short after some bytes (24 November, found in review): the first pending key (enrol, rotate, recover); the archived copy of the old key (rotate, recover); the archived copy of the old credential (rotate, recover) | - | pending key: nothing was sent, no pending file exists, the retry issues exactly one key. Archive copies: the issued key is still in pending-key.pem, the retry installs that pair, repairs the archive (key and its own credential), issues nothing more | - | - | - | - | old key stays revoked |
 | a pending key DAMAGED after it was complete (not something this code does) | - | kept aside unchanged, never deleted; not yet issued: the retry goes on with a new key; already issued: code_used or credential_revoked, and only recovery helps | - | - | - | - | - |
 | request id beginning with a hyphen, cancelled from the command line | recorded for exactly that id with "--" before it | the cancelled request is refused when it arrives; an earlier completed action stands | - | without "--": the command stops before doing anything | - | - | - |
 
@@ -552,7 +552,7 @@ def test_two_rotations_at_once_from_one_old_key_leave_one_live_key() -> None:
 # ---------------------------------------------------------------- test harness: ports
 
 def test_port_range_never_passes_65535() -> None:
-    """Found by Codex on 24 November 2026: a base near the top of the port space
+    """Found in review on 24 November 2026: a base near the top of the port space
     made base + offset exceed 65535 and the allocator raised OverflowError.
     | candidate base            | expected |
     | 65535, 65531, 65530       | skipped: base + 6 is not a port |
@@ -581,7 +581,7 @@ def test_port_range_never_passes_65535() -> None:
 # ---------------------------------------------------------------- policy 2: expiry, then enrol again
 
 def test_an_expired_agent_enrols_again_with_an_ordinary_code() -> None:
-    """Found by Codex on 24 November 2026 (R2): this returned already_enrolled,
+    """Found in review on 24 November 2026 (R2): this returned already_enrolled,
     which contradicted policy 2."""
     world, clock, cycles = setup()
     orga, who = cycles["orga"], "assistant@orga"
@@ -680,7 +680,7 @@ def kid_of(path) -> str:
 @pytest.mark.parametrize("lose", [["reply"], ["request"], ["request", "request"],
                                   ["request", "reply"], ["request", "request", "reply"]])
 def test_enrolment_survives_lost_requests_and_replies(tmp_path, monkeypatch, lose) -> None:
-    """Found by Codex on 24 November 2026 (R1): a retry made a new key over the
+    """Found in review on 24 November 2026 (R1): a retry made a new key over the
     one the server had issued a credential for."""
     world, clock, cycles = setup()
     orga, who = cycles["orga"], "agent@orga"
@@ -849,7 +849,7 @@ def break_at(monkeypatch, client, fault: str) -> list[bool]:
                                              for f in FAULTS if (o, f) != ("enrol", "retire")])
 def test_interrupted_installation_is_finished_by_the_retry(tmp_path, monkeypatch,
                                                            operation: str, fault: str) -> None:
-    """Found by Codex on 24 November 2026 (R4): a failed credential write after
+    """Found in review on 24 November 2026 (R4): a failed credential write after
     the server had issued left no pending key and no credential; the retry got
     code_used (enrolment) or rotated a second time."""
     world, clock, cycles = setup()
@@ -997,7 +997,7 @@ def test_refused_requests_end_no_code_and_are_not_recorded_as_events() -> None:
 @pytest.mark.parametrize("event", ["renew", "rotate"])
 def test_renewal_and_rotation_leave_an_unused_code_as_it_is(event: str) -> None:
     """Policy as approved: renewal and rotation are not among the events that end
-    a code. Codex observed this on 24 November 2026 (code-event-probe.json); it is
+    a code. An independent review observed this on 24 November 2026 (code-event-probe.json); it is
     the intended behaviour, and its limit is stated here.
 
     With the default lifetimes the surviving code is useless: the credential the
@@ -1069,7 +1069,7 @@ def test_a_surviving_code_cannot_stand_in_for_recovery(event: str) -> None:
 @pytest.mark.parametrize("credential_file", ["missing", "cut short", "for another key"])
 def test_a_key_without_its_credential_is_reconciled_before_anything_is_issued(
         tmp_path, monkeypatch, credential_file: str) -> None:
-    """The state Codex's probe produced with the earlier code: the issued key is
+    """The state the review's probe produced with the earlier code: the issued key is
     in key.pem, there is no pending file, and the credential was never saved."""
     world, clock, cycles = setup()
     orga, who = cycles["orga"], "agent@orga"
@@ -1135,7 +1135,7 @@ def test_the_enrol_command_accepts_every_issued_code(tmp_path) -> None:
     assert parser_error == []
 
 
-# ---------------- writes cut short after some bytes (found by Codex, 24 November 2026)
+# ---------------- writes cut short after some bytes (found in review, 24 November 2026)
 
 def cut_short(monkeypatch, match, keep: int = 25) -> list[bool]:
     """Let one file write really begin, put ``keep`` bytes on disk, then fail."""
@@ -1335,7 +1335,7 @@ def test_a_damaged_pending_key_is_kept_aside_and_never_deleted(tmp_path, monkeyp
     assert (aside[0] / "pending-key.pem.damaged").read_bytes() == damaged  # kept unchanged
 
 
-# ---------------- request ids that begin with a hyphen (found by Codex, 24 November 2026)
+# ---------------- request ids that begin with a hyphen (found in review, 24 November 2026)
 
 def test_the_cancel_command_takes_a_request_id_that_begins_with_a_hyphen(tmp_path,
                                                                         monkeypatch) -> None:

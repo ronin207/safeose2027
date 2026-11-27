@@ -391,7 +391,7 @@ def expiry(state: Path) -> None:
 
 
 def lost_reply(state: Path) -> None:
-    """Codex's finding R1. The request really reaches the login server and is
+    """Review finding R1. The request really reaches the login server and is
     really committed; this script discards the answer, which leaves the agent's
     files as a lost reply would. The retry is the real command."""
     from nlip_trail import deploy
@@ -439,7 +439,7 @@ def lost_reply(state: Path) -> None:
         cast.restart("gobetween")
         step("lost reply", "request through the go-between's new key", f"accepted, {ACTED}",
              asked(cast, "Also add one stapler."))
-        # ---- Codex's finding R4: the agent's process dies while installing an issued
+        # ---- Review finding R4: the agent's process dies while installing an issued
         # key. Each first attempt and each retry is its own process.
         for fault, op, name, what in (
                 ("write credential", "rotate", "assistant", "rotation"),
@@ -472,7 +472,7 @@ def lost_reply(state: Path) -> None:
                     and not (state / name / "pending-request.json").exists()
                     else ", PENDING FILES LEFT") + ", "
                  + key_outcome(issued, keys_of(cast, name)))
-        # ---- Codex's findings of 24 November: a write cut short after 25 bytes.
+        # ---- Review findings of 24 November: a write cut short after 25 bytes.
         before = keys_of(cast, "assistant")
         first = cast.interrupted("pending key partial", "rotate", "assistant")
         pending = state / "assistant" / "pending-key.pem"

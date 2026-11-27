@@ -42,14 +42,14 @@ For individual server commands, model runs and result reproduction, see
 
 ## Files
 
-- `src/nlip_trail/` — the implementation, demo and comparison designs.
-- `src/tests/` — Python tests.
-- `src/evaluation/` — scripts that produce the results.
-- `src/conformance/` — shared vectors and the independent Node checker.
-- `docs/` — designs, comparisons and verification records.
-- `results/` — reported measurements.
-- `acmart-primary/` — the report.
-- `archive/` — earlier runs, reviews and source snapshots.
+- `src/nlip_trail/`: the implementation, demo and comparison designs.
+- `src/tests/`: Python tests.
+- `src/evaluation/`: scripts that produce the results.
+- `src/conformance/`: shared vectors and the independent Node checker.
+- `docs/`: designs, comparisons and verification records.
+- `results/`: reported measurements.
+- `acmart-primary/`: the report.
+- `archive/`: earlier runs, reviews and source snapshots.
 
 ## Status and limits
 

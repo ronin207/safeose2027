@@ -8,9 +8,9 @@
 | every refusal code in the README's verdict lists occurs in the files        | the README does not promise verdicts that are never exercised |
 
 | the supplement file added on 24 November gets its stored verdicts and re-exports to the same ids and verdicts | the added file has not drifted either |
-| the four files Codex's checker read still have the hashes it recorded       | no vector was regenerated after its run |
+| the four files the second checker read still have the hashes it recorded    | no vector was regenerated after its run |
 
-State on 24 November 2026: Codex's independent JavaScript checker reproduced
+State on 24 November 2026: the independent JavaScript checker reproduced
 objects.json and lifecycle.json (218 of 218) and could not implement messages.json
 from the README. The README now states the message rules; check_static.py, by
 the same author as the implementation, follows them and agrees on all 130 message
@@ -57,7 +57,7 @@ def test_a_fresh_export_matches_the_stored_suite(tmp_path: Path) -> None:
                  for v in json.loads((tmp_path / name).read_text())["vectors"]}
         # Credential vectors are named after their subject; keys differ between exports.
         assert stored == fresh, name
-    # The stored schemas.json is the file Codex's checker hashed and is left as it was;
+    # The stored schemas.json is the file the second checker hashed and is left as it was;
     # the "credential" request added afterwards is described in the README (S21).
     fresh_schemas = json.loads((tmp_path / "schemas.json").read_text())
     assert fresh_schemas["schemas"].pop("credential") == {
@@ -103,7 +103,7 @@ def test_the_supplement_gets_its_stored_verdicts_and_re_exports_the_same(tmp_pat
             "duplicate_envelope"} <= reached
 
 
-def test_the_files_codex_read_were_not_regenerated() -> None:
+def test_the_files_the_second_checker_read_were_not_regenerated() -> None:
     import hashlib
 
     recorded = json.loads((ROOT / "archive" / "verification" / "2026-11-24-codex-third-plan"

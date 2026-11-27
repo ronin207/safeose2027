@@ -1,10 +1,10 @@
 # Third plan: verified against plan acceptance conditions
 
-24 November 2026 (JST). Codex reviewed Claude's 13:14 snapshot and made the
+24 November 2026 (JST). An independent reviewer reviewed the 13:14 snapshot and made the
 explicitly authorised one-line fix to its own cancellation test. Memo, plan and
 acceptance rules are unchanged. The earlier design/status documents are archived
-at results/archive/2026-11-24-before-codex-1314-review/. See
-[final snapshot review](codex-third-plan-1314-review.md) for evidence and bounds.
+locally, outside this repository. See
+[final snapshot review](../archive/reviews/codex-third-plan-1314-review.md) for evidence and bounds.
 
 ## 3.1 Automated enrolment and issuance — verified
 
@@ -67,7 +67,7 @@ sentence; Takumi retains its disposition separately from the plan's condition ab
 
 The independent Node checker and all conformance inputs are unchanged this round.
 Both static checkers match 348/348 vectors: 178 objects, 40 lifecycle, 101 messages
-and 29 sender-signed messages. Codex's checker uses Node built-ins without project
+and 29 sender-signed messages. The Node checker uses Node built-ins without project
 runtime imports. The previously reviewed README clarification and its provenance
 remain pinned; no expected labels were adjusted.
 
@@ -77,14 +77,14 @@ historical source exposure remain disclosed in the earlier conformance records.
 
 ## Evaluation and fresh reproduction
 
-Codex host and a new Ubuntu VM each passed 813 tests and all 87 expected evaluation
+The review host and a new Ubuntu VM each passed 813 tests and all 87 expected evaluation
 steps; both checkers matched 348/348, three Node tests passed, and all 38 independent
 probe assertions passed. The guest had no host mounts or pre-existing project
 environment; its 129 source/input hashes matched before and after. Final host
 source hashes (130 files) also remained unchanged. E.third_reproduction is verified
 for this final snapshot; earlier runs and failed probes remain retained.
 
-Cancellation callers use '--' before generated request IDs, including Codex's own
+Cancellation callers use '--' before generated request IDs, including the reviewer's own
 network test. The evaluation reports cancellation as a command, checks the exact
 ID's recorded status, and states that an earlier action stands. A no-separator
 invocation with a leading-hyphen ID is the explicit negative control.

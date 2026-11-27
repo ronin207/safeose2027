@@ -266,7 +266,7 @@ def test_nothing_brings_a_revoked_name_or_key_back_over_tls(tmp_path: Path) -> N
 
 
 def test_reply_lost_after_the_login_server_issued_over_tls(tmp_path: Path) -> None:
-    """Codex's finding R1, against the deployed login server. The loss is produced
+    """Review finding R1, against the deployed login server. The loss is produced
     at the client: the request is really sent and really committed, and the test
     throws the answer away, which leaves the agent's files exactly as a lost
     reply would. The retry is the real command."""
@@ -331,10 +331,10 @@ def kid_in(path: Path) -> str:
 
 def test_installation_interrupted_in_one_process_is_finished_by_another_over_tls(
         tmp_path: Path) -> None:
-    """Codex's finding R4 against the deployed login server. Each first attempt is
+    """Review finding R4 against the deployed login server. Each first attempt is
     its own process and ends with an error at one step of installing the issued
     key; each retry is the ordinary command in a new process, so nothing can be
-    carried over in memory. Faults: enrolment, the credential write (the case Codex
+    carried over in memory. Faults: enrolment, the credential write (the case the review
     reproduced); rotation, the key write; recovery, the final cleanup."""
     import json
 
@@ -426,7 +426,7 @@ def test_installation_interrupted_in_one_process_is_finished_by_another_over_tls
 
 def test_writes_cut_short_then_a_new_process_retries_and_cancel_takes_any_id_over_tls(
         tmp_path: Path) -> None:
-    """Codex's findings of 24 November 2026 against the deployed login server: a
+    """Review findings of 24 November 2026 against the deployed login server: a
     write cut short while the pending key is first created, and while the old key
     or its credential is copied to the archive. Each first attempt is a process
     that really writes 25 bytes and then stops; each retry is the ordinary command

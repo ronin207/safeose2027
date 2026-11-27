@@ -6,8 +6,8 @@ Needs only: JCS (RFC 8785; the ``rfc8785`` package), Ed25519 (``cryptography``),
 SHA-256 and base64url without padding. Written from README.md in this directory.
 It is by the same author as the implementation, so it shows that the vectors and
 the README are enough to check signed objects; it is not the independent second
-implementation that task 3.4 asks for (that one is conformance/independent-node,
-by Codex). Since 24 November 2026 it also checks messages.json and
+implementation that task 3.4 asks for (that one is
+conformance/independent-node). Since 24 November 2026 it also checks messages.json and
 messages-signed-by-sender.json, written from the README section "Checking a
 whole message", to test that the section says enough.
 """

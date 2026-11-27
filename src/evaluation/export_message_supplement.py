@@ -3,7 +3,7 @@ sender signed a valid proof over it.
 
     .venv/bin/python src/evaluation/export_message_supplement.py [DIRECTORY]
 
-Why this file exists (24 November 2026, after Codex's review): in messages.json
+Why this file exists (24 November 2026, after an independent review): in messages.json
 every change to the user's signed message or to a note is made by an outsider,
 so the sender's proof no longer covers the trail and the verdict is always
 ``trail_altered``. None of the rules that link one note to the next was

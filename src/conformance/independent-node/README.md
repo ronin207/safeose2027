@@ -1,4 +1,4 @@
-# Independent Node conformance implementation — task 3.4
+# Independent Node conformance implementation: task 3.4
 
 This is a separate Node implementation that verifies our signed objects against the shared conformance vectors.
 
