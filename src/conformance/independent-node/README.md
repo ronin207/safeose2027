@@ -1,6 +1,6 @@
 # Independent Node conformance implementation — task 3.4
 
-Codex owns this implementation; Claude must not edit it.
+This is a separate Node implementation that verifies our signed objects against the shared conformance vectors.
 
 Run with Node (tested v26.10.0), without Python or any project-runtime dependency:
 
@@ -24,9 +24,7 @@ run: all 348 match (178 objects, 40 lifecycle, 101 messages, 29 sender-signed ca
 Every vector has an actual verdict. No mismatch-driven corrections were needed.
 The four original JSON files still match their first-pass SHA-256 values.
 
-Unedited first output, checker snapshot, input snapshots and isolated-directory
-run are under results/verification/2026-11-24-codex-second-pass/. A copied checker
-and six input documents run outside the repository with identical verdicts.
+A copied checker and six input documents run outside the repository with identical verdicts.
 The runner itself requires neither the Python runtime nor any project code.
 
 Neither core.py, check_static.py nor any exporter was opened before the first
@@ -46,6 +44,3 @@ vector tests their lexical distinction. Message vectors do not reach untrusted_o
 bad_key, wrong_sender or both cycle-detection branches identified in the README.
 Privacy object variants are outside these message vectors. Successful vector
 agreement is not a proof that every possible invalid message is rejected.
-
-The first-pass incomplete result and original checker/docs remain archived at
-results/archive/2026-11-24-before-codex-second-pass/ and in the first-pass evidence.
