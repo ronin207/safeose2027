@@ -8,8 +8,9 @@ It provisions a new state directory, starts the login servers (second plan), the
 acting service and the two forwarding agents as separate processes over TLS, and
 then, as Alice:
 
-1. sends an honest request and shows what her app verified;
-2. shows a client with no credential being refused;
+1. sends an honest request and shows what she signed, each forwarding agent's note,
+   the number of service actions and the receipt her app verified;
+2. shows a client with no credential being refused, with 0 service actions;
 3. restarts the go-between so that it adds an order of its own, and shows the
    record naming it;
 4. (second plan) revokes the go-between's key and shows how many more requests the
@@ -144,25 +145,28 @@ class Demo:
         say("\n1. Alice sends an honest request.")
         before = len(self.actions())
         result = self.ask(ASK)
-        show(result)
-        steps["honest request"] = check_honest(result, len(self.actions()) - before)
+        acted = len(self.actions()) - before
+        show(result, acted)
+        steps["honest request"] = check_honest(result, acted)
 
         say("\n2. A client with no credential sends a request to the assistant.")
         before = len(self.actions())
         body = {"format": "text", "subformat": "english", "content": ADDED.strip()}
         reply = httpx.post(self.config["entities"]["assistant"]["endpoint"], json=body,
                            verify=self.tls, timeout=30)
+        acted = len(self.actions()) - before
         say(f"   HTTP {reply.status_code}: {reply.text[:120]}")
+        say(f"   Service actions: {acted}")
         steps["request with no credential"] = check_stranger(
-            reply.status_code, reply.text, len(self.actions()) - before)
+            reply.status_code, reply.text, acted)
 
         say("\n3. The go-between is restarted so that it adds an order of its own.")
         self.stop_one("gobetween")
         self.start_agent("gobetween", fault="widen")
         before = len(self.actions())
         result = self.ask(ASK)
-        show(result)
         added = self.actions()[before:]
+        show(result, len(added))
         steps["request widened by the go-between"] = check_widened(result, added)
         if added:
             say(f"   The service's record names as having changed the request: "
@@ -267,15 +271,35 @@ def say(text: str) -> None:
     print(text, flush=True)
 
 
-def show(result: dict) -> None:
+def text_of(acted: object) -> str:
+    """The text of the content a receipt names; any other shape is shown as it is."""
+    if isinstance(acted, dict) and isinstance(acted.get("parts"), list):
+        return " ".join(str(part.get("content")) for part in acted["parts"]
+                        if isinstance(part, dict) and str(part.get("format")).lower() == "text")
+    return str(acted)
+
+
+def show(result: dict, actions_added: int) -> None:
+    """What Alice's app holds after one request, and how many times the service acted."""
     if not result.get("ok"):
         say(f"   refused: {str(result.get('refused'))[:300]} ({result.get('stage', '')})")
+        say(f"   Service actions: {actions_added}")
         return
-    say(f"   reply: {result['reply']}")
     report = result.get("verified") or {}
-    for key in ("path", "changed_by", "acted_on", "user_said"):
-        if key in report:
-            say(f"   {key}: {report[key]}")
+    say(f"   Alice signed: {result.get('you_said')}")
+    if "path" in report:
+        say("   Notes:")
+        changed = report.get("changed_by") or []
+        for agent in report["path"][1:-1]:
+            say(f"      {agent}: {'changed the text' if agent in changed else 'text unchanged'}")
+    say(f"   Service actions: {actions_added}")
+    if report.get("service"):
+        say(f"   Receipt from {report['service']}: verified by Alice's app")
+    if report.get("unchanged") is False:
+        say("   The text acted on differs from what Alice signed; every change is in a signed note.")
+    if "acted_on" in report:
+        say(f"   Text acted on: {text_of(report['acted_on'])}")
+    say(f"   Reply: {result['reply']}")
     if not report:
         say("   (no verification report)")
 
