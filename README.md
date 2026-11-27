@@ -28,6 +28,15 @@ Setup installs Python 3.12 and the recorded dependencies, then runs the tests.
 The demo starts local servers, checks an honest request and misuse cases, and stops
 the servers. It uses scripted agents; no AI model is needed.
 
+To run the live exchange with NLIP's reference implementation:
+
+```sh
+./src/interop/setup_reference.sh
+.venv/bin/python src/interop/run_interop.py
+```
+
+This needs Node; it runs 7 scenarios through relays built on NLIP's reference server and with NLIP's reference client, writes `results/interop.*`, and exits 0 when all match.
+
 For individual server commands, model runs and result reproduction, see
 [the reproduction guide](docs/reproduction.md).
 
