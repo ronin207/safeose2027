@@ -13,13 +13,14 @@ With cancellation checking enabled, the service asks the user's login server abo
 By default, replay memory does not survive a restart, and our lifecycle deployment keeps it on disk.
 The installation retry covers the interruptions that we tested, and not a power loss at an arbitrary moment, concurrent writers, or a private key damaged after its credential was issued.
 % source: docs/acceptance-rules.md, rules 9, 11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py (docstrings)
-No independent implementation has created or verified our signed objects in a live exchange.
+In a live exchange with relays and a client built only on NLIP's reference implementation, all 7 scenarios gave the expected result; none of that code created or verified our signed objects.
+% source: results/interop.md (7 scenarios, 7 matches); src/interop/README.md (Limits)
 
 \textbf{Privacy.}
 By default, every agent's server can read the user's original request.
 An optional profile gives each agent only the lines configured for it and encrypts the original to the service.
 In both, every agent learns who the user is, and one identifier links the request across agents.
-Login servers observe status queries and, with cancellation checking enabled, each request's cancellation query.
+Login servers observe status queries and, with cancellation checking enabled, cancellation queries.
 % source: docs/trade-offs.md (Privacy)
 
 \textbf{Usability.}
