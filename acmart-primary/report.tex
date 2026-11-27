@@ -52,6 +52,15 @@ In the tested interruption and lost-reply sequences, retries installed the alrea
 \maketitle
 
 \input{sections/01-introduction}
+% Figure 1 belongs to Section 3. A two-column figure appears on the page after the one where LaTeX meets it,
+% so it is placed here, on page 1, to land at the top of page 2 beside Section 3.
+\begin{figure*}[t]
+  \centering
+  \input{figures/system-model}
+  \caption{System model and the path of one request. Each envelope is one NLIP message carrying the signed objects of Section~\ref{sec:objects}. Shaded boxes on the lifelines mark where the nlip-trail extension runs, as a message leaves and as it arrives. A check mark is the receiver's acceptance check of Section~\ref{sec:objects} on a request or on a reply, and a replayed message is refused.}
+  \Description{A sequence diagram with four parties: a client and a first agent under login server A, and a second agent and a service under login server B. Each party holds its own credential from its login server. The request passes from the client to the first agent, the second agent and the service. Each message carries a sender proof and the signed original, and each agent adds one signed note and its rewritten request. The same message sent again is refused. The reply returns through the same agents with a receipt signed by the service, and the client verifies it.}
+  \label{fig:model}
+\end{figure*}
 \input{sections/02-related-work}
 \input{sections/03-problem}
 \input{sections/04-design}

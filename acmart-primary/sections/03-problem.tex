@@ -1,14 +1,6 @@
 \section{System Model}
 \label{sec:problem}
 
-\begin{figure*}[t]
-  \centering
-  \input{figures/system-model}
-  \caption{System model and the path of one request. Each envelope is one NLIP message carrying the signed objects of Section~\ref{sec:objects}. Shaded boxes on the lifelines mark where the nlip-trail extension runs, as a message leaves and as it arrives. A check mark is the receiver's acceptance check of Section~\ref{sec:objects} on a request or on a reply, and a replayed message is refused.}
-  \Description{A sequence diagram with four parties: a client and a first agent under login server A, and a second agent and a service under login server B. Each party holds its own credential from its login server. The request passes from the client to the first agent, the second agent and the service. Each message carries a sender proof and the signed original, and each agent adds one signed note and its rewritten request. The same message sent again is refused. The reply returns through the same agents with a receipt signed by the service, and the client verifies it.}
-  \label{fig:model}
-\end{figure*}
-
 Figure~\ref{fig:model} shows the parties.
 A user's client $C$ sends a request to a forwarding agent in its own organisation.
 That agent sends its own request to a forwarding agent in a second organisation, which sends its own request to the service $S$ that acts.
