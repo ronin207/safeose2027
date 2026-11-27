@@ -47,6 +47,8 @@ For individual server commands, model runs and result reproduction, see
 The 26 November layout check passed 813 Python tests, 348 vectors in each conformance
 checker and three Node tests. The [completion ledger](docs/completion.json) has been
 restored unchanged and records historical verification of particular source versions.
+It is the historical completion record from 24 November and is expected to report stale
+entries against the current tree.
 Its gate can remain failing when source or evidence has changed, or evidence is omitted
 from the checkout; no hashes were refreshed to make it pass. Those records do not certify
 the current checkout. See [results/](results/) for measurements and the
