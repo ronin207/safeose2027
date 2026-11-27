@@ -4,6 +4,20 @@
 failed attempt or make an older measurement evidence for changed code. This register
 covers the recorded artifacts available in this project, not unobserved work elsewhere.
 
+## Added 27 November 2026: variation run of 22 November
+
+The [retained variation run](../archive/variation/2026-11-22-run1/) contains the
+original summary, raw requests, scorer outputs, labels and metadata. It remains
+part of the experiment record although its numerical findings are excluded from
+the short report. Read the summary with the
+[dated correction and disposition](../archive/variation/2026-11-22-run1/DISPOSITION-2026-11-27.md):
+both agents were named in `changed_by` in 118 of 126 honest full-trail requests,
+not 126; semantic classifications remain unresolved; and the frozen exact-+2
+attack outcome is separate from the later any-increase analysis. No experiment
+was rerun, no original result was overwritten, and no verification hash was renewed.
+
+## Historical register retained below
+
 22 November audit implementation: all preceding completion results became historical.
 The prior source/results are preserved in `results/archive/2026-11-22-before-later-audit/`.
 An initial local audit test could not bind loopback under the sandbox; its authorized
