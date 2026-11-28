@@ -59,14 +59,14 @@ We did not test whether a retransmitted value is accepted twice or leads to a re
     5. A note is removed to hide an agent & M & C & R \\
     6. The first message is sent again & M & R & R \\
     7. A copy is sent to a different agent & M & R & R \\
-    8. A note is removed from the reply & -- & -- & L \\
+    8. A note is removed from the reply & n/a & n/a & L \\
     9. A revoked agent keeps sending & M & R & R \\
     10. An agent widens the request & M & M & C \\
     \bottomrule
   \end{tabular}
   \par\smallskip
   \raggedright\footnotesize
-  R: refused before the service acts. C: acted on, attributed in the service's record. L: acted on, detected by the client afterwards. M: missed. --: cannot be posed. Both guidelines variants agree.
+  R: refused before the service acts. C: acted on, attributed in the service's record. L: acted on, detected by the client afterwards. M: missed. n/a: cannot be posed. Both guidelines variants agree.
   % source: results/plan_cases.md (case table; both guidelines variants give the same column), run of 2026-11-21
 \end{table}
 
@@ -99,7 +99,7 @@ The reference code did not create or verify our signed objects, so these tests e
 
 \textbf{Audit evidence.}
 A refusal does not say who is responsible, and a missed case can still leave evidence for an audit.
-We test attribution on 15 matched in-process instances, each run once per design.
+We test attribution on three scripted in-process cases, each run five times per design.
 An auditor receives the evidence that all four parties disclose, with the issuers' keys, and names the first signer of a fixed added sentence.
 In the 10 instances with an addition, the extension and both guidelines variants name the same agent, and in the 5 without, none names an agent.
 % source: results/audit_comparison.md and .json (45 records = 3 designs x 3 cases x 5 rounds)
@@ -119,8 +119,8 @@ The draft points to OAuth identity and authorization chaining for cross-domain u
 % source: docs/analysis-transaction-tokens.md
 
 \begin{rqanswer}{RQ2}
-  \item The extension verifies the integrity and continuity of the declared history at the service before it acts.
-  \item It delivers the signed evidence to the client with the reply.
+  \item Unlike the guidelines baseline, the extension refuses an unsigned rewrite and a request missing a note.
+  \item Audits name the same agent. Ours returns the evidence.
   \item It cannot show that every actual participant was recorded.
 \end{rqanswer}
 

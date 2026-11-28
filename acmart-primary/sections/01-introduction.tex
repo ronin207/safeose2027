@@ -2,13 +2,12 @@
 
 The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} lets applications and agents exchange natural-language messages.
 A request can pass through a chain of agents that belong to different organisations, and the model in each agent may rewrite the request before forwarding it.
+The service at the end of the chain then acts on words that the user did not write, received from an agent that the user never contacted.
 
-Receivers in such a chain need to authenticate incoming senders and verify the request's declared history while agents rewrite the request.
+Receivers in such a chain therefore need to authenticate incoming senders and verify the request's declared history while agents rewrite the request.
 These checks must continue to enforce the configured trust rules as credentials are issued, replaced and revoked.
 
-One observation on UIUC's framework with no extension loaded motivates the sender and session-binding checks.
-In our test application, a client that possesses another client's session code receives that session's earlier messages (Section~\ref{sec:q1}).
-When we pose the same takeover in our testbed, the extension refuses it (Section~\ref{sec:misuse}).
+The sender and session-binding checks answer one observation on UIUC's framework with no extension loaded: a client that possesses another client's session code receives that session's earlier messages (Section~\ref{sec:q1}), and the extension refuses the same takeover (Section~\ref{sec:misuse}).
 % source: src/tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_takeover_in_the_demo_cast); results/scripted.md (02b_session_takeover)
 
 We address the problem with \emph{nlip-trail}, an extension for NLIP forwarding chains, and we evaluate it with three questions.
@@ -20,7 +19,8 @@ We address the problem with \emph{nlip-trail}, an extension for NLIP forwarding 
 Our contributions are as follows.
 \begin{itemize}
   \item \textbf{Extension.} We combine cross-organisation credential verification and lifecycle operations with checks of the declared forwarding history before the service acts. The client receives the signed original, notes and service receipt with the reply.
-  \item \textbf{Comparison.} We evaluate enforcement and later attribution separately against the selected guidelines configuration, and measure the cost of delivering the signed history to the client.
+  \item \textbf{Comparison.} Unlike the selected guidelines configuration, the extension refuses an unsigned rewrite and a request missing a note, and it returns the signed evidence to the client. Audits name the same agent under both.
+  % source: results/plan_cases.md (cases 4 and 5); results/audit_comparison.md (matched attribution)
   \item \textbf{Verification.} We verify credential transitions and recovery from interrupted installation in the tested sequences. A second checker written without importing our Python code agrees on 348 shared conformance vectors.
   % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json; archive/verification/fresh-vm-run/vm-conformance.json
 \end{itemize}
