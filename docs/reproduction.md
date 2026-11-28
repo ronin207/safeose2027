@@ -65,7 +65,31 @@ and the go-between to have a local model write each agent's request (needs Ollam
 changed after the note was signed. Add `--mode shipped` to every command to run the same cast
 with no extension.
 
-## Reproduce the reported results
+## Results in the report
+
+Each row is one result in the report. A row that names a file under `results/` rewrites that file. Run the rows one at a time.
+
+| Result in the report | Command | Output |
+| --- | --- | --- |
+| Table 1, misuse cases | `.venv/bin/python src/evaluation/run_plan_table.py` | `results/plan_cases.md` |
+| Matched audit: which agent each design names for an added sentence | `.venv/bin/python src/evaluation/run_audit_comparison.py` | `results/audit_comparison.md` |
+| Message bytes, audit bytes and request time | `.venv/bin/python src/evaluation/run_audit_comparison.py` and `.venv/bin/python src/evaluation/run_guidelines.py` | `results/audit_comparison.md` and `results/guidelines.md` |
+| Lifecycle steps: enrolment, rotation, revocation and recovery | `.venv/bin/python src/evaluation/run_third_plan.py NEW_LABEL` | `results/third_plan.*`, with a copy under `results/verification/NEW_LABEL/`. A later section shows how to run it in a disposable copy. |
+| 38 fault checks | `PYTHONPATH=src .venv/bin/python src/evaluation/run_fault_checks.py` | 38 results as JSON on standard output |
+| Revocation window: how long a revoked key stays usable | `.venv/bin/python src/evaluation/run_enforcement.py` | `results/enforcement.md` |
+| Cancellation | `.venv/bin/python src/evaluation/run_timings.py` | `results/timings.md` |
+| Live run with NLIP's reference implementation | `./src/interop/setup_reference.sh` then `.venv/bin/python src/interop/run_interop.py` | `results/interop.md` |
+| 348 conformance vectors | `.venv/bin/python src/conformance/v1/check_static.py` and `node src/conformance/independent-node/check.mjs` | verdicts on standard output |
+| RQ1 observations: two issues in UIUC's unmodified code | `.venv/bin/python -m pytest src/tests/test_upstream_issues.py` | test output |
+
+Two results need a local model. Both need Ollama and qwen3.5:9b.
+
+| Result in the report | Command | Output |
+| --- | --- | --- |
+| Request time with a model | `.venv/bin/python src/evaluation/run_models.py --plan 2 --rounds 2` | `results/models_repeated.md` |
+| Time per forwarding agent with a model | `.venv/bin/python src/evaluation/run_per_agent.py --rounds 2` | `results/per_agent.md` |
+
+## All recorded runs
 
 | Result | Command | Output |
 | --- | --- | --- |
@@ -91,7 +115,7 @@ with no extension.
 | Disclosure bytes at varying path/context sizes | `.venv/bin/python src/evaluation/run_capability_bytes.py` | `results/capability_bytes.json`, `.md` |
 | Direct TLS endpoint/context observations and receiver downgrade controls | `.venv/bin/python src/evaluation/run_disclosure_observation.py --model qwen3.5:9b` | `results/disclosure_observation.json`, `.md` |
 | Warmed, paired privacy timing | `.venv/bin/python src/evaluation/run_privacy_timing.py --rounds 5` | `results/privacy_timing.json`, `.md` |
-| Optional: fresh local Ubuntu VM setup. Needs Lima on macOS ARM64. Outside the three review steps in the README. | `bash src/evaluation/fresh_vm_check.sh` | `results/fresh_vm.md`, verification logs |
+| Optional: fresh local Ubuntu VM setup. Needs Lima on macOS ARM64. | `bash src/evaluation/fresh_vm_check.sh` | `results/fresh_vm.md`, verification logs |
 | Frozen scripted evaluation with exit codes and source hashes | `.venv/bin/python src/evaluation/run_reproduction.py --label local-scripted --context "Describe the actual machine arrangement"` | `results/verification/local-scripted/` |
 | Current model campaign (24 requests per cast/chain; 20 privacy pairs) | `.venv/bin/python src/evaluation/run_reproduction.py --models --label local-models --context "Describe the actual model and server arrangement"` | `results/verification/local-models/` |
 | Third-plan lifecycle, rotation costs and renewal timings, no model | `.venv/bin/python src/evaluation/run_third_plan.py NEW_LABEL` | `results/third_plan.md`, `.json`, and copies under `results/verification/NEW_LABEL/` |
