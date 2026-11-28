@@ -16,7 +16,7 @@ Changes in this revision, all on 24 November 2026:
 - Added the section "Checking a whole message". Nothing in it changes a verdict.
 - `objects.json`, `lifecycle.json`, `messages.json` and `schemas.json` are byte-for-byte
   the files the second checker read (their SHA-256 values are in
-  `results/verification/2026-11-24-codex-third-plan/conformance-first.json`). No vector
+  `archive/verification/first-conformance-pass/conformance-first.json`). No vector
   was regenerated and no expected verdict was changed.
 - Added `messages-signed-by-sender.json` (29 vectors, with keys of its own, exported by
   `evaluation/export_message_supplement.py`). Reason: in `messages.json` every change to

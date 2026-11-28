@@ -56,7 +56,7 @@ done
 COPYFILE_DISABLE=1 tar --exclude __pycache__ --exclude results/archive --exclude results/verification \
   -czf "$WORK/source.tar.gz" -C "$ROOT" src/nlip_trail src/tests src/evaluation src/conformance setup.sh pyproject.toml \
   uv.lock .python-version ${NOTES[@]+"${NOTES[@]}"} docs README.md results .gitignore \
-  archive/verification/2026-11-24-codex-third-plan/conformance-first.json
+  archive/verification/first-conformance-pass/conformance-first.json
 "$LIMA" copy "$WORK/source.tar.gz" research:/tmp/source.tar.gz
 "$LIMA" copy "$PROOF/vm-source.json" research:/tmp/source.json
 "$LIMA" shell research sh -c 'mkdir /tmp/safeose; tar -xzf /tmp/source.tar.gz -C /tmp/safeose'

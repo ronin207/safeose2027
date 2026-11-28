@@ -163,8 +163,8 @@ The end-to-end difference therefore includes variability outside the hooks, and 
 \textbf{Credential transitions.}
 The remaining results use the TLS setting with scripted rewrites.
 A lifecycle run of 87 steps, from enrolment to recovery, gave the expected outcome at every step on the host and on the virtual machine.
-% source: archive/verification/2026-11-24-codex-1314-review/third_plan.md and .json (host);
-% archive/verification/2026-11-24-codex-1314-fresh/vm-third_plan.md and .json (fresh VM)
+% source: archive/verification/host-run/third_plan.md and .json (host);
+% archive/verification/fresh-vm-run/vm-third_plan.md and .json (fresh VM)
 In it, a newly enrolled agent and each replacement key after rotation, re-enrolment and recovery carried a subsequent request to an action.
 % source: third_plan.md rows "authenticate", "rotate ... request after the restart with the new key", "expire ... request after all four enrolled again", "recover ... request through the recovered service"
 The other parties needed no change for this, because they accept a name through its login server and not a fixed key.
@@ -178,8 +178,8 @@ Separately, 38 fault checks passed on both machines.
 In 26 of them, a file write or a rename was made to fail during installation, and in 6, the installed credential was missing, truncated or for another key.
 In each of these, the retry finished with the one issued key and credential.
 In the remaining 6, the query was refused for an unknown, a revoked or a wrongly named key.
-% source: archive/verification/2026-11-24-codex-1314-review/atomic-probes.json (host, 38 passed);
-% archive/verification/2026-11-24-codex-1314-fresh/vm-atomic_probes.json (fresh VM, 38); archive/reviews/codex-third-plan-1314-review.md
+% source: archive/verification/host-run/atomic-probes.json (host, 38 passed);
+% archive/verification/fresh-vm-run/vm-atomic_probes.json (fresh VM, 38); archive/reviews/lifecycle-review.md
 In every tested interruption, the party ended with a usable credential, and no second key was issued.
 
 \textbf{Limits of cached status.}
@@ -188,8 +188,8 @@ With key status remembered for 10 seconds, the first refusal comes 8.74 to 8.78 
 With 2 seconds, the first refusal comes after 1.20 to 1.27 seconds.
 % source: results/enforcement.md (three trials each)
 In three rotations on the host and three in the virtual machine, the service acted on 0 to 19 requests through the old key before the first refusal that preceded any action, and the client rejected every such reply.
-% source: archive/verification/2026-11-24-codex-1314-review/third_plan.json (host: 2, 2, 1);
-% archive/verification/2026-11-24-codex-1314-fresh/vm-third_plan.json (fresh VM: 0, 19, 19)
+% source: archive/verification/host-run/third_plan.json (host: 2, 2, 1);
+% archive/verification/fresh-vm-run/vm-third_plan.json (fresh VM: 0, 19, 19)
 Rejecting a reply does not undo the action. The counts depend on the request pace and the remembered time left.
 The window follows from the status policy, and G4 still holds because it refers to the status when checked.
 A shorter remembered time costs more status queries.

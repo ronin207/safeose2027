@@ -4,7 +4,7 @@
 explicitly authorised one-line fix to its own cancellation test. Memo, plan and
 acceptance rules are unchanged. The earlier design/status documents are archived
 locally, outside this repository. See
-[final snapshot review](../archive/reviews/codex-third-plan-1314-review.md) for evidence and bounds.
+[final snapshot review](../archive/reviews/lifecycle-review.md) for evidence and bounds.
 
 ## 3.1 Automated enrolment and issuance — verified
 

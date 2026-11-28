@@ -106,7 +106,7 @@ def test_the_supplement_gets_its_stored_verdicts_and_re_exports_the_same(tmp_pat
 def test_the_files_the_second_checker_read_were_not_regenerated() -> None:
     import hashlib
 
-    recorded = json.loads((ROOT / "archive" / "verification" / "2026-11-24-codex-third-plan"
+    recorded = json.loads((ROOT / "archive" / "verification" / "first-conformance-pass"
                            / "conformance-first.json").read_text())["inputs"]
     for name in ("schemas.json", "objects.json", "lifecycle.json", "messages.json"):
         assert hashlib.sha256((SUITE / name).read_bytes()).hexdigest() == recorded[name], name

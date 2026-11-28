@@ -55,7 +55,7 @@ After a credential expires, the party enrols again with a new code.
 If a key is lost or revoked, only an administrator can recover the name, and every earlier key of that name is revoked first.
 % source: src/nlip_trail/lifecycle.py (policies 2, 3, 5)
 In the evaluated deployment, an agent loads a replacement key only when it restarts.
-% source: src/nlip_trail/lifecycle_deploy.py (module docstring); docs/third-plan-design.md ("Keys switch by restarting agents")
+% source: src/nlip_trail/lifecycle_deploy.py (module docstring); docs/lifecycle-design.md ("Keys switch by restarting agents")
 Independently of the credential, a party stops trusting an organisation as soon as the organisation is removed from its rules file.
 A user can also cancel one request: before it acts, the service asks the user's login server whether the request was cancelled.
 % source: docs/acceptance-rules.md, rules 10, 11
@@ -66,7 +66,7 @@ Enrolment, rotation and recovery each ask the login server for a credential and 
 The installing party therefore keeps the new key as pending until the key and its credential are both installed.
 On a retry, it first asks the login server, with a signed query that changes nothing, whether a credential was already issued for the pending key.
 If so, it installs that pair and requests no further key.
-% source: src/nlip_trail/lifecycle_deploy.py (_pending, _adopt, _write_atomic); src/nlip_trail/lifecycle.py ("credential" request); docs/third-plan-design.md, 3.1 and 3.3
+% source: src/nlip_trail/lifecycle_deploy.py (_pending, _adopt, _write_atomic); src/nlip_trail/lifecycle.py ("credential" request); docs/lifecycle-design.md, 3.1 and 3.3
 
 \subsection{Implementation on NLIP}
 We implement the design as one UIUC security extension, registered at the four hook positions of server ingress, server egress, client egress and client ingress.\footnote{Code and evaluation artifacts: repository address to be added.}
@@ -76,6 +76,6 @@ The sample chat agent that we adapted does not forward a request to another NLIP
 The login server is NLIP's development login server at commit 7b9fa9c with two added applications, one for key status and one for the lifecycle~\cite{nlip-iam}.
 The signed objects travel inside the NLIP message, whereas discovery, status and lifecycle operations use separate HTTPS endpoints.
 The repository also contains 348 test vectors with expected verdicts, and a second checker, written for Node without our Python code, matches all 348.
-% source: src/conformance/v1/ (178 + 40 + 101 + 29); archive/verification/2026-11-24-codex-1314-fresh/vm-conformance.json
+% source: src/conformance/v1/ (178 + 40 + 101 + 29); archive/verification/fresh-vm-run/vm-conformance.json
 This agreement covers the static format of the signed objects and messages, and the checker's author had seen parts of our code beforehand.
 % source: src/conformance/independent-node/README.md

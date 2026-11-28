@@ -10,11 +10,11 @@ under `archive/`.
 
 ## Added 27 November 2026: variation run of 22 November
 
-The [retained variation run](../archive/variation/2026-11-22-run1/) contains the
+The [retained variation run](../archive/variation/run1/) contains the
 original summary, raw requests, scorer outputs, labels and metadata. It remains
 part of the experiment record although its numerical findings are excluded from
 the short report. Read the summary with the
-[dated correction and disposition](../archive/variation/2026-11-22-run1/DISPOSITION-2026-11-27.md):
+[dated correction and disposition](../archive/variation/run1/DISPOSITION-2026-11-27.md):
 both agents were named in `changed_by` in 118 of 126 honest full-trail requests,
 not 126; semantic classifications remain unresolved; and the frozen exact-+2
 attack outcome is separate from the later any-increase analysis. No experiment

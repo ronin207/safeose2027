@@ -131,10 +131,10 @@ installed afresh. Receipts record this boundary.
 The retained host run's rotation counts (2, 2, 1), delays (7.81, 7.76, 6.90 seconds) and renewal
 median (13.8 ms, 20 samples) come from the host run begun at 2026-11-24 06:48:23 UTC
 (15:48:23 JST), retained in
-`archive/verification/2026-11-24-codex-1314-review/third_plan.md` and `.json`.
+`archive/verification/host-run/third_plan.md` and `.json`.
 The matching top-level `results/third_plan.*` files are convenient copies, not permanent
 run identifiers. Fresh-VM results are separately retained in
-`archive/verification/2026-11-24-codex-1314-fresh/vm-third_plan.*`.
+`archive/verification/fresh-vm-run/vm-third_plan.*`.
 Timings and the number of actions during the cache interval can vary between runs.
 
 Use a disposable copy so the evaluation cannot overwrite the retained top-level results.
@@ -191,7 +191,7 @@ PYTHONPATH=src .venv/bin/python src/evaluation/run_fault_checks.py \
 ### Historical driver and relocated paths
 
 The exact local-VM orchestration is retained in
-`archive/verification/2026-11-24-codex-1314-review/fresh_snapshot.sh`, with the
+`archive/verification/host-run/fresh_snapshot.sh`, with the
 original commands in the adjacent `commands.txt`. Both describe the 24 November
 snapshot, before the repository was reorganised, and are preserved unchanged.
 The absolute working-directory path in both files is the repository root (`.`)
@@ -207,9 +207,9 @@ When locating files named by those historical commands, use these mappings:
 | `tests/` | `src/tests/` |
 | `evaluation/` | `src/evaluation/` |
 | `conformance/` | `src/conformance/` |
-| `results/verification/2026-11-24-codex-1314-review/` | `archive/verification/2026-11-24-codex-1314-review/` |
-| `results/verification/2026-11-24-codex-1314-fresh/` | `archive/verification/2026-11-24-codex-1314-fresh/` |
-| `results/verification/2026-11-24-codex-third-plan/conformance-first.json` | `archive/verification/2026-11-24-codex-third-plan/conformance-first.json` |
+| `results/verification/2026-11-24-codex-1314-review/` | `archive/verification/host-run/` |
+| `results/verification/2026-11-24-codex-1314-fresh/` | `archive/verification/fresh-vm-run/` |
+| `results/verification/2026-11-24-codex-third-plan/conformance-first.json` | `archive/verification/first-conformance-pass/conformance-first.json` |
 
 These mappings locate retained inputs and evidence; they are not instructions to
 overwrite an archive or to substitute paths throughout the old driver. Current
