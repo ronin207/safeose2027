@@ -3,18 +3,17 @@
 
 \textbf{Limitations.}
 An administrator authorises each name, and trust and role rules are configured by hand.
-Renewal and rotation need no administrator approval while the current credential is valid and unrevoked; rotation also requires proof of possession of the new key. A thief holding the current key can therefore renew it or replace it with a key they control.
+Renewal and rotation need no administrator approval while the current credential is valid and unrevoked. Rotation also requires proof of possession of the new key. A thief holding the current key can therefore renew it or replace it with a key they control.
 % source: src/nlip_trail/lifecycle.py (renew, rotate, _current)
 Two parts of the lifecycle are not built: a login server's own key is not replaced, and a conversation token is tied to a name and not to a key, so it is not dropped when the key is rotated.
 % source: src/nlip_trail/lifecycle.py (policies 4, 6)
 Both organisations ran on one machine under one test certificate authority for localhost, and requests follow a single chain.
 % source: src/nlip_trail/deploy.py (one "nlip-trail demo CA"; certificates for localhost and 127.0.0.1)
-With cancellation checking enabled, the service asks the user's login server about every request, so it acts on nothing when that server is unreachable.
+With cancellation checking enabled, the service requires a fresh cancellation answer for each request and refuses it if that answer cannot be obtained.
 By default, replay memory does not survive a restart, and our lifecycle deployment keeps it on disk.
 The installation retry covers the interruptions that we tested, and not a power loss at an arbitrary moment, concurrent writers, or a private key damaged after its credential was issued.
-% source: docs/acceptance-rules.md, rules 9, 11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py (docstrings)
-Against relays and a client on NLIP's reference implementation, 7 of 7 live scenarios matched, and our service refused rebuilt, edited, repeated and unsigned requests. None of that code created or checked our signed objects.
-% source: results/interop.md (7 scenarios, 7 matches); src/interop/README.md (Limits)
+% source: docs/acceptance-rules.md, rules 9, 11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py (docstrings);
+% src/nlip_trail/extension.py (_prepare asks with fresh=True; _server_ingress refuses with status_unavailable)
 
 \textbf{Privacy.}
 By default, every agent's server can read the user's original request.
@@ -29,6 +28,3 @@ The user takes no extra step per request, an operator must provision keys and tr
 \textbf{Deployment.}
 Agents can adopt the extension one at a time through an opt-in route for parties without it, and a partly adopted path gives assurance for the adopted hops only.
 % source: docs/trade-offs.md; docs/adoption-design.md
-
-\textbf{Accountability.}
-When several agents reword a request, the notes do not single out the one that added harmful text.

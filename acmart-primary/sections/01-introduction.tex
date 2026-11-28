@@ -3,25 +3,26 @@
 The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} lets applications and agents exchange natural-language messages.
 A request can pass through a chain of agents that belong to different organisations, and the model in each agent may rewrite the request before forwarding it.
 
-Every party in such a chain must authenticate the others and the request's declared history while agents rewrite the request, and the chain must keep enforcing its rules while credentials are issued, replaced and revoked.
+Receivers in such a chain need to authenticate incoming senders and verify the request's declared history while agents rewrite the request.
+These checks must continue to enforce the configured trust rules as credentials are issued, replaced and revoked.
 
-Two observations motivate the work, both on UIUC's framework with no extension loaded (Section~\ref{sec:q1}).
-A session is an NLIP conversation between a caller and a receiver; its session code is carried in a conversation token.
-First, a client that possesses the session code of another client's session receives that session's earlier messages.
-Second, successive requests carry every one-time value (nonce) that the server issued earlier.
-% source: src/tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_one_time_values_are_all_resent_every_turn)
-We did not test whether a resent nonce is accepted twice.
+One observation on UIUC's framework with no extension loaded motivates the sender and session-binding checks.
+In our test application, a client that possesses another client's session code receives that session's earlier messages (Section~\ref{sec:q1}).
+When we pose the same takeover in our testbed, the extension refuses it (Section~\ref{sec:misuse}).
+% source: src/tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_takeover_in_the_demo_cast); results/scripted.md (02b_session_takeover)
 
-We address the problem with \emph{nlip-trail}, an identity integration for NLIP forwarding chains, and we evaluate it with three questions.
+We address the problem with \emph{nlip-trail}, an extension for NLIP forwarding chains, and we evaluate it with three questions.
 \begin{description}
-  \item[RQ1.] Which authentication and message-handling failures do we reproduce in the tested unextended implementation?
-  \item[RQ2.] What checks and audit evidence does the integration provide compared with the selected guidelines configuration?
-  \item[RQ3.] How does the integration behave, and what does it cost, during ordinary operation and credential changes?
+  \item[RQ1.] Which authentication and message-handling behaviours do we observe in the tested unextended implementation?
+  \item[RQ2.] What checks and audit evidence does the extension provide compared with the selected guidelines configuration?
+  \item[RQ3.] How does the extension behave, and what does it cost, during ordinary operation and credential changes?
 \end{description}
 Our contributions are as follows.
 \begin{itemize}
-  \item \textbf{Implementation.} Cross-organisation credential verification, credential lifecycle operations and an authenticated declared forwarding history, inside NLIP's message format and UIUC's extension hooks.
-  \item \textbf{Comparison.} Against the selected guidelines configuration, we show which misuse cases each configuration enforces, and that carrying the signed history changes how evidence reaches the client, while a matched audit with disclosed evidence identifies the same agent under both.
-  \item \textbf{Verification.} In the tested sequences, lifecycle operations and recovery from interrupted installation behave as specified, and a second checker written without our code agrees on 348 shared conformance vectors.
+  \item \textbf{Extension.} We combine cross-organisation credential verification and lifecycle operations with checks of the declared forwarding history before the service acts. The client receives the signed original, notes and service receipt with the reply.
+  \item \textbf{Comparison.} We evaluate enforcement and later attribution separately against the selected guidelines configuration, and measure the cost of delivering the signed history to the client.
+  \item \textbf{Verification.} We verify credential transitions and recovery from interrupted installation in the tested sequences. A second checker written without importing our Python code agrees on 348 shared conformance vectors.
+  % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json; archive/verification/fresh-vm-run/vm-conformance.json
 \end{itemize}
-We build on existing mechanisms: the sender proof follows DPoP~\cite{rfc9449}, the chain of notes follows ARC~\cite{rfc8617}, and signed delegation ancestry~\cite{ancestry} already records forwarding history.
+We draw on the proof-of-possession approach of Demonstrating Proof of Possession (DPoP)~\cite{rfc9449} and the linked authentication records of Authenticated Received Chain (ARC)~\cite{rfc8617}.
+Signed delegation ancestry~\cite{ancestry} already records forwarding history.

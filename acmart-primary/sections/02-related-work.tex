@@ -2,7 +2,7 @@
 \label{sec:related}
 
 \textbf{NLIP.}
-ECMA-430 defines the message format, including a token field whose meaning it leaves to the endpoints~\cite{ecma430}.
+ECMA-430 defines the message format, including token submessages whose contents are opaque to the protocol~\cite{ecma430}.
 ECMA-434 requires a client to authenticate the agent it contacts~\cite{ecma434}.
 The security guidelines recommend sender-bound tokens, short token lifetimes, key rotation and revocation, and they also cover delegated flows and logging along a chain~\cite{nlip-guidelines}.
 UIUC's security extensions provide hooks at the entry and exit of an agent and do not cover what the agent does in between~\cite{uiuc-extensions}.
@@ -14,11 +14,13 @@ DPoP binds a token to a key held by its sender~\cite{rfc9449}.
 HTTP Message Signatures sign selected parts of a request, and such a signature can remain verifiable when intermediaries forward the request~\cite{rfc9421}.
 
 \textbf{Signed records of forwarding.}
-ARC adds a signed record at each server that forwards an email~\cite{rfc8617}.
-Signed delegation ancestry has each operator sign the outputs it releases, and in its co-signed variant both operators sign each hand-off~\cite{ancestry}.
+ARC lets participating mail handlers append signed authentication assessments as a message is forwarded~\cite{rfc8617}.
+A deployer hosts an agent and controls its signing key.
+Signed delegation ancestry has each deployer's runtime sign its released outputs.
+Its co-signed variant requires both deployers to sign a cross-deployer edge~\cite{ancestry}.
 
 \textbf{Context within one trust domain.}
 OAuth Transaction Tokens carry the context of one request through the services of a single trust domain~\cite{transaction-tokens}.
 
-Our work applies the first two categories inside NLIP's message format, with credentials from NLIP's login server.
-Section~\ref{sec:evaluation} runs it against the guidelines' combination of DPoP and signed requests, and compares it with delegation ancestry and Transaction Tokens by analysis only.
+We apply the first two categories inside NLIP's message format, with credentials from NLIP's login server.
+In Section~\ref{sec:evaluation}, we run the extension against our selected guidelines configuration and compare it with delegation ancestry and Transaction Tokens by analysis only.

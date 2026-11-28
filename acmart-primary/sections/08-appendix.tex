@@ -3,14 +3,16 @@
 
 This appendix specifies the fields that are signed in the objects of Section~\ref{sec:objects} and the comparisons that a receiver makes.
 
-Let $\mathsf{H}$ be SHA-256 over canonical JSON (RFC 8785).
+Let $\mathsf{H}$ be SHA-256 over canonical JSON (RFC 8785)~\cite{rfc8785}.
 We write $\mathsf{Sig}_X(\cdot)$ for a signed object, which consists of the listed fields and an Ed25519 signature under the key of $X$, so that the hash of a signed object covers its signature.
 The equations below are schematic and omit the object's type and version, the signer's name and key identifier, and issuance times.
 
 For an NLIP message $M$, let $\mathsf{c}(M)$ be its content, comprising every part except NLIP token parts and our envelope.
 Let $\mathsf{w}(M)$ be the message without our envelope, retaining the token parts.
 % source: src/nlip_trail/core.py (content_of drops every part of format token; wire_of keeps them)
-Let $\mathsf{e}(M)$ be the original, the notes and the receipt in the envelope, together with one further field that is empty in the configuration described here.
+Let $\mathsf{e}(M)$ be the original, the notes and the receipt in the envelope, together with the \texttt{grant} field used for a login-server-issued token in a comparison design.
+That field is null in the configuration described here, and its null value is included in the hash.
+% source: src/nlip_trail/core.py (trail_part, grant schema); src/nlip_trail/extension.py (_ingress_extra)
 The content $m_i$ of Section~\ref{sec:objects} is $\mathsf{c}(M_i)$ for the request $M_i$ that $F_i$ sends.
 Let $F_0 = C$ and $F_{n+1} = S$.
 One request with identifier $r$ and its reply use four types of signed object:
@@ -41,5 +43,5 @@ Each note also states $d_i$ correctly and carries a valid time. No party appears
 A party accepts a reply only if the sender proof of the expected peer verifies, is recent, and matches the hashes of the reply's message and envelope.
 It then requires $q$ to equal the $j$ of its pending request, which binds the reply to that request and does not by itself authenticate the sender.
 The client then verifies $\rho$, compares it with the original that it saved and with the returned notes, and verifies the returned history again up to the content that $\rho$ says the service acted on.
-If the content of the reply differs from the hash in $\rho$, the client reports that the reply was reworded and does not refuse it.
+If the hash of the reply content differs from the result hash in the receipt, the client reports that the reply was reworded and does not refuse it.
 % source: src/nlip_trail/core.py (verify_reply); src/nlip_trail/extension.py (_client_ingress)

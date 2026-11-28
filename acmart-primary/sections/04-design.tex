@@ -9,6 +9,7 @@ First, an administrator of the organisation authorises enrolment by issuing a on
 Second, the party $X$ creates its own key pair and proves to its organisation's login server $L$ that it holds the private key.
 Third, $L$ issues a credential with an expiry time,
 \[ c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}}). \]
+Here, $\mathsf{Sig}_L$ denotes the listed fields signed with the login server's Ed25519 key.
 % source: src/nlip_trail/lifecycle.py (policy 1); src/conformance/v1/schemas.json (cred)
 Each party holds its own credential, as Figure~\ref{fig:model} shows.
 
@@ -25,7 +26,7 @@ If $L$ cannot be reached and no fresh answer is remembered, the key is refused.
 
 \subsection{Signed Objects and Acceptance}
 \label{sec:objects}
-This section and Appendix~\ref{app:objects} describe the default full-trail configuration.
+This section and Appendix~\ref{app:objects} describe the default full-trail configuration, in which requests carry the client's signed original and the forwarding agents' signed notes.
 One request and its reply use four signed objects, which are the blocks in Figure~\ref{fig:model}.
 Let $m_0$ be the content of the user's request and $m_i$ the content of the request that agent $F_i$ sends.
 The \emph{original} $o$ is $m_0$ signed by the client and addressed to the first agent, and it is the same on every hop.
@@ -35,17 +36,15 @@ The \emph{receipt} $\rho$ is signed by the service and records the original and 
 A request carries $\pi$, $o$ and the notes so far, and the reply carries all four, as steps 1 to 4 of Figure~\ref{fig:model} show.
 
 A receiver accepts a request only if four checks pass, each of which serves a goal of Section~\ref{sec:problem}.
-(1)~\emph{Sender} (G2). The sender proof verifies under the sender's key, is recent, names this receiver and matches the message. Its one-time identifier has not been accepted before. An existing session must be bound to that sender; a new session is bound on acceptance. A stolen login token or session code alone is therefore insufficient to impersonate its owner.
+(1)~\emph{Sender} (G2). The sender proof verifies under the sender's key, is recent, names this receiver and matches the message. Its one-time identifier has not been accepted before. An existing session must be bound to that sender. A new session is bound on acceptance. A stolen login token or session code alone is therefore insufficient to impersonate its owner.
 (2)~\emph{Original} (G1 for the client, G2). The original is signed by the client, is unexpired, and was not seen before.
 (3)~\emph{History} (G3). The notes form an unbroken chain from the original to the received content, in which each note is signed by the party that the previous object addressed, and no party appears twice.
 (4)~\emph{Credentials} (G4). Every signer holds an unexpired credential from a trusted login server, is allowed in its role, and its key is reported as good.
 % goal labels: the four goals of Section 3; added 26 Nov 2026, for independent verification
 Before it acts, the service also checks its own credential and whether the user cancelled the request (Section~\ref{sec:lifecycle}).
 On the return path, each party accepts only the expected peer's reply to its pending request. After the service acts, the client authenticates its signed receipt and verifies the returned history against the saved original. Reworded reply content is reported rather than refused.
-Appendix~\ref{app:objects} specifies the fields of each object and the complete checks.
 
 In the example of Section~\ref{sec:problem}, $\nu_1$ binds $m_0$ to $m_1$ under the key of $F_1$ and $\nu_2$ binds $m_1$ to $m_2$ under the key of $F_2$, so the service can check that $m_2$, on which it acts, descends from $m_0$ through the two named agents.
-The notes are a signed account of what each agent received and sent, and not proof that a rewrite was correct.
 
 \subsection{Credential Lifecycle}
 \label{sec:lifecycle}
@@ -56,9 +55,9 @@ If a key is lost or revoked, only an administrator can recover the name, and eve
 % source: src/nlip_trail/lifecycle.py (policies 2, 3, 5)
 In the evaluated deployment, an agent loads a replacement key only when it restarts.
 % source: src/nlip_trail/lifecycle_deploy.py (module docstring); docs/lifecycle-design.md ("Keys switch by restarting agents")
-Independently of the credential, a party stops trusting an organisation as soon as the organisation is removed from its rules file.
+Each party reloads its trust rules at the next extension hook and rejects messages that depend on a removed organisation.
 A user can also cancel one request: before it acts, the service asks the user's login server whether the request was cancelled.
-% source: docs/acceptance-rules.md, rules 10, 11
+% source: docs/acceptance-rules.md, rules 10, 11; src/nlip_trail/extension.py (_prepare calls the rules reloader); src/nlip_trail/deploy.py (reload_rules)
 Cancellation checking is configurable in the extension and enabled at the service in the evaluated deployment, and disabling it also removes the enforcement of request cancellation.
 % source: src/nlip_trail/extension.py (check_cancel); src/nlip_trail/deploy.py (enabled for the service outside the sender-proof-only profile)
 
@@ -69,7 +68,7 @@ If so, it installs that pair and requests no further key.
 % source: src/nlip_trail/lifecycle_deploy.py (_pending, _adopt, _write_atomic); src/nlip_trail/lifecycle.py ("credential" request); docs/lifecycle-design.md, 3.1 and 3.3
 
 \subsection{Implementation on NLIP}
-We implement the design as one UIUC security extension, registered at the four hook positions of server ingress, server egress, client egress and client ingress.\footnote{Code and evaluation artifacts: repository address to be added.}
+We implement the design as one UIUC security extension, registered at the four hook positions of server ingress, server egress, client egress and client ingress.\footnote{Code and evaluation artifacts: \url{https://github.com/ronin207/safeose2027.git}.}
 UIUC's client egress hook sees only the outgoing session, so our forwarding code inside the agent links the request that an agent received to the request that it sends.
 The sample chat agent that we adapted does not forward a request to another NLIP agent, so we wrote the forwarding agent on top of its model client~\cite{nlip-soln}.
 % source: docs/evidence-ledger.md (nlip_soln, selected files)
@@ -78,4 +77,5 @@ The signed objects travel inside the NLIP message, whereas discovery, status and
 The repository also contains 348 test vectors with expected verdicts, and a second checker, written for Node without our Python code, matches all 348.
 % source: src/conformance/v1/ (178 + 40 + 101 + 29); archive/verification/fresh-vm-run/vm-conformance.json
 This agreement covers the static format of the signed objects and messages, and the checker's author had seen parts of our code beforehand.
+\looseness=-1 % layout: ends this paragraph one line earlier; no wording changed
 % source: src/conformance/independent-node/README.md

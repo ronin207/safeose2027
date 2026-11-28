@@ -1,11 +1,12 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We implemented and evaluated an identity integration for NLIP forwarding chains.
-It verifies each party's credential and the declared forwarding history at the service, and it returns the signed evidence to the client with the reply.
+We implemented and evaluated an identity extension for NLIP forwarding chains.
+It verifies the client's signed original and the declared forwarding history before the service acts, and it returns this evidence with the service's signed receipt to the client.
 In the tested sequences, replacement keys carried later requests, and interrupted installations finished with the key and credential already issued.
 Carrying the signed history enlarges messages, and remembered key status leaves a period after a revocation in which the service still acts.
 
 \textbf{Future work.}
 Further evaluation could place organisations on separate networks and have an independent implementation create and verify the signed objects.
-Further extensions could support login-server key replacement and branching requests; an operator study could assess provisioning and trust-rule usability.
+Further extensions could support login-server key replacement and branching requests.
+An operator study could assess provisioning and trust-rule usability.
