@@ -1,0 +1,40 @@
+{
+ "date": "2026-11-30",
+ "request": "Order 2 boxes of A4 paper for the Tokyo office.",
+ "rows": [
+  {
+   "design": "full",
+   "actions": 1,
+   "outcome": "VALID",
+   "accepted": true,
+   "chain_ok": true,
+   "signers": [
+    "assistant@orga",
+    "gobetween@orgb"
+   ],
+   "service": "service@orgb",
+   "changed_by": [
+    "assistant@orga",
+    "gobetween@orgb"
+   ],
+   "intermediate_text_held": false,
+   "findings": []
+  },
+  {
+   "design": "wire+bind",
+   "actions": 1,
+   "client_records": 2,
+   "outcome": "refused",
+   "code": "audit_incomplete",
+   "detail": "missing sent/accepted/replied observation"
+  },
+  {
+   "design": "wire9421",
+   "actions": 1,
+   "client_records": 2,
+   "outcome": "refused",
+   "code": "audit_incomplete",
+   "detail": "missing sent/accepted/replied observation"
+  }
+ ]
+}

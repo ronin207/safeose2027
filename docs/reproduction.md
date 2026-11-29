@@ -78,6 +78,7 @@ Each row is one result in the report. A row that names a file under `results/` r
 | 38 fault checks | `PYTHONPATH=src .venv/bin/python src/evaluation/run_fault_checks.py` | 38 results as JSON on standard output |
 | Revocation window: how long a revoked key stays usable | `.venv/bin/python src/evaluation/run_enforcement.py` | `results/enforcement.md` |
 | Cancellation | `.venv/bin/python src/evaluation/run_timings.py` | `results/timings.md` |
+| Audit from the client's records alone (Section 5.1) | `.venv/bin/python src/evaluation/run_client_only_audit.py` | `results/client_only_audit.md` |
 | Reply lost after the service acted (Section 5.1) | `.venv/bin/python src/evaluation/run_lost_reply.py` | `results/lost_reply.md` |
 | Live run with NLIP's reference implementation | `./src/interop/setup_reference.sh` then `.venv/bin/python src/interop/run_interop.py` | `results/interop.md` |
 | 348 conformance vectors | `.venv/bin/python src/conformance/v1/check_static.py` and `node src/conformance/independent-node/check.mjs` | verdicts on standard output |
