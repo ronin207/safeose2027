@@ -91,8 +91,14 @@ Two results need a local model. Both need Ollama and qwen3.5:9b.
 
 ## All recorded runs
 
+The local-model demo needs Ollama running with `qwen3.5:9b` pulled. In part 3,
+the assistant uses the model but the go-between's added order is scripted.
+The demo prints to the terminal; it does not overwrite the saved output below.
+Runtime, wording and actions after revocation can differ between runs.
+
 | Result | Command | Output |
 | --- | --- | --- |
+| Four-part demo with a local model and a scripted attack step | `.venv/bin/python -m nlip_trail.demo --model qwen3.5:9b` | Standard output; [saved 29 November run](../results/demo_model.md) |
 | Misuse table, bytes, time per check | `.venv/bin/python src/evaluation/run_scripted.py` | `results/scripted.md` |
 | Real-model runs, first plan, 12 requests (what the models wrote; timing superseded by the repeated run below) | `.venv/bin/python src/evaluation/run_models.py` | `results/models.md`, `results/models.json` |
 | Real-model runs, second plan, 12 requests (timing superseded by the repeated run below) | `.venv/bin/python src/evaluation/run_models.py --plan 2` | `results/models_plan2.md`, `results/models_plan2.json` |
