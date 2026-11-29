@@ -119,8 +119,8 @@ The draft points to OAuth identity and authorization chaining for cross-domain u
 % source: docs/analysis-transaction-tokens.md
 
 \begin{rqanswer}{RQ2}
-  \item Unlike the guidelines baseline, the extension refuses an unsigned rewrite and a request missing a note.
-  \item Audits name the same agent. Ours returns the evidence.
+  \item It verifies the declared history before the service acts.
+  \item It returns signed evidence with the reply. With logs disclosed, the matched audit finds no additional attribution.
   \item It cannot show that every actual participant was recorded.
 \end{rqanswer}
 
@@ -179,7 +179,7 @@ Table~\ref{tab:cost} compares the extension with the guidelines configuration.
 The timings establish no consistent speed advantage across the two settings.
 Returning the signed evidence with the reply makes it available to the client at once and reduces what an audit must collect, and the messages grow accordingly.
 The byte counts cover the stated representations and not a deployment's total traffic or storage: they exclude TLS framing, HTTP start lines and login-server traffic, and a verifier's outside inputs are counted separately.
-The smaller audit files also depend on the representations compared.
+The baseline's audit files also include issuer token logs.
 % source: results/audit_comparison.md (notes below the table)
 
 Table~\ref{tab:chain} reports two measurements from one model run, whose baseline is NLIP as shipped and not the guidelines configuration.
