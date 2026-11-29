@@ -45,3 +45,65 @@ It then requires $q$ to equal the $j$ of its pending request, which binds the re
 The client then verifies $\rho$, compares it with the original that it saved and with the returned notes, and verifies the returned history again up to the content that $\rho$ says the service acted on.
 If the hash of the reply content differs from the result hash in the receipt, the client reports that the reply was reworded and does not refuse it.
 % source: src/nlip_trail/core.py (verify_reply); src/nlip_trail/extension.py (_client_ingress)
+
+\section{Measurement Details}
+\label{app:measure}
+
+Table~\ref{tab:env} lists the environment that each result file records.
+
+\begin{table}[h]
+  \caption{Recorded environment of each group of results.}
+  \label{tab:env}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Results & System & Python & Node \\
+    \midrule
+    Table~\ref{tab:misuse}, Table~\ref{tab:cost} TLS, cancellation & n.r., aarch64 & 3.12.3 & n.r. \\
+    Matched audit, Table~\ref{tab:cost} in-process & Linux 6.8, aarch64 & 3.12.3 & n.r. \\
+    Revocation delay & n.r. & n.r. & n.r. \\
+    Model runs, Table~\ref{tab:chain} & Linux, aarch64 & n.r. & n.r. \\
+    Lifecycle, host & macOS 27.0.1, arm64 & 3.12.15 & 26.10.0 \\
+    Lifecycle, virtual machine & Ubuntu 24.04.5, aarch64 & 3.12.3 & 22.14.0 \\
+    Reference stack & n.r. & 3.12.16 & 26.13.1 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \raggedright\footnotesize
+  n.r.: not recorded with the result. Runs are dated 21 November 2026, except the lifecycle runs (24 November) and the reference-stack run (27 November).
+  % source: headers of results/scripted.md, results/guidelines.md, results/plan_cases.md, results/timings.md (Python 3.12.3, aarch64; no operating system named);
+  % results/audit_comparison.receipt.json (platform Linux-6.8.0-147-generic-aarch64-with-glibc2.39, python 3.12.3);
+  % results/enforcement.md (date only); results/models_repeated.md and results/per_agent.md (aarch64 Linux, qwen3.5:9b through Ollama);
+  % archive/verification/host-run/third_plan.json (macOS-27.0.1-arm64, python 3.12.15) and conformance.json (node v26.10.0);
+  % archive/verification/fresh-vm-run/vm-environment.log (Ubuntu 24.04.5 LTS), vm-third_plan.json (python 3.12.3), vm-conformance.json (node v22.14.0);
+  % results/interop.md and .json (Python 3.12.16, Node v26.13.1).
+  % No missing value is filled in from another run, a shared date or the current machine. Host processor and memory are not recorded with these runs and are left out.
+\end{table}
+
+Table~\ref{tab:spread} gives the spread behind the request times of Table~\ref{tab:cost} and adds the RFC 9421 variant.
+That variant has medians of 18.4\,ms over TLS and 11.3\,ms in process, with 7,657 message bytes and 37,204 audit-file bytes per request.
+In these runs, the RFC 9421 variant preserves the direction of the median timing and byte comparisons with the extension.
+Its in-process request-time range overlaps the extension's range.
+% source: results/guidelines.md ("Time per request over TLS": 17.3 (17.1 to 17.6), 18.3 (18.1 to 18.5), 18.4 (18.3 to 18.6));
+% results/audit_comparison.md (wire9421 row: 37204, 7657, 11.27); results/audit_comparison.json (seconds per record, 15 per design:
+% full 12.57 to 16.39 ms, wire+bind 9.93 to 12.34 ms, wire9421 10.45 to 13.78 ms)
+
+\begin{table}[h]
+  \caption{Lowest and highest request times behind Table~\ref{tab:cost}.}
+  \label{tab:spread}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Design & TLS, scripted & In-process \\
+    \midrule
+    Ours & 17.1 to 17.6\,ms & 12.6 to 16.4\,ms \\
+    Guidelines, detached signature & 18.1 to 18.5\,ms & 9.9 to 12.3\,ms \\
+    Guidelines, RFC 9421 & 18.3 to 18.6\,ms & 10.5 to 13.8\,ms \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \raggedright\footnotesize
+  TLS: lowest and highest of five run medians, with 40 requests per run. In-process: lowest and highest of 15 requests in the matched audit. These ranges describe observed spread, not uncertainty in the medians.
+\end{table}

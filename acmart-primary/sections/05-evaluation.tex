@@ -6,7 +6,7 @@ In the \emph{in-process} setting, all parties run in one process with scripted r
 In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine, with either scripted rewrites or the local model \texttt{qwen3.5:9b} at temperature 0.
 % source: headers of results/plan_cases.md, results/scripted.md, results/models_repeated.md, results/third_plan.md
 Our main baseline is the \emph{guidelines configuration}: our implementation of selected NLIP guideline controls, including DPoP-bound tokens and detached JSON Web Signatures (JWS).
-We also evaluate a variant using RFC 9421 HTTP Message Signatures.
+We also evaluate a variant using RFC 9421 HTTP Message Signatures (Appendix~\ref{app:measure}).
 Both variants retain every signed request and reply, which exceeds the guidelines' minimum logging.
 % source: docs/baseline-profile.md
 We use \emph{NLIP as shipped} to mean NLIP with UIUC's framework and no extension loaded.
