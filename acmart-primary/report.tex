@@ -75,23 +75,18 @@ The service at the end of the chain then acts on words that the user did not wri
 Receivers in such a chain therefore need to authenticate incoming senders and verify the request's declared history while agents rewrite the request.
 These checks must continue to enforce the configured trust rules as credentials are issued, replaced and revoked.
 
-In our test application on UIUC's unextended framework, a client that copies another client's session code, the identifier of a conversation, receives that conversation's earlier messages (Section~\ref{sec:q1}).
-The extension refuses the corresponding takeover in our testbed (Section~\ref{sec:misuse}).
-% source: src/tests/test_upstream_issues.py (test_copied_session_code_takes_over_the_session, test_takeover_in_the_demo_cast); results/scripted.md (02b_session_takeover)
-
-We address the problem with \emph{nlip-trail}, an extension for NLIP forwarding chains, and we evaluate it with three questions.
+We address the problem with \emph{nlip-trail}, an extension for NLIP forwarding chains, and we evaluate it with two questions.
 \begin{description}
-  \item[RQ1.] Which authentication behaviour do we observe in the tested unextended implementation?
-  \item[RQ2.] What checks and audit evidence does the extension provide compared with the selected guidelines configuration?
-  \item[RQ3.] How does the extension behave, and what does it cost, during ordinary operation and credential changes?
+  \item[RQ1.] What checks and audit evidence does the extension provide compared with the selected guidelines configuration?
+  \item[RQ2.] How does the extension behave, and what does it cost, during ordinary operation and credential changes?
 \end{description}
 Our contributions are as follows.
 \begin{itemize}
   \item \textbf{Extension.} We combine cross-organisation credential verification and lifecycle operations with checks of the declared forwarding history before the service acts. The client receives the signed original, the agents' forwarding notes and the service's receipt with the reply.
   \item \textbf{Comparison.} We compare live checks and later attribution separately. With the extension, the client verifies the declared history from the reply, without the other parties' logs, at about three times the message bytes. The selected guidelines configuration keeps its signed evidence in those logs. Both identify the same agent in an audit with all parties' logs disclosed.
   % source: results/plan_cases.md (live checks, compared in Section 5.2); results/audit_comparison.md (evidence returned with the reply or kept in logs; matched attribution; 20,931 versus 7,270 message bytes)
-  \item \textbf{Verification.} We verify credential transitions and recovery from interrupted installation in the tested sequences. A second checker written without importing our Python code agrees on 348 shared conformance vectors covering static checks of signed objects and messages.
-  % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json; archive/verification/fresh-vm-run/vm-conformance.json
+  \item \textbf{Verification.} We verify credential transitions and recovery from interrupted installation in the tested sequences.
+  % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json
 \end{itemize}
 % Figure 1 belongs to Section 3. A two-column figure appears on the page after the one where LaTeX meets it,
 % so it is placed here, on page 1, to land at the top of page 2 beside Section 3.
@@ -238,7 +233,7 @@ Each organisation runs an NLIP login server.
 \looseness=-1 % layout: ends this paragraph one line earlier; no wording changed
 
 \textbf{Attacker.}
-The attacker may control the network between two parties, hold a stolen login token or session code, be one of the forwarding agents, or be an agent whose key was revoked.
+The attacker may control the network between two parties, hold a stolen login token or session code (the identifier of an NLIP conversation, carried in a conversation token), be one of the forwarding agents, or be an agent whose key was revoked.
 The attacker does not hold the client's signing key.
 The evaluation assumes honest login servers and correctly executing client and service checks.
 \looseness=-1 % layout: ends this paragraph one line earlier; no wording changed
@@ -343,7 +338,7 @@ This agreement covers the static format of the signed objects and messages, and 
 \label{sec:evaluation}
 % The variation run is not reported here.
 
-The evaluation answers RQ1 to RQ3 in turn, in two settings.
+The evaluation answers RQ1 and RQ2 in turn, in two settings.
 In the \emph{in-process} setting, all parties run in one process with scripted rewrites.
 In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine, with either scripted rewrites or the local model \texttt{qwen3.5:9b} at temperature 0.
 % source: headers of results/plan_cases.md, results/scripted.md, results/models_repeated.md, results/third_plan.md
@@ -351,7 +346,7 @@ Our main baseline is the \emph{guidelines configuration}: our implementation of 
 We also evaluate a variant using RFC 9421 HTTP Message Signatures.
 Both variants retain every signed request and reply, which exceeds the guidelines' minimum logging.
 % source: docs/baseline-profile.md
-We use \emph{NLIP as shipped}, or unextended, to mean NLIP with UIUC's framework and no extension loaded.
+We use \emph{NLIP as shipped} to mean NLIP with UIUC's framework and no extension loaded.
 A service action in these experiments records the received request in the test service's action log.
 It does not place an external order.
 % source: src/nlip_trail/agents.py (ActingService.handle appends to actions); src/nlip_trail/deploy.py (actions.jsonl)
@@ -359,24 +354,7 @@ We obtained the lifecycle results on the host and on a fresh virtual machine.
 In the lifecycle runs, we enrol parties using one-time codes. In the other experiments that use credentials, we provision their keys and credentials centrally through the test harness.
 % source: src/nlip_trail/deploy.py (provision); src/nlip_trail/lifecycle_deploy.py (enrol)
 
-\subsection{RQ1: Observed Behaviour in the Unextended Implementation}
-\label{sec:q1}
-We run UIUC's server and client classes unchanged at commit a93b66c, with no extension loaded, over an in-process transport.
-The test application returns the earlier messages of a conversation.
-% source: src/tests/test_upstream_issues.py (class Notebook, client_for)
-
-\textbf{Session takeover.}
-A session is an NLIP conversation between a caller and a receiver. Its session code is carried in a conversation token.
-A second client copies the session code from one message of the first client and sends its own message with that code.
-The reply contains the first client's earlier message.
-% source: test_copied_session_code_takes_over_the_session
-
-\begin{rqanswer}{RQ1}
-  \item In the tested implementation, possession of a session code suffices to read that session.
-  \item This is an observation about one commit and one test application.
-\end{rqanswer}
-
-\subsection{RQ2: Checks and Evidence Compared with the Guidelines Configuration}
+\subsection{RQ1: Checks and Evidence Compared with the Guidelines Configuration}
 \label{sec:misuse}
 
 \begin{table}[t]
@@ -419,15 +397,10 @@ A revoked agent (case 9) is refused only once the receiver holds no remembered g
 In case 10, our record names the agent that changed the text only when a single agent changed it, and the case can satisfy all four goals although the meaning of the request changed.
 No configuration, including ours, detects an unrecorded party that rewrites the request behind an agent that does sign.
 % source: results/scripted.md (12_unrecorded_helper_rewrites)
-Separately from the table, the session takeover of RQ1, posed in our testbed, is acted on as shipped and refused with the extension.
+Separately from the table, we ran UIUC's framework at commit a93b66c with no extension loaded and a test application of ours that returns a conversation's earlier messages. A second client that sent a message carrying the first client's session code received the first client's earlier message.
+% source: src/tests/test_upstream_issues.py (class Notebook, client_for, test_copied_session_code_takes_over_the_session)
+In our testbed, the second client's message in this takeover is acted on as shipped and refused with the extension.
 % source: results/scripted.md (02b_session_takeover); src/tests/test_upstream_issues.py (test_takeover_in_the_demo_cast)
-
-\textbf{Reference-stack compatibility.}
-In seven live scenarios using relays and a client on NLIP's reference implementation~\cite{nlip-sdk,nlip-server,nlip-client}, every outcome matched its expected result.
-These results include compatibility failures: an unmapped redirect prevented delivery, and a strict parser rejected a reply after the service had acted.
-Relays that preserved the message allowed a request to complete, and the service refused rebuilt, edited, repeated and unsigned requests in the corresponding tests.
-The reference code did not create or verify our signed objects, so these tests establish transport compatibility under the tested conditions rather than independent verification of the extension.
-% source: results/interop.md (seven scenarios, including redirect-unmapped and keep-null-label); src/interop/README.md (Limits)
 
 \textbf{Accountability.}
 A refusal does not say who is responsible, and a missed case can still leave evidence for an audit.
@@ -446,13 +419,13 @@ For cross-deployer edges, its co-signed variant covers the receiver's output has
 Our notes do not carry that endorsement.
 % source: docs/analysis-delegation-ancestry.md; arXiv:2608.30387v1, Section V-D (edge manifest binds every child field, including the output hash)
 
-\begin{rqanswer}{RQ2}
+\begin{rqanswer}{RQ1}
   \item It verifies the declared history before the service acts.
   \item It returns signed evidence with the reply. With logs disclosed, the matched audit finds no additional attribution.
   \item It cannot show that every actual participant was recorded.
 \end{rqanswer}
 
-\subsection{RQ3: Operating Behaviour and Cost}
+\subsection{RQ2: Operating Behaviour and Cost}
 \label{sec:q3}
 
 \begin{table}[t]
@@ -478,28 +451,6 @@ Our notes do not carry that endorsement.
   % results/audit_comparison.json (15 records per design: modes full, wire+bind, wire9421)
 \end{table}
 
-\begin{table}[t]
-  \caption{End-to-end differences and extension hook times by forwarding-chain length in one model run over TLS.}
-  \label{tab:chain}
-  \small
-  \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{@{}crlr@{}}
-    \toprule
-    Agents & Shipped median & Difference from shipped & Hook time/agent \\
-    \midrule
-    1 & 0.78\,s & $+63$\,ms ($-24$ to $+149$) & 9.6\,ms \\
-    2 & 2.11\,s & $+118$\,ms ($-163$ to $+400$) & 21.4\,ms \\
-    3 & 3.45\,s & $+333$\,ms ($+95$ to $+571$) & 29.1\,ms \\
-    \bottomrule
-  \end{tabular}
-  \par\smallskip
-  \raggedright\footnotesize
-  Differences are paired means with normal-approximation 95\% intervals over 24 matched pairs per chain length in one run. Shipped: no extension loaded. Hook time/agent: the medians of an agent's four hooks summed, then averaged over the forwarding agents.
-  % source: results/per_agent.md (run of 2026-11-21, qwen3.5:9b, 24 requests per cast and chain length, 24 pairs per row);
-  % src/evaluation/run_per_agent.py (interval: mean plus or minus 1.96 standard errors;
-  % per_agent_hooks: the four hook medians summed per forwarding agent, then averaged)
-\end{table}
-
 \textbf{Ordinary operation.}
 We ran 12 distinct honest requests twice each, with a local model writing each agent's request. The model reworded all 24, and the extension accepted all 24.
 % source: results/models_repeated.md; src/evaluation/run_models.py (REQUESTS has 12 entries, run with --rounds 2)
@@ -512,11 +463,6 @@ Message bytes sum NLIP request and reply bodies and headers across all hops, exc
 Audit-file bytes sum the parties' saved files and, for the baseline, issuer token logs.
 The baseline's saved files are about twice the extension's; they hold every signed request and reply and the issuer token logs, a retention level that we chose.
 % source: results/audit_comparison.md (notes below the table); src/evaluation/run_audit_comparison.py (http_bytes, file_bytes and trust_bytes are computed separately)
-
-In Table~\ref{tab:chain}, the end-to-end difference compares pairs of whole requests with identical final text, and its intervals are wide.
-The hook time covers only our extension; it includes login-server waits and excludes the transport of larger messages.
-The end-to-end difference therefore includes variability outside the hooks. Hook time per agent rises with chain length here; the cause is not isolated.
-% source: results/per_agent.json (hook_ms_per_agent: 9.6; 26.0 and 16.8; 27.9, 31.5 and 28.0); results/per_agent.md (medians as shipped 0.78, 2.11 and 3.45 s)
 
 \textbf{Credential transitions.}
 The lifecycle runs use separate processes over TLS with scripted rewrites.
@@ -561,7 +507,7 @@ A request cancelled before it is sent, and a request that depends on a removed o
 Cancellation at 0 and 5\,ms after sending prevented action in 20/20 and 19/20 scripted trials, respectively. At each tested delay from 10 to 50\,ms, the service acted in all 20 trials.
 % source: results/timings.md ("Cancelling one request": 0 ms, 20/20 refused before action; 5 ms, 19/20; each tested delay from 10 to 50 ms, 20/20 acted)
 
-\begin{rqanswer}{RQ3}
+\begin{rqanswer}{RQ2}
   \item The tested credential transitions and interrupted installations completed as specified.
   \item Carrying the signed history enlarges messages.
   \item Cached key status leaves a period after a revocation or a rotation in which the service still acts.
@@ -585,7 +531,7 @@ The installation retry covers the interruptions that we tested, and not a power 
 
 \textbf{Privacy.}
 By default, every agent's server can read the user's original request.
-An optional, tested profile gives each agent only the lines configured for it and encrypts the original to the service.
+An optional profile gives each agent only the lines configured for it and encrypts the original to the service.
 In both, every agent learns who the user is, and one identifier links the request across agents.
 Login servers observe status queries and, with cancellation checking enabled, cancellation queries.
 % source: docs/trade-offs.md (Privacy); src/tests/test_privacy.py and src/tests/test_privacy_integration.py (88 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
@@ -594,7 +540,7 @@ Login servers observe status queries and, with cancellation checking enabled, ca
 The user takes no extra step per request, an operator must provision keys and trust rules, and we ran no user study.
 
 \textbf{Deployment.}
-Agents can adopt the extension one at a time through a tested opt-in route for parties without it, and a partly adopted path gives assurance for the adopted hops only.
+Agents can adopt the extension one at a time through an opt-in route for parties without it, and a partly adopted path gives assurance for the adopted hops only.
 % source: docs/trade-offs.md; docs/adoption-design.md; src/tests/test_compat.py (17 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
 % ===== 7 Conclusion =====
 \section{Conclusion}
