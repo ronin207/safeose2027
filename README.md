@@ -20,7 +20,7 @@ The checks refuse a message whose signatures, sender or chain of notes do not ho
 
 ## What the demo shows
 
-Alice asks for 2 boxes of paper. Her request passes through two agents before it reaches the service. Alice and the first agent belong to organisation A; the second agent and the service belong to organisation B. The agents are scripted, and no AI model runs. This is the first part of the demo's output:
+Alice asks for 2 boxes of paper. Her request passes through two agents before it reaches the service. Alice and the first agent belong to organisation A; the second agent and the service belong to organisation B. By default the agents are scripted, and no AI model runs. This is the first part of the demo's output:
 
 ```
 1. Alice sends an honest request.
@@ -67,6 +67,12 @@ The demo takes about 30 seconds.
 
 ```sh
 .venv/bin/python -m nlip_trail.demo
+```
+
+The demo can use a local model for forwarding requests. In part 3, the assistant uses the model and the go-between's added order is scripted. The model run needs Ollama with `qwen3.5:9b` pulled. [`results/demo_model.md`](results/demo_model.md) holds the output of one run, which took 46 seconds. In part 1 of that run, the service acted on "Send 2 boxes of A4 paper to Tokyo office.", the model's wording of Alice's request.
+
+```sh
+.venv/bin/python -m nlip_trail.demo --model qwen3.5:9b
 ```
 
 ## Reproduce the report's results
