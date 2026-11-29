@@ -78,9 +78,10 @@ Each row is one result in the report. A row that names a file under `results/` r
 | 38 fault checks | `PYTHONPATH=src .venv/bin/python src/evaluation/run_fault_checks.py` | 38 results as JSON on standard output |
 | Revocation window: how long a revoked key stays usable | `.venv/bin/python src/evaluation/run_enforcement.py` | `results/enforcement.md` |
 | Cancellation | `.venv/bin/python src/evaluation/run_timings.py` | `results/timings.md` |
+| Reply lost after the service acted (Section 5.1) | `.venv/bin/python src/evaluation/run_lost_reply.py` | `results/lost_reply.md` |
 | Live run with NLIP's reference implementation | `./src/interop/setup_reference.sh` then `.venv/bin/python src/interop/run_interop.py` | `results/interop.md` |
 | 348 conformance vectors | `.venv/bin/python src/conformance/v1/check_static.py` and `node src/conformance/independent-node/check.mjs` | verdicts on standard output |
-| RQ1 observations: two issues in UIUC's unmodified code | `.venv/bin/python -m pytest src/tests/test_upstream_issues.py` | test output |
+| Session takeover in UIUC's unmodified code (Section 5.1) and a second observation not in the report | `.venv/bin/python -m pytest src/tests/test_upstream_issues.py` | test output |
 
 Two results need a local model. Both need Ollama and qwen3.5:9b.
 

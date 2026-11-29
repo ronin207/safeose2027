@@ -271,9 +271,11 @@ Its rules file lists the organisations that it trusts and, by exact name, which 
 It fetches each login server's key over TLS from an address in its configuration.
 % source: src/nlip_trail/deploy.py (rules.json holds organisation, role and names; config.toml holds the [logins] addresses)
 Issuing a credential therefore grants nothing in another organisation by itself, and a login server cannot vouch for a name outside its own organisation.
-Each message carries its signers' credentials, and each agent publishes its own for discovery.
-% source: src/nlip_trail/core.py (ENVELOPE_KEYS and check_envelope require a creds list; Trust.resolve takes each signer's credential from it); src/nlip_trail/extension.py (hello: what a party publishes at /.well-known/nlip-identity)
-Anyone can publish a credential, so a party that presents one must also sign something new with the matching key.
+Each message carries its signers' credentials.
+% source: src/nlip_trail/core.py (ENVELOPE_KEYS and check_envelope require a creds list; Trust.resolve takes each signer's credential from it)
+Each agent also publishes its credential at a well-known address, and a party is configured with a destination's address and not its identity: before its first message, it asks the destination who it is, and the destination must sign, with the key that its credential names, a random value from the caller and the address that was dialled.
+A copied credential, or an answer relayed from another address, is therefore refused before any request is sent.
+% source: src/nlip_trail/extension.py (_discover; hello: what a party publishes at /.well-known/nlip-identity); src/nlip_trail/deploy.py (make_trail is given no peer identities and http_discover); src/tests/test_second_plan.py (another agent's published credential: bad_signature; relayed answer from another address: bad_hello; nothing sent in either)
 Finally, the receiver asks $L$ whether that key is still good, and remembers (caches) the signed answer for up to 10 seconds by default.
 If $L$ cannot be reached and no fresh answer is remembered, the key is refused.
 % source: docs/acceptance-rules.md, rules 1, 2, 3, 4, 5, 8, 9; src/nlip_trail/lifecycle.py (policy 1, last sentence)
@@ -285,7 +287,7 @@ One request and its reply use four signed objects, which are the blocks in Figur
 Let $m_0$ be the content of the user's request and $m_i$ the content of the request that agent $F_i$ sends.
 The \emph{original} $o$ is $m_0$ signed by the client and addressed to the first agent, and it is the same on every hop.
 A \emph{note} $\nu_i$ is signed by $F_i$ and records the hashes of the content that it received and of the content that it sent, the parties on both sides, and the hash of the previous object.
-The \emph{sender proof} $\pi$ is signed by the sender of every message: it names the receiver, carries a one-time identifier, and covers the message and the other signed objects in it.
+The \emph{sender proof} $\pi$ is signed by the sender of every message: it names the receiver, carries a one-time identifier, and covers the message and the original, the notes and, in a reply, the receipt.
 The \emph{receipt} $\rho$ is signed by the service and records the original and the notes that it verified, the content that it acted on, and the hash of its reply.
 A request carries $\pi$, $o$ and the notes so far, and the reply carries all four, as steps 1 to 4 of Figure~\ref{fig:model} show.
 
@@ -327,6 +329,7 @@ UIUC's client-side exit hook sees only the outgoing session, so our forwarding c
 The sample chat agent that we adapted does not forward a request to another NLIP agent, so we wrote the forwarding agent on top of its model client~\cite{nlip-soln}.
 % source: docs/evidence-ledger.md (nlip_soln, selected files)
 The login server is NLIP's development login server at commit 7b9fa9c with two added applications, one for key status and one for the lifecycle~\cite{nlip-iam}.
+% source: src/nlip_trail/iam_settings.py (nlip-iam, commit 7b9fa9c, with the agent-key and lifecycle applications); results/third_plan.md (header)
 The signed objects travel inside the NLIP message, whereas discovery, status and lifecycle operations use separate HTTPS endpoints.
 The repository also contains 348 test vectors with expected verdicts, and a second checker, written for Node without our Python code, matches all 348.
 % source: src/conformance/v1/ (178 + 40 + 101 + 29); archive/verification/fresh-vm-run/vm-conformance.json
@@ -396,7 +399,7 @@ In the unencrypted in-process tests, NLIP as shipped accepts the messages for ca
 A revoked agent (case 9) is refused only once the receiver holds no remembered good status for its key.
 In case 10, our record names the agent that changed the text only when a single agent changed it, and the case can satisfy all four goals although the meaning of the request changed.
 No configuration, including ours, detects an unrecorded party that rewrites the request behind an agent that does sign.
-% source: results/scripted.md (12_unrecorded_helper_rewrites)
+% source: results/scripted.md (12_unrecorded_helper_rewrites); results/guidelines.md (row 12, both guidelines variants)
 Separately from the table, we ran UIUC's framework at commit a93b66c with no extension loaded and a test application of ours that returns a conversation's earlier messages. A second client that sent a message carrying the first client's session code received the first client's earlier message.
 % source: src/tests/test_upstream_issues.py (class Notebook, client_for, test_copied_session_code_takes_over_the_session)
 In our testbed, the second client's message in this takeover is acted on as shipped and refused with the extension.
@@ -411,6 +414,10 @@ In the 10 instances with an addition, the extension and both guidelines variants
 This matched comparison shows no additional attribution from the notes.
 The extension delivers $o$, the notes and $\rho$ to the client with the reply.
 The guidelines configuration needs each party's logs collected.
+The client holds this evidence only when the reply arrives and is accepted.
+In one scripted in-process run per design, we dropped the reply on its last hop after the service had acted: the client held no evidence, and the receipt remained in the service's audit record.
+A resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in both guidelines variants.
+% source: results/lost_reply.md (in process, scripted, one run per design); src/evaluation/run_lost_reply.py
 When more than one agent changes the content, the signed hashes cannot by themselves show which agent introduced an addition; locating it needs the intermediate requests.
 
 \textbf{Analysed designs.}
@@ -421,7 +428,7 @@ Our notes do not carry that endorsement.
 
 \begin{rqanswer}{RQ1}
   \item It verifies the declared history before the service acts.
-  \item It returns signed evidence with the reply. With logs disclosed, the matched audit finds no additional attribution.
+  \item It returns signed evidence with the reply, and a client whose reply is lost holds none. With logs disclosed, the matched audit finds no additional attribution.
   \item It cannot show that every actual participant was recorded.
 \end{rqanswer}
 
@@ -472,19 +479,19 @@ A lifecycle run of 87 steps, from enrolment to recovery, gave the expected outco
 % source: archive/verification/host-run/third_plan.md and .json (host);
 % archive/verification/fresh-vm-run/vm-third_plan.md and .json (fresh VM)
 In it, a newly enrolled agent, a renewed credential, and each replacement key after rotation, re-enrolment and recovery carried a subsequent request to an action.
-% source: third_plan.md rows "authenticate", "renew ... request after the go-between restarts with the renewed credential", "rotate ... request after the restart with the new key", "expire ... request after all four enrolled again", "recover ... request through the recovered service"
+% source: archive/verification/host-run/third_plan.md rows "authenticate", "renew ... request after the go-between restarts with the renewed credential", "rotate ... request after the restart with the new key", "expire ... request after all four enrolled again", "recover ... request through the recovered service"
 The other parties needed no change for this, because they accept a name through its login server and not a fixed key.
 After a recovery and a restart of every server, a copy of an earlier request was still refused as a replay, with replay memory kept on disk, so a recovery did not reopen an earlier refusal.
-% source: third_plan.md row "recover | the copied request sent again after every server restarted"
+% source: archive/verification/host-run/third_plan.md row "recover | the copied request sent again after every server restarted"; src/nlip_trail/lifecycle_deploy.py (module docstring: replay memory kept on disk)
 
 \textbf{Recovery from interruptions.}
 When we discarded the reply to an enrolment or to a rotation in that run, the retry installed the key that the login server had already issued, and the login server's record gained no further key.
-% source: third_plan.md rows "lost reply" (8 rows)
+% source: archive/verification/host-run/third_plan.md rows "lost reply" (8 rows)
 Separately, 38 fault checks using local login-server dispatch passed on both machines.
-In 26 of them, we made a file write or a rename fail during installation. In 6, the installed credential was missing, truncated or for another key.
-In each of these, the retry finished with the one issued key and credential.
-In the remaining 6, the query was refused for an unknown, a revoked or a wrongly named key.
-% source: archive/verification/host-run/atomic-probes.json (host, 38 passed);
+In 26 of them, we made a file write, a rename or the removal of the pending key fail during installation. In 6, the installed credential was missing, truncated or for another key.
+In each of these 32, the retry finished with the one issued key and credential.
+In the remaining 6, the query was refused as specified for an unknown, a revoked or a wrongly named key.
+% source: archive/verification/host-run/atomic-probes.json (host, 38 passed: 12 interruption, 12 repair, 14 pending and retired-file checks); archive/verification/host-run/atomic_probes.py (local dispatch);
 % archive/verification/fresh-vm-run/vm-atomic_probes.json (fresh VM, 38); archive/reviews/lifecycle-review.md
 In every tested interruption, the party ended with a usable credential, and no second key was issued.
 \looseness=-1 % layout: ends this paragraph one line earlier; no wording changed
@@ -536,6 +543,8 @@ Both organisations ran on one machine under one test certificate authority for l
 With cancellation checking enabled, the service requires a fresh cancellation answer for each request and refuses it if that answer cannot be obtained.
 By default, replay memory does not survive a restart, and our lifecycle deployment keeps it on disk.
 The installation retry covers the interruptions that we tested, and not a power loss at an arbitrary moment, concurrent writers, or a private key damaged after its credential was issued.
+Replay protection does not make a repeated request safe: after a lost reply, the client cannot learn the outcome, and a new request with the same words is acted on again (Section~\ref{sec:misuse}).
+% source: results/lost_reply.md; src/evaluation/run_lost_reply.py
 % source: docs/acceptance-rules.md, rules 9, 11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py (docstrings);
 % src/nlip_trail/extension.py (_prepare asks with fresh=True; _server_ingress refuses with status_unavailable)
 
@@ -560,11 +569,11 @@ We implemented and evaluated an identity extension for NLIP forwarding chains.
 It verifies the client's signed original and the declared forwarding history before the service acts, and it returns this evidence with the service's signed receipt to the client.
 In the tested sequences, replacement keys carried later requests, and interrupted installations finished with the key and credential already issued.
 With every party's logs disclosed, the selected guidelines configuration attributes an added sentence to the same agent, so what the extension adds is that the client holds the evidence from the reply, at about three times the message bytes.
-Cached key status leaves a period after a revocation or a rotation in which the service still acts.
+Cached key status leaves a period after a revocation or a rotation in which the service still acts, and a client whose reply is lost holds no evidence.
 
 \textbf{Future work.}
 Further evaluation could place organisations on separate networks and have an independent implementation create and verify the signed objects.
-Further extensions could support login-server key replacement and branching requests.
+Further extensions could support login-server key replacement, branching requests, and a query by request identifier that returns the stored receipt after a lost reply.
 An operator study could assess provisioning and trust-rule usability.
 
 \bibliographystyle{ACM-Reference-Format}

@@ -1,0 +1,36 @@
+{
+ "date": "2026-11-30",
+ "request": "Order two boxes of A4 paper for the Tokyo office.",
+ "rows": [
+  {
+   "design": "full",
+   "first_request": "no reply (timeout)",
+   "actions_after_first_request": 1,
+   "client_verified_reports": 0,
+   "client_saved_evidence_files": 0,
+   "service_record_holds_receipt": true,
+   "same_message_delivered_again": "refused (403, replayed)",
+   "actions_after_same_message": 1,
+   "second_request_same_words": "reply received",
+   "actions_after_second_request": 2
+  },
+  {
+   "design": "wire+bind",
+   "first_request": "no reply (timeout)",
+   "actions_after_first_request": 1,
+   "same_message_delivered_again": "refused (403, replayed)",
+   "actions_after_same_message": 1,
+   "second_request_same_words": "reply received",
+   "actions_after_second_request": 2
+  },
+  {
+   "design": "wire9421",
+   "first_request": "no reply (timeout)",
+   "actions_after_first_request": 1,
+   "same_message_delivered_again": "refused (403, replayed)",
+   "actions_after_same_message": 1,
+   "second_request_same_words": "reply received",
+   "actions_after_second_request": 2
+  }
+ ]
+}
