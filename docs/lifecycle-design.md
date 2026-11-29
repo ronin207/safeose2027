@@ -1,5 +1,20 @@
 # Third plan: verified against plan acceptance conditions
 
+## Submission decision — 29 November 2026
+
+Takumi approved deferring policy 4's token-dropping clause for this submission.
+Conversation tokens remain identity-bound and are not invalidated by key rotation.
+The approved token-dropping clause remains unimplemented and is deferred. Existing
+verification does not establish compliance with that clause.
+
+Per-message signature and credential checks remain in place, subject to the
+recorded good-status cache window. This decision does not assert immediate
+refusal of messages signed with a rotated-out key. The original agreement and
+historical verification records below are unchanged; this dated decision resolves
+the previously open disposition without marking the clause implemented or waived.
+
+## Historical verification — 24 November 2026
+
 24 November 2026 (JST). An independent reviewer reviewed the 13:14 snapshot and made the
 explicitly authorised one-line fix to its own cancellation test. Memo, plan and
 acceptance rules are unchanged. The earlier design/status documents are archived
