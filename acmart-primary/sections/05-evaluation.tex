@@ -226,8 +226,8 @@ After one accepted request in process, with the extension's cancellation checkin
 % source for the refusal point, by code: src/nlip_trail/wire.py (WireAuth.outgoing calls WireAuth.token_for for each forwarded request), then src/nlip_trail/login.py (revoked-key check in LoginServer.token)
 % source: docs/acceptance-rules.md (choice D)
 A request cancelled before it is sent, and a request that depends on a withdrawn organisation, are refused with no action.
-At each tested cancellation delay from 10 to 50\,ms after sending the request, the service acted in all 20 scripted trials.
-% source: results/timings.md ("Cancelling one request", TLS, scripted agents)
+Cancellation at 0 and 5\,ms after sending prevented action in 20/20 and 19/20 scripted trials, respectively. At each tested delay from 10 to 50\,ms, the service acted in all 20 trials.
+% source: results/timings.md ("Cancelling one request": 0 ms, 20/20 refused before action; 5 ms, 19/20; each tested delay from 10 to 50 ms, 20/20 acted)
 
 \begin{rqanswer}{RQ3}
   \item The tested credential transitions and interrupted installations completed as specified.

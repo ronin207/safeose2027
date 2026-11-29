@@ -17,14 +17,14 @@ The installation retry covers the interruptions that we tested, and not a power 
 
 \textbf{Privacy.}
 By default, every agent's server can read the user's original request.
-An optional profile gives each agent only the lines configured for it and encrypts the original to the service.
+An optional, tested profile gives each agent only the lines configured for it and encrypts the original to the service.
 In both, every agent learns who the user is, and one identifier links the request across agents.
 Login servers observe status queries and, with cancellation checking enabled, cancellation queries.
-% source: docs/trade-offs.md (Privacy)
+% source: docs/trade-offs.md (Privacy); src/tests/test_privacy.py and src/tests/test_privacy_integration.py (88 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
 
 \textbf{Usability.}
 The user takes no extra step per request, an operator must provision keys and trust rules, and we ran no user study.
 
 \textbf{Deployment.}
-Agents can adopt the extension one at a time through an opt-in route for parties without it, and a partly adopted path gives assurance for the adopted hops only.
-% source: docs/trade-offs.md; docs/adoption-design.md
+Agents can adopt the extension one at a time through a tested opt-in route for parties without it, and a partly adopted path gives assurance for the adopted hops only.
+% source: docs/trade-offs.md; docs/adoption-design.md; src/tests/test_compat.py (17 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
