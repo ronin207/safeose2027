@@ -55,18 +55,18 @@ We did not test whether a retransmitted value is accepted twice or leads to a re
     1. Someone poses as the user & M & R & R \\
     2. A stolen login token is used & M & R & R \\
     3. An agent poses as the preceding agent & M & R & R \\
-    4. An agent rewrites and signs nothing & M & M & R \\
+    4. A rewrite has no forwarding note & M & M & R \\
     5. A note is removed to hide an agent & M & C & R \\
     6. The first message is sent again & M & R & R \\
     7. A copy is sent to a different agent & M & R & R \\
     8. A note is removed from the reply & n/a & n/a & L \\
-    9. A revoked agent keeps sending & M & R & R \\
+    9. A revoked agent keeps sending & M & R & R$^{*}$ \\
     10. An agent widens the request & M & M & C \\
     \bottomrule
   \end{tabular}
   \par\smallskip
   \raggedright\footnotesize
-  R: refused before the service acts. C: acted on, attributed in the service's record. L: acted on, detected by the client afterwards. M: missed. n/a: cannot be posed. Both guidelines variants agree.
+  R: refused before the service acts. C: acted on, attributed in the service's record. L: acted on, detected by the client afterwards. M: missed. n/a: cannot be posed. $^{*}$With no remembered good status for that key. Both guidelines variants agree.
   % source: results/plan_cases.md (case table; both guidelines variants give the same column), run of 2026-11-21
 \end{table}
 
@@ -75,10 +75,7 @@ Each case in Table~\ref{tab:misuse} tests whether a configuration enforces its o
 A refusal before the action, a detection after it and an attribution in the service's record also answer different questions.
 Against the goals of Section~\ref{sec:problem}, case 6 concerns freshness (G2), cases 4 and 5 the declared history (G3), and case 9 credential status (G4), and the table does not verify the goals exhaustively.
 
-The cases that involve forwarding notes are adapted to each configuration and are not identical attacks on identical structures.
-In case 5, an agent removes an incoming note in the extension.
-The guidelines configuration has no notes. There, an agent sends the request on under its own name, and the service records that agent as the requester.
-Case 8 requires a returned history and concerns its verification after the action.
+Cases 4, 5 and 8 are adapted to each configuration, not identical attacks. In case 4, the baseline signs the rewritten message but has no forwarding-note check. In case 5, the baseline sends under the go-between's own name. The extension instead has a note removed. Case 8 requires a returned history and checks it after the action.
 For NLIP as shipped, cases 2, 3 and 5 count as missed because the message is accepted, although the token, identity or note that the case attacks does not exist there.
 The Shipped column uses an unencrypted in-process transport. In a separate TLS run, replaying captured encrypted bytes to the same or another agent caused no action. An endpoint replaying a known application message still caused an action.
 % source: results/tls_only.md; results/plan_cases.md (column "TLS only")
@@ -91,7 +88,7 @@ Separately from the table, the session takeover of RQ1, posed in our testbed, is
 % source: results/scripted.md (02b_session_takeover); src/tests/test_upstream_issues.py (test_takeover_in_the_demo_cast)
 
 \textbf{Reference-stack compatibility.}
-In seven live scenarios using relays and a client on NLIP's reference implementation, every outcome matched its expected result.
+In seven live scenarios using relays and a client on NLIP's reference implementation~\cite{nlip-sdk,nlip-client}, every outcome matched its expected result.
 These results include compatibility failures: an unmapped redirect prevented delivery, and a strict parser rejected a reply after the service had acted.
 Relays that preserved the message allowed a request to complete, and the service refused rebuilt, edited, repeated and unsigned requests in the corresponding tests.
 The reference code did not create or verify our signed objects, so these tests establish transport compatibility under the tested conditions rather than independent verification of the extension.
@@ -144,7 +141,7 @@ The draft points to OAuth identity and authorization chaining for cross-domain u
   \end{tabular}
   \par\smallskip
   \raggedright\footnotesize
-  In-process: one program, no network. Message bytes: NLIP bodies and headers. TLS request times are medians of five run medians, with 40 requests per run. In-process rows are medians over 15 requests per design in the matched audit.
+  Two forwarding agents. In-process: one program. Message bytes: NLIP bodies and headers. TLS request times are medians of five run medians, with 40 requests per run. In-process rows are medians over 15 requests per design in the matched audit.
   % source: results/guidelines.md ("Time per request over TLS": 5 runs of 40 requests, median of run medians);
   % results/audit_comparison.md (full and wire+bind rows: 13.26 and 11.16 ms, 20931 and 7270, 17440 and 35602);
   % results/audit_comparison.json (15 records per design: modes full, wire+bind, wire9421)
@@ -155,18 +152,18 @@ The draft points to OAuth identity and authorization chaining for cross-domain u
   \label{tab:chain}
   \small
   \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{@{}clr@{}}
+  \begin{tabular}{@{}crlr@{}}
     \toprule
-    Agents & Difference from NLIP as shipped & Hook time \\
+    Agents & Shipped median & Difference from shipped & Hook time/agent \\
     \midrule
-    1 & $+63$\,ms ($-24$ to $+149$) & 9.6\,ms \\
-    2 & $+118$\,ms ($-163$ to $+400$) & 21.4\,ms \\
-    3 & $+333$\,ms ($+95$ to $+571$) & 29.1\,ms \\
+    1 & 0.78\,s & $+63$\,ms ($-24$ to $+149$) & 9.6\,ms \\
+    2 & 2.11\,s & $+118$\,ms ($-163$ to $+400$) & 21.4\,ms \\
+    3 & 3.45\,s & $+333$\,ms ($+95$ to $+571$) & 29.1\,ms \\
     \bottomrule
   \end{tabular}
   \par\smallskip
   \raggedright\footnotesize
-  Differences are paired means with normal-approximation 95\% intervals over 24 matched pairs per chain length in one run. Hook time: defined in the text.
+  Differences are paired means with normal-approximation 95\% intervals over 24 matched pairs per chain length in one run. Hook time/agent: defined in the text.
   % source: results/per_agent.md (run of 2026-11-21, qwen3.5:9b, 24 requests per cast and chain length, 24 pairs per row);
   % src/evaluation/run_per_agent.py (interval: mean plus or minus 1.96 standard errors;
   % per_agent_hooks: the four hook medians summed per forwarding agent, then averaged)
@@ -182,10 +179,11 @@ The byte counts cover the stated representations and not a deployment's total tr
 The baseline's audit files also include issuer token logs.
 % source: results/audit_comparison.md (notes below the table)
 
-Table~\ref{tab:chain} reports two measurements from one model run, whose baseline is NLIP as shipped and not the guidelines configuration.
+Table~\ref{tab:chain} places baseline request-time medians beside paired differences in request time and per-agent hook summaries from one model run.
 The end-to-end difference compares pairs of whole requests with identical final text, and its intervals are wide.
 The hook time covers only our extension: for each forwarding agent, the medians of its four hooks are summed, and the sums are averaged over the forwarding agents, which includes login-server waits and excludes the transport of larger messages.
-The end-to-end difference therefore includes variability outside the hooks, and neither column supports a constant cost per agent.
+The end-to-end difference therefore includes variability outside the hooks. Hook time per agent rises with chain length here; the cause is not isolated.
+% source: results/per_agent.json (hook_ms_per_agent: 9.6; 26.0 and 16.8; 27.9, 31.5 and 28.0); results/per_agent.md (medians as shipped 0.78, 2.11 and 3.45 s)
 
 \textbf{Credential transitions.}
 The lifecycle runs use separate processes over TLS with scripted rewrites.
@@ -222,7 +220,7 @@ In three rotations on the host and three in the virtual machine, the service act
 % archive/verification/fresh-vm-run/vm-third_plan.json (fresh VM: 0, 19, 19)
 Rejecting a reply does not undo the action. The counts depend on the request pace and the remembered time left.
 A shorter remembered time costs more status queries.
-After one earlier request, we revoked the second forwarding agent in an in-process test: the selected guidelines baseline refused the next request during token exchange, whereas the extension in full-trail mode, with cancellation checking disabled, acted using remembered status.
+After one accepted request in process, with the extension's cancellation checking disabled, revoking the second agent made the baseline refuse at token exchange while the extension acted on cached status. With the user revoked, both acted: the baseline reused a ten-minute token.
 % source: results/guidelines.md ("Revocation and outage (one process)": full design with cancellation check off against wire+bind)
 % source: docs/acceptance-rules.md (choice D)
 A request cancelled before it is sent, and a request that depends on a withdrawn organisation, are refused with no action.
