@@ -18,7 +18,8 @@ Its rules file lists the organisations that it trusts and, by exact name, which 
 It fetches each login server's key over TLS from an address in its configuration.
 % source: src/nlip_trail/deploy.py (rules.json holds organisation, role and names; config.toml holds the [logins] addresses)
 Issuing a credential therefore grants nothing in another organisation by itself, and a login server cannot vouch for a name outside its own organisation.
-To be found, each agent publishes its credential at a fixed address on its own server.
+Each message carries its signers' credentials, and each agent publishes its own for discovery.
+% source: src/nlip_trail/core.py (ENVELOPE_KEYS and check_envelope require a creds list; Trust.resolve takes each signer's credential from it); src/nlip_trail/extension.py (hello: what a party publishes at /.well-known/nlip-identity)
 Anyone can publish a credential, so a party that presents one must also sign something new with the matching key.
 Finally, the receiver asks $L$ whether that key is still good, and remembers the signed answer for up to 10 seconds by default.
 If $L$ cannot be reached and no fresh answer is remembered, the key is refused.

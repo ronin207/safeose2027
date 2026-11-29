@@ -13,7 +13,7 @@ The extension refuses the corresponding takeover in our testbed (Section~\ref{se
 
 We address the problem with \emph{nlip-trail}, an extension for NLIP forwarding chains, and we evaluate it with three questions.
 \begin{description}
-  \item[RQ1.] Which authentication and message-handling behaviours do we observe in the tested unextended implementation?
+  \item[RQ1.] Which authentication behaviour do we observe in the tested unextended implementation?
   \item[RQ2.] What checks and audit evidence does the extension provide compared with the selected guidelines configuration?
   \item[RQ3.] How does the extension behave, and what does it cost, during ordinary operation and credential changes?
 \end{description}
@@ -22,7 +22,7 @@ Our contributions are as follows.
   \item \textbf{Extension.} We combine cross-organisation credential verification and lifecycle operations with checks of the declared forwarding history before the service acts. The client receives the signed original, notes and service receipt with the reply.
   \item \textbf{Comparison.} We compare live checks and later attribution separately. With the extension, the client verifies the declared history from the reply, without the other parties' logs, at about three times the message bytes. The selected guidelines configuration keeps its signed evidence in those logs. Both identify the same agent in the matched audit.
   % source: results/plan_cases.md (live checks, compared in Section 5.2); results/audit_comparison.md (evidence returned with the reply or kept in logs; matched attribution; 20,931 versus 7,270 message bytes)
-  \item \textbf{Verification.} We verify credential transitions and recovery from interrupted installation in the tested sequences. A second checker written without importing our Python code agrees on 348 shared conformance vectors.
+  \item \textbf{Verification.} We verify credential transitions and recovery from interrupted installation in the tested sequences. A second checker written without importing our Python code agrees on 348 shared conformance vectors covering static checks of signed objects and messages.
   % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json; archive/verification/fresh-vm-run/vm-conformance.json
 \end{itemize}
 We draw on the proof-of-possession approach of Demonstrating Proof of Possession (DPoP)~\cite{rfc9449} and the linked authentication records of Authenticated Received Chain (ARC)~\cite{rfc8617}.
