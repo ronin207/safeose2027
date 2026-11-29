@@ -20,8 +20,8 @@ We address the problem with \emph{nlip-trail}, an extension for NLIP forwarding 
 Our contributions are as follows.
 \begin{itemize}
   \item \textbf{Extension.} We combine cross-organisation credential verification and lifecycle operations with checks of the declared forwarding history before the service acts. The client receives the signed original, notes and service receipt with the reply.
-  \item \textbf{Comparison.} We compare live checks and later attribution separately. The extension returns signed history with the reply, while the selected guidelines configuration keeps signed evidence in logs. Both identify the same agent in the matched audit.
-  % source: results/plan_cases.md (live checks, compared in Section 5.2); results/audit_comparison.md (evidence returned with the reply or kept in logs; matched attribution)
+  \item \textbf{Comparison.} We compare live checks and later attribution separately. With the extension, the client verifies the declared history from the reply, without the other parties' logs, at about three times the message bytes. The selected guidelines configuration keeps its signed evidence in those logs. Both identify the same agent in the matched audit.
+  % source: results/plan_cases.md (live checks, compared in Section 5.2); results/audit_comparison.md (evidence returned with the reply or kept in logs; matched attribution; 20,931 versus 7,270 message bytes)
   \item \textbf{Verification.} We verify credential transitions and recovery from interrupted installation in the tested sequences. A second checker written without importing our Python code agrees on 348 shared conformance vectors.
   % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json; archive/verification/fresh-vm-run/vm-conformance.json
 \end{itemize}
