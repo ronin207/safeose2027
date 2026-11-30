@@ -2,6 +2,7 @@
 
 Run these commands from the repository root, after `./setup.sh`.
 The short introduction is in [README.md](../README.md).
+The reported numbers reproduce on the current repository snapshot (the submission commit); the host and fresh-VM lifecycle, fault and audit runs cited in the report are retained under `archive/verification/` and labelled as frozen, not re-executed by these commands.
 
 ## Setup files
 
@@ -83,6 +84,7 @@ Each row is one result in the report. A row that names a file under `results/` r
 | Live run with NLIP's reference implementation | `./src/interop/setup_reference.sh` then `.venv/bin/python src/interop/run_interop.py` | `results/interop.md` |
 | 348 conformance vectors | `.venv/bin/python src/conformance/v1/check_static.py` and `node src/conformance/independent-node/check.mjs` | verdicts on standard output |
 | Session takeover in UIUC's unmodified code (Section 5.1) and a second observation not in the report | `.venv/bin/python -m pytest src/tests/test_upstream_issues.py` | test output |
+| Session-key retirement after rotation (Section 5.2, Appendix A): the replaced key is refused on the session while still cached as good, with no flip-flop | `.venv/bin/python -m pytest src/tests/test_lifecycle.py -k old_key_is_dropped` | test output |
 
 Two results need a local model. Both need Ollama and qwen3.5:9b.
 
