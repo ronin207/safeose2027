@@ -246,6 +246,7 @@ The evaluation assumes honest login servers and correctly executing client and s
 
 \textbf{Goal.}
 We require four properties across the request and reply: (G1) the service authenticates the client before acting, and the client authenticates the service from its returned receipt; (G2) the request is fresh at acceptance, and its session belongs to the authenticated caller; (G3) the service verifies every note in the declared history before acting, with no broken link, and the client verifies that history from the reply; and (G4) every signing key is vouched for by a trusted login server, and the status answer used at acceptance reports it as good and satisfies the configured cache-age limit.
+Unless stated otherwise, these goals and our evaluation describe the full-history configuration; the optional privacy and partial-adoption profiles narrow them.
 % source: src/nlip_trail/extension.py (_server_ingress, _client_ingress); src/nlip_trail/login.py (Directory.state); src/nlip_trail/core.py (verify_trail, verify_reply)
 These properties do not show that a rewrite was correct, and signatures cannot reveal an agent that never recorded itself.
 
@@ -298,7 +299,7 @@ The \emph{receipt} $\rho$ is signed by the service and records the original and 
 A request carries $\pi$, $o$ and the notes so far, and the reply carries all four, as steps 1 to 4 of Figure~\ref{fig:model} show.
 
 A receiver accepts a request only if four checks pass, each of which serves a goal of Section~\ref{sec:problem}.
-(1)~\emph{Sender} (G2). The sender proof verifies under the sender's key, is recent, names this receiver and matches the message. Its one-time identifier has not been accepted before. An existing session must be carried by its sender's current key: once a later valid key is presented on it, the session follows that key and drops the one it replaced. A new session is bound on acceptance. A stolen login token or session code alone is therefore insufficient to impersonate its owner.
+(1)~\emph{Sender} (G2). The sender proof verifies under the sender's key, is recent, names this receiver and matches the message. Its one-time identifier has not been accepted before. An existing session stays with its sender's identity; when another acceptable key of that identity carries it, the receiver retires the key it replaces for that session, even while its cached status is still good. A new session is bound on acceptance. A stolen login token or session code alone is therefore insufficient to impersonate its owner.
 (2)~\emph{Original} (G1 for the client, G2). The original is signed by the client, is unexpired, and was not seen before.
 (3)~\emph{History} (G3). The notes form an unbroken chain from the original to the received content, in which each note is signed by the party that the previous object addressed, and no party appears twice.
 (4)~\emph{Credentials} (G4). Every signer holds an unexpired credential from a trusted login server, is allowed in its role, and its key is reported as good.
@@ -433,7 +434,7 @@ When more than one agent changes the content, the signed hashes cannot by themse
 \textbf{Ordinary operation.}
 We ran 12 distinct honest requests twice each, with a local model writing each agent's request. The model reworded all 24, and the extension accepted all 24.
 % source: results/models_repeated.md; src/evaluation/run_models.py (REQUESTS has 12 entries, run with --rounds 2)
-End-to-end time with a model is compared with NLIP as shipped: in a separate model run over TLS with 24 matched request pairs at each chain length, median times through one, two and three forwarding agents were 0.91, 2.32 and 3.91\,s with the extension, versus 0.78, 2.11 and 3.45\,s as shipped. These measurements describe one run on one machine.
+With a model in the loop, median times through one, two and three forwarding agents were 0.91, 2.32 and 3.91\,s with the extension, versus 0.78, 2.11 and 3.45\,s as shipped (one TLS run, 24 matched pairs per length, one machine).
 % source: results/per_agent.md (run of 2026-11-21, qwen3.5:9b, columns "Median, ours" and "Median, as shipped", 24 pairs per row); src/evaluation/run_per_agent.py
 Protocol cost with scripted rewrites is compared with the guidelines configuration in Table~\ref{tab:cost}, whose timings establish no consistent speed advantage across the TLS and in-process settings.
 Under our chosen logging configuration, the guidelines configuration's audit files occupy about twice as many bytes as the extension's, including signed requests and replies and issuer token logs.
@@ -445,7 +446,6 @@ A lifecycle run of 87 steps, from enrolment to recovery, gave the expected outco
 % archive/verification/fresh-vm-run/vm-third_plan.md and .json (fresh VM)
 In it, a newly enrolled agent, a renewed credential, and each replacement key after rotation, re-enrolment and recovery carried a subsequent request to an action.
 % source: archive/verification/host-run/third_plan.md rows "authenticate", "renew ... request after the go-between restarts with the renewed credential", "rotate ... request after the restart with the new key", "expire ... request after all four enrolled again", "recover ... request through the recovered service"
-The other parties needed no change for this, because they accept a name through its login server and not a fixed key.
 After a recovery and a restart of every server, a copy of an earlier request was still refused as a replay, with replay memory kept on disk, so a recovery did not reopen an earlier refusal.
 % source: archive/verification/host-run/third_plan.md row "recover | the copied request sent again after every server restarted"; src/nlip_trail/lifecycle_deploy.py (module docstring: replay memory kept on disk)
 
@@ -453,9 +453,7 @@ After a recovery and a restart of every server, a copy of an earlier request was
 When we discarded the reply to an enrolment or to a rotation in that run, the retry installed the pending key with the credential already issued, and the login server issued no further credential.
 % source: archive/verification/host-run/third_plan.md rows "lost reply" (8 rows)
 Separately, 38 in-process fault checks passed on both machines.
-In 26 of them, we made a file write, a rename or the removal of the pending key fail during installation. In 6, the installed credential was missing, truncated or for another key.
-In each of these 32, the retry finished with one key and the credential issued for it, and no further credential was issued.
-In the remaining 6, the query was correctly refused for an unknown, a revoked or a wrongly named key.
+In 26 we made a file write, rename or removal of the pending key fail during installation, and in 6 the installed credential was missing, truncated or for another key; in each of these 32 the retry finished with one key and the credential issued for it, and no further credential was issued. The remaining 6 queries were refused for an unknown, revoked or wrongly named key.
 % source: archive/verification/host-run/atomic-probes.json (host, 38 passed: 12 interruption, 12 repair, 14 pending and retired-file checks); archive/verification/host-run/atomic_probes.py (local dispatch);
 % archive/verification/fresh-vm-run/vm-atomic_probes.json (fresh VM, 38); archive/reviews/lifecycle-review.md
 \looseness=-1 % layout: ends this paragraph one line earlier; no wording changed
@@ -514,7 +512,7 @@ The installation retry covers the interruptions that we tested, and not a power 
 \textbf{Privacy.}
 By default, every agent's server can read the user's original request.
 The repository also holds an optional profile that gives each agent only the lines configured for it and encrypts the original to the service.
-In single-machine tests it roughly doubles the extension's message bytes for short private lines, more as the private content grows, and the few milliseconds it adds are lost in model latency; 88 unit cases and 20 of 20 verified TLS replies passed.
+In single-machine tests it adds private data, not equal information: the final forwarded message carried about 2.18 times the common-task bytes for short private lines, more as that grows, and a local-model run put the latency cost at 65.5 ms, within noise; an authorised recipient can still disclose what it receives. 88 unit cases and 20 of 20 verified TLS replies passed.
 In both, every agent learns who the user is, and one identifier links the request across agents.
 Login servers observe status queries and, with cancellation checking enabled, cancellation queries.
 % source: results/capability_bytes.md (two forwarders: full 3232 vs privacy 7039 bytes at 32 private chars, rising to 17615 at 1024); results/capabilities.md and results/privacy_timing.md (latency; +65.5 ms paired, 95% interval crosses zero); docs/trade-offs.md (Privacy); src/tests/test_privacy.py and src/tests/test_privacy_integration.py (88 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
@@ -523,19 +521,21 @@ Login servers observe status queries and, with cancellation checking enabled, ca
 The user takes no extra step per request, an operator must provision keys and trust rules, and we ran no user study.
 
 \textbf{Deployment.}
-Agents can adopt the extension one at a time through an opt-in route for parties without it, tested across six scripted configurations: a fully adopted path verifies end to end, a partly adopted path gives assurance for the adopted hops only, and a legacy gap, an unadopted hop, is refused before forwarding.
+Agents can adopt the extension one at a time through an opt-in route. Across six scripted configurations the gradual mode gives hop-local assurance only and accepts an unadopted hop; the full-history policy verifies a fully adopted chain end to end and refuses a legacy gap.
 % source: results/capabilities.md (six staged configurations, full-policy success and refusal controls); docs/trade-offs.md; docs/adoption-design.md; src/tests/test_compat.py (17 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
 % ===== 7 Conclusion =====
 \section{Conclusion}
 \label{sec:conclusion}
 
+\looseness=-1
 nlip-trail changes where the evidence of an NLIP forwarding chain sits: the service verifies the client's signed original and the declared forwarding history before it acts, and the reply returns that history with the service's signed receipt, so the client verifies it from its own records.
 With all logs disclosed, the guidelines configuration names the same agent as the extension; from the client's records alone, only the extension's history verifies, at about three times the message bytes.
+In the tested sequences, replacement keys carried later requests, and interrupted installations finished with the key and credential already issued.
 Cached key status leaves a period after a revocation or a rotation in which the service still acts, and a client whose reply is lost holds no returned history or receipt.
 
 \textbf{Future work.}
-Further evaluation could place organisations on separate networks with an independent implementation of the signed objects, and an operator study could assess trust-rule usability.
-Further extensions could support login-server key replacement, branching requests, a lost-reply receipt query, and NLIP's WebSocket and AMQP bindings.
+Further evaluation could use separate networks and an independent implementation of the signed objects, and an operator study could assess usability.
+Further extensions could support login-server key replacement, branching, a lost-reply receipt query, and NLIP's WebSocket and AMQP bindings.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{report}
@@ -578,7 +578,7 @@ In the receipt, $m_n$ is the content that the service acted on and $m_{\mathrm{r
 
 \textbf{Accepting a request.}
 A receiver $Y$ applies the four checks of Section~\ref{sec:objects} to a request $M$ from $X$ that carries $\pi$, $o$ and $\nu_1, \dots, \nu_k$ as follows.
-(1)~\emph{Sender.} $\pi$ verifies under the key of $X$, names $Y$, was issued within the receiver's time limit, and its two hashes equal $\mathsf{H}(\mathsf{w}(M))$ and $\mathsf{H}(\mathsf{e}(M))$. In addition, $j$ is new to $Y$, and a session that already exists is carried by $X$'s current key: a later valid key presented on it is followed, and the one it replaces is dropped.
+(1)~\emph{Sender.} $\pi$ verifies under the key of $X$, names $Y$, was issued within the receiver's time limit, and its two hashes equal $\mathsf{H}(\mathsf{w}(M))$ and $\mathsf{H}(\mathsf{e}(M))$. In addition, $j$ is new to $Y$, and a session that already exists stays with $X$: when another acceptable key of $X$ carries it, the key it replaces is retired for that session and refused, even while its cached status is good.
 (2)~\emph{Original.} $o$ verifies, is within its validity time, and $r$ is new to $Y$.
 (3)~\emph{History.} If $k = 0$, then $X = C$, $o$ is addressed to $Y$, and $\mathsf{c}(M) = m_0$. Otherwise, every $\nu_i$ verifies and carries $r$ and its position $i$. Each note links to the previous object by hash, is signed by the party that the previous object addressed, and names the previous signer as its source.
 The first note repeats $\mathsf{H}(m_0)$ as its incoming hash, and each later note repeats the outgoing hash of the note before it.
