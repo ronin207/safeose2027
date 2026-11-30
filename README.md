@@ -53,11 +53,11 @@ Every number is from a file in `results/`. The comparison is with the guidelines
 
 ## Limits
 
-This is an engineering demonstration. It does not establish research novelty or extra attribution security over the guidelines baseline. The extension adds no new cryptography. It records only agents that sign, and a signed rewrite can still change what the user meant. It supports a single forwarding chain, and every run used one machine.
+The extension records only agents that sign, and a signed rewrite can still change what the user meant. It adds no new cryptography, supports a single forwarding chain, and every run used one machine.
 
 ## Run it
 
-You need macOS or Linux with Git, curl, tar, rsync and Node 22 or newer. Setup takes about 10 minutes: it installs Python 3.12 and the pinned dependencies and runs 813 tests.
+You need macOS or Linux with Git, curl, tar, rsync and Node 22 or newer. Setup takes about 10 minutes: it installs Python 3.12 and the pinned dependencies and runs 814 tests.
 
 ```sh
 ./setup.sh

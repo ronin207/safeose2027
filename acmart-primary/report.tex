@@ -52,13 +52,13 @@
 \begin{abstract}
 The Natural Language Interaction Protocol (NLIP) lets agents in different organisations pass a user's request along a chain, and the model in each agent may rewrite it.
 The final service may act on words that the user did not write.
-NLIP's security guidelines recommend signed logs at each party, which a client can check only if every party discloses them.
+NLIP's security guidelines recommend signed logs at each party; in the controls we implemented, a client's own records did not suffice to audit the chain.
 % source: docs/baseline-profile.md (trace propagation and signed audit logs); results/client_only_audit.md
 We present nlip-trail, an NLIP extension that returns the evidence with the reply: the client verifies the declared forwarding history and the service's signed receipt, and the service verifies that history before it acts.
 It runs on the University of Illinois Urbana-Champaign (UIUC) NLIP security framework and NLIP's development login server, and supports credential issuance, renewal, rotation, revocation and recovery.
 With all logs disclosed, it and our implementation of selected guideline controls identify the same agent for an added sentence; from the client's records alone, only the extension's history verifies.
 % source: results/audit_comparison.md (matched attribution); results/client_only_audit.md (client's records alone)
-It sends about three times the message bytes, a client whose reply is lost holds no returned history or receipt, and cached key status allowed actions after a revocation or rotation.
+It sends about three times the bytes, a client whose reply is lost holds no returned history or receipt, and cached status allowed actions after a revocation or rotation.
 % source: results/audit_comparison.md (20,931 versus 7,270 NLIP body/header bytes); results/lost_reply.md; results/enforcement.md
 In single-machine lifecycle runs, replacement keys carried later requests, and interrupted installations issued no duplicate credential.
 % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json
@@ -74,7 +74,7 @@ A request can pass through a chain of agents that belong to different organisati
 The service at the end of the chain may then act on words that the user did not write.
 
 NLIP's security guidelines recommend sender-bound tokens and signed logs at each party~\cite{nlip-guidelines}.
-The evidence of who forwarded and changed a request then sits in the logs of every party, and a client can check the chain only if all of them, including those in another organisation, disclose their logs. In our audit of such a configuration, the client's own records were not sufficient (Section~\ref{sec:misuse}).
+The evidence of who forwarded and changed a request then sits in the logs of every party, and a client cannot reconstruct the chain from its own records without those logs, including an organisation's that it cannot compel. In our audit of such a configuration, the client's own records were not sufficient (Section~\ref{sec:misuse}).
 % source: docs/baseline-profile.md; results/client_only_audit.md
 The checks must also continue to enforce the configured trust rules as credentials are issued, renewed, rotated, revoked and recovered.
 
@@ -305,7 +305,7 @@ A receiver accepts a request only if four checks pass, each of which serves a go
 (4)~\emph{Credentials} (G4). Every signer holds an unexpired credential from a trusted login server, is allowed in its role, and its key is reported as good.
 % goal labels: the four goals of Section 3; added 26 Nov 2026, for independent verification
 Before it acts, the service also checks its own credential and whether the user cancelled the request (Section~\ref{sec:lifecycle}).
-On the return path, each party accepts only the expected peer's reply to its pending request and applies check (4) to that peer's key. After the service acts, the client authenticates its signed receipt (G1) and verifies the returned history against the saved original (G3). Reworded reply content is reported rather than refused.
+On the return path, each party accepts only the expected peer's reply to its pending request and applies check (4) to that peer's key. After the service acts, the client authenticates its signed receipt (G1) and verifies the returned history against the saved original (G3). Reworded reply content is reported, not refused.
 
 In the example of Section~\ref{sec:problem}, $\nu_1$ binds $m_0$ to $m_1$ under the key of $F_1$ and $\nu_2$ binds $m_1$ to $m_2$ under the key of $F_2$, so the service can check that $m_2$, on which it acts, descends from $m_0$ through the two named agents.
 
@@ -337,7 +337,7 @@ The sample chat agent that we adapted does not forward a request to another NLIP
 % source: docs/evidence-ledger.md (nlip_soln, selected files)
 The login server is NLIP's development login server at commit 7b9fa9c with two added applications, one for key status and one for the lifecycle~\cite{nlip-iam}.
 % source: src/nlip_trail/iam_settings.py (nlip-iam, commit 7b9fa9c, with the agent-key and lifecycle applications); results/third_plan.md (header)
-The signed objects travel inside the NLIP message, whereas discovery, status and lifecycle operations use separate HTTPS endpoints.
+The signed objects travel inside the NLIP message; discovery, status and lifecycle operations use separate HTTPS endpoints.
 The design fixes no algorithm: our implementation signs with Ed25519, hashes with SHA-256 over canonical JSON~\cite{rfc8785}, and reaches login servers over TLS, with the default time limits of Appendix~\ref{app:objects}.
 % source: src/nlip_trail/core.py (Ed25519, SHA-256, rfc8785, MAX_SKEW); src/nlip_trail/extension.py (window=60.0, origin_lifetime=300.0); src/nlip_trail/login.py (Directory ttl=10.0); src/nlip_trail/deploy.py (status_seconds default 10)
 The repository also contains 348 test vectors with expected verdicts, and a second checker, written for Node without our Python code, matches all 348.
@@ -395,7 +395,8 @@ Given only the client's records, the issuers' keys and the client's rules, the e
 % source: results/client_only_audit.md (in process, scripted, one request per design, both guidelines variants); src/evaluation/run_client_only_audit.py
 The client holds this evidence only when the reply arrives and is accepted. In a second such check, we dropped the reply on its last hop after the service had acted: a resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in the guidelines configuration.
 % source: results/lost_reply.md (in process, scripted, one run per design, both guidelines variants); src/evaluation/run_lost_reply.py
-When more than one agent changes the content, the signed hashes cannot by themselves show which agent introduced an addition; locating it needs the intermediate requests.
+When more than one agent changes the content, the signed hashes cannot by themselves show which agent introduced an addition; locating it needs the intermediate requests. With a model rewriting each agent's request, both forwarding agents reworded the text in all 24 runs, so the client's records then show that both changed it, not which one added a sentence.
+% source: results/models_repeated.json (changed_by = [assistant@orga, gobetween@orgb] in 24 of 24)
 
 \begin{rqanswer}{RQ1}
   \item It verifies the declared history before the service acts.
@@ -431,9 +432,9 @@ When more than one agent changes the content, the signed hashes cannot by themse
 \end{table}
 
 \textbf{Ordinary operation.}
-We ran 12 distinct honest requests twice each, with a local model writing each agent's request. The model reworded all 24, and the extension accepted all 24.
+We ran 12 distinct honest requests twice each, with a local model writing each agent's request. The model reworded all 24, and the extension accepted all 24; acceptance does not check that a rewrite kept the request's meaning (Section~\ref{sec:limits}).
 % source: results/models_repeated.md; src/evaluation/run_models.py (REQUESTS has 12 entries, run with --rounds 2)
-With a model in the loop, median times through one, two and three forwarding agents were 0.91, 2.32 and 3.91\,s with the extension, versus 0.78, 2.11 and 3.45\,s as shipped (one TLS run, 24 matched pairs per length, one machine).
+With a model in the loop, median times through one, two and three forwarding agents were 0.91, 2.32 and 3.91\,s with the extension, versus 0.78, 2.11 and 3.45\,s as shipped (one TLS run, 24 matched pairs per length, one machine); on those pairs the extension added $+63$, $+118$ and $+333$\,ms (95\% intervals $-24$ to $+149$, $-163$ to $+400$, $+95$ to $+571$; only the three-agent difference excludes zero), and the time inside its checks per agent grew with chain length (9.6, 21.4, 29.1\,ms).
 % source: results/per_agent.md (run of 2026-11-21, qwen3.5:9b, columns "Median, ours" and "Median, as shipped", 24 pairs per row); src/evaluation/run_per_agent.py
 Protocol cost with scripted rewrites is compared with the guidelines configuration in Table~\ref{tab:cost}, whose timings establish no consistent speed advantage across the TLS and in-process settings.
 Under our chosen logging configuration, the guidelines configuration's audit files occupy about twice as many bytes as the extension's, including signed requests and replies and issuer token logs.
@@ -497,13 +498,15 @@ These runs exercise transport compatibility; the reference implementations neith
 
 \textbf{Limitations.}
 \looseness=-1
-Renewal and rotation need no administrator approval while the current credential is valid and unrevoked.  A thief holding the current key can therefore renew it or replace it with a key they control; revoking only the originally stolen key may not cut off a thief who has already rotated, whereas an administrator recovery revokes every earlier key of that name.
+Renewal and rotation need no administrator approval while the current credential is valid and unrevoked.  A thief holding the current key can therefore renew it or replace it with a key they control; revoking only the originally stolen key may not cut off a thief who has already rotated, while an administrator recovery revokes every earlier key of that name.
 % source: src/nlip_trail/lifecycle.py (renew, rotate, _current; recover revokes every earlier key)
 One part of the lifecycle is not built: a login server's own key is not replaced.
 This report does not evaluate re-verifying a saved history after a signer's credential has since changed or expired.
 % source: src/nlip_trail/lifecycle.py (policies 4, 6)
 Both organisations ran on one machine under one localhost test CA, and requests follow a single chain.
 % source: src/nlip_trail/deploy.py (one "nlip-trail demo CA"; certificates for localhost and 127.0.0.1)
+A signed original names no destination, and each service refuses only a request it has itself already seen, so a last-hop agent can present one original to two services and both act; the login server is not told a request was acted on. Each trail covers one request: its origin expires after 300 seconds and names no earlier turn.
+% source: src/nlip_trail/extension.py (per-instance SeenOnce _rid; Directory.state read-only at ingress; origin_lifetime=300.0)
 With cancellation checking on, the service requires a fresh cancellation answer per request and refuses when it cannot be obtained.
 By default, replay memory does not survive a restart, and our lifecycle deployment keeps it on disk.
 The installation retry covers the tested interruptions, not an arbitrary power loss, concurrent writers, or a key damaged after its credential was issued.
@@ -620,7 +623,7 @@ Our implementation is based on the guidelines' working draft at commit 3ea9103 a
 \subsection{The Client's Offline Check}
 \label{app:offline}
 This section details the client-only check that supports the Accountability comparison in Section~\ref{sec:misuse}.
-The offline verifier takes only the client's saved record (its signed original, the returned notes, the service's receipt, the signers' credentials and the signed status answers used), the trusted issuers' keys and the client's rules, with nothing from the other three parties.
+The offline verifier takes only the client's saved record (its signed original, the returned notes, the service's receipt, the signers' credentials and the signed status answers it retained), the trusted issuers' keys and the client's rules, with nothing from the other three parties.
 It checks the original's signature, verifies the receipt's signature and its binding to this request and these notes, validates the note chain up to the acted-on content at the receipt's date, and requires for every signer a credential signed by a trusted issuer, a configured role and a status answer within a configured tolerance, 70 seconds by default, of the receipt's date that reports its key as good.
 Each retained status answer is one login server's statement, signed under the issuer's key, that a named key was good at a date the issuer wrote; the client keeps one per signer, authenticated under the same trusted issuer keys as the credentials, and each signer's credential has a validity window that must contain the date of the object it vouches for.
 The proposition established is the cryptographic consistency of the saved original, notes and receipt together with, for every signer, a trusted issuer's signed good-status answer within 70 seconds of the receipt.
