@@ -87,11 +87,10 @@ We evaluate the extension with two questions.
 \end{description}
 Our contributions are as follows.
 \begin{itemize}
-  \item \textbf{Evidence held by the client.} Each request carries the client's signed original and one signed note per forwarding agent. The service refuses a request whose declared history does not verify, and the reply returns that history with the service's signed receipt for the client to check.
-  \item \textbf{Credential lifecycle on NLIP's login server.} Two applications added to NLIP's development login server serve key status and issue, renew, rotate, revoke and recover credentials for parties in two organisations. In the tested sequences, each replacement key carried a later request, and interrupted installations finished with the key and credential already issued.
-  % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json
-  \item \textbf{Comparison with guideline controls.} When all four parties disclose their logs, the extension and our selected guidelines configuration identify the same agent for an added sentence. From the client's records alone, the extension's declared history verifies and the guidelines configuration's audit is incomplete. The extension sends about three times the message bytes, and in neither design does a client whose reply is lost hold evidence of the outcome.
-  % source: results/audit_comparison.md (matched attribution; 20,931 versus 7,270 message bytes); results/client_only_audit.md; results/lost_reply.md
+  \item \textbf{Evidence held by the client.} Each request carries the client's signed original and one signed note per forwarding agent; the service refuses a history that does not verify before acting, and the reply returns that history with a signed receipt the client checks from its own records.
+  \item \textbf{Credential lifecycle on NLIP's login server.} Two added login-server applications serve key status and issue, renew, rotate, revoke and recover credentials for two organisations, and the checks keep enforcing the configured trust rules across those changes.
+  \item \textbf{Comparison with guideline controls.} We evaluate the extension against our implementation of selected guidelines controls in evidence placement, attribution, cost and behaviour under credential change (Section~\ref{sec:evaluation}).
+  % source: results/audit_comparison.md; results/client_only_audit.md; results/lost_reply.md; archive/verification
 \end{itemize}
 % Figure 1 belongs to Section 3. A two-column figure appears on the page after the one where LaTeX meets it,
 % so it is placed here, on page 1, to land at the top of page 2 beside Section 3.
@@ -217,12 +216,13 @@ Demonstrating Proof of Possession (DPoP) binds a token to a key held by its send
 HTTP Message Signatures sign selected parts of a request, and such a signature can remain verifiable when intermediaries forward the request~\cite{rfc9421}.
 
 \textbf{Signed records of forwarding.}
-Authenticated Received Chain (ARC) lets participating mail handlers append signed authentication assessments as a message is forwarded~\cite{rfc8617}.
-A deployer hosts an agent and controls its signing key.
-Signed delegation ancestry has each deployer's runtime sign its released outputs~\cite{ancestry}.
-We compare with it by design only: our notes add no security over it for the property both share, an authenticated record of adjacent hand-offs under honest runtimes and uncompromised keys.
-Its co-signed variant requires both deployers to sign each cross-deployer edge, including the receiver's output hash, and our notes do not carry that endorsement.
+\looseness=-1
+Authenticated Received Chain (ARC) lets participating mail handlers append signed authentication assessments as a message is forwarded~\cite{rfc8617}, and is being reclassified as Historic because its per-hop signatures convey no trust decision and a receiver cannot see what each handler changed~\cite{arc-historic}. In nlip-trail each note signs the content hashes on both sides of a change, its signers are enrolled at organisation login servers, and the service refuses an unverified history before acting.
+A deployer controls its agent's signing key, and signed delegation ancestry has each deployer's runtime sign its released outputs~\cite{ancestry}. By design our notes give the same adjacent-hand-off guarantee as its single-signer chain under honest runtimes and uncompromised keys, and lack its co-signed variant's dual-deployer endorsement of the receiver's output hash.
 % source: docs/analysis-delegation-ancestry.md; arXiv:2608.30387v1, Section V-D (edge manifest binds every child field, including the output hash)
+AEX attests multi-hop request and output transforms at an LLM API boundary through provider- and intermediary-signed response receipts with issuer-relative key discovery, without a client-signed original, a pre-action service check, or an organisation credential lifecycle~\cite{aex}.
+Notarized Agents (Sello) publishes an owner-encrypted service receipt to a transparency log, recoverable even if a reply is lost, for post-hoc audit; we verify a multi-hop chain before the action and return the receipt inline, with no log~\cite{sello}.
+% source: arXiv:2603.14283 (AEX, abstract and Section 1: signed request-transform receipts for trusted intermediaries at the API boundary); arXiv:2606.04193 (Sello/Notarized Agents, abstract: receiver-signed HPKE receipt to a witness-cosigned Merkle log, owner-side discovery)
 
 We apply both categories inside NLIP's message format, with credentials from NLIP's login server, and Section~\ref{sec:evaluation} runs the extension against our selected guidelines configuration.
 % ===== 3 System Model =====
@@ -267,9 +267,7 @@ An identity is a name within an organisation, such as \texttt{agent@orga}.
 A name becomes bound to a key in three steps.
 First, an administrator of the organisation authorises enrolment by issuing a one-time code for that name.
 Second, the party $X$ creates its own key pair and proves to its organisation's login server $L$ that it holds the private key.
-Third, $L$ issues a credential with an expiry time,
-\[ c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}}). \]
-Here, $\mathsf{Sig}_L$ denotes the listed fields signed with the login server's key.
+Third, $L$ issues a credential with an expiry time, $c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}})$, where $\mathsf{Sig}_L$ denotes the listed fields signed with the login server's key.
 % source: src/nlip_trail/lifecycle.py (policy 1); src/conformance/v1/schemas.json (cred)
 Each party holds its own credential, as Figure~\ref{fig:model} shows.
 
@@ -385,6 +383,7 @@ In our testbed, the second client's message in this takeover is acted on as ship
 % source: results/scripted.md (02b_session_takeover); src/tests/test_upstream_issues.py (test_takeover_in_the_demo_cast)
 
 \textbf{Accountability.}
+\looseness=-1
 We test attribution on three scripted in-process cases, each run five times per design.
 An auditor receives all four parties' records and the issuers' keys (and, for the baseline, its token logs and credentials), and names the first signer of a fixed added sentence.
 In the 10 instances with an addition, the extension and the guidelines configuration name the same agent, and in the 5 without, neither names an agent.
@@ -392,17 +391,14 @@ In the 10 instances with an addition, the extension and the guidelines configura
 This matched comparison shows no additional attribution from the notes.
 The extension delivers $o$, the notes and $\rho$ to the client with the reply, and the guidelines configuration keeps its evidence in each party's logs.
 Given only the client's records, the issuers' keys and the client's rules, the extension's offline verifier (Appendix~\ref{app:offline}) accepts the history and names both agents and the service, while the guidelines configuration's audit ends incomplete.
+Had the guidelines configuration returned each party's signed journal entry, the client could attribute too; the extension's gain is then the pre-action check and one receipt-bound object, not each party's logs.
 % source: results/client_only_audit.md (in process, scripted, one request per design, both guidelines variants); src/evaluation/run_client_only_audit.py
 The client holds this evidence only when the reply arrives and is accepted. In a second such check, we dropped the reply on its last hop after the service had acted: a resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in the guidelines configuration.
 % source: results/lost_reply.md (in process, scripted, one run per design, both guidelines variants); src/evaluation/run_lost_reply.py
 When more than one agent changes the content, the signed hashes cannot by themselves show which agent introduced an addition; locating it needs the intermediate requests. With a model rewriting each agent's request, both forwarding agents reworded the text in all 24 runs, so the client's records then show that both changed it, not which one added a sentence.
 % source: results/models_repeated.json (changed_by = [assistant@orga, gobetween@orgb] in 24 of 24)
 
-\begin{rqanswer}{RQ1}
-  \item It verifies the declared history before the service acts.
-  \item It returns signed evidence with the reply, so the client's own records suffice to verify the declared history; a client whose reply is lost holds no returned history or receipt. With all logs disclosed, the matched audit finds no additional attribution.
-  \item It cannot show that every actual participant was recorded.
-\end{rqanswer}
+\noindent\textbf{In answer to RQ1:} the extension verifies the declared history before the service acts and returns signed evidence with the reply, so the client's own records suffice to verify that history; a client whose reply is lost holds no returned history or receipt, and with all logs disclosed the matched audit finds no additional attribution. It cannot show that every actual participant was recorded.
 
 \subsection{RQ2: Operating Behaviour and Cost}
 \label{sec:q3}
@@ -424,7 +420,7 @@ When more than one agent changes the content, the signed hashes cannot by themse
   \end{tabular}
   \par\smallskip
   \raggedright\footnotesize
-  Two forwarding agents. In-process: one program. Message bytes: NLIP request and reply bodies and headers over all hops, without TLS framing, HTTP start lines or login-server traffic. Audit-file bytes: the parties' saved files and, for the guidelines configuration, issuer token logs. TLS request times are medians of five run medians, with 40 requests per run. In-process rows are medians over 15 requests per design in the audit of Section~\ref{sec:misuse}. The RFC 9421 variant of the guidelines configuration gives 18.4\,ms, 11.3\,ms, 7,657 and 37,204 in the four rows.
+  Two forwarding agents. In-process: one program. Message bytes: NLIP request and reply bodies and headers over all hops, without TLS framing, HTTP start lines or login-server traffic. Audit-file bytes: the parties' saved files and, for the guidelines configuration, issuer token logs. TLS request times are medians of five run medians, with 40 requests per run. In-process rows are medians over 15 requests per design in the audit of Section~\ref{sec:misuse}.
   % source: results/guidelines.md ("Time per request over TLS": 18.4); results/audit_comparison.md (wire9421 row: 37204, 7657, 11.27)
   % source: results/guidelines.md ("Time per request over TLS": 5 runs of 40 requests, median of run medians);
   % results/audit_comparison.md (full and wire+bind rows: 13.26 and 11.16 ms, 20931 and 7270, 17440 and 35602);
@@ -480,11 +476,7 @@ A request cancelled before it is sent, and a request that depends on a removed o
 Cancellation at 0 and 5\,ms after sending prevented action in 20/20 and 19/20 scripted trials, respectively. At each tested delay from 10 to 50\,ms, the service acted in all 20 trials.
 % source: results/timings.md ("Cancelling one request": 0 ms, 20/20 refused before action; 5 ms, 19/20; each tested delay from 10 to 50 ms, 20/20 acted)
 
-\begin{rqanswer}{RQ2}
-  \item The tested credential transitions and interrupted installations completed as specified.
-  \item Carrying the signed history enlarges messages.
-  \item Cached key status leaves a period after a revocation or a rotation in which the service still acts.
-\end{rqanswer}
+\noindent\textbf{In answer to RQ2:} the tested credential transitions and interrupted installations completed as specified; carrying the signed history enlarges messages; and cached key status leaves a period after a revocation or rotation in which the service still acts.
 \subsection{Compatibility with NLIP's Reference Implementation}
 \label{sec:interop}
 We ran seven live scenarios using message-forwarding relays built on NLIP's reference SDK and server, or its reference client sending directly to our service~\cite{nlip-sdk,nlip-server,nlip-client}.
@@ -525,6 +517,7 @@ Login servers observe status queries and, with cancellation checking enabled, ca
 The user takes no extra step per request, an operator must provision keys and trust rules, and we ran no user study.
 
 \textbf{Deployment.}
+\looseness=-1
 Agents can adopt the extension one at a time through an opt-in route. Across six scripted configurations the gradual mode authenticates supported hops and accepts an unadopted hop without claiming end-to-end history, while the full-history policy verifies a fully adopted chain and refuses a legacy gap.
 % source: results/capabilities.md (six staged configurations, full-policy success and refusal controls); docs/trade-offs.md; docs/adoption-design.md; src/tests/test_compat.py (17 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
 % ===== 7 Conclusion =====
@@ -532,11 +525,11 @@ Agents can adopt the extension one at a time through an opt-in route. Across six
 \label{sec:conclusion}
 
 \looseness=-1
-nlip-trail changes where the evidence of an NLIP forwarding chain sits: the service verifies the client's signed original and the declared forwarding history before it acts, and the reply returns that history with the service's signed receipt, so the client verifies it from its own records.
+nlip-trail moves the evidence of an NLIP forwarding chain to the client: the service verifies the client's signed original and the declared history before acting, and the reply returns that history with the service's receipt for the client to check from its own records.
 With all logs disclosed the guidelines configuration gives the same attribution, and from the client's records alone only the extension's history verifies, at about three times the message bytes; replacement keys carried later requests and interrupted installations issued no duplicate credential, while cached status still permits action after a revocation or rotation and a lost reply leaves the client no returned evidence.
 
 \textbf{Future work.}
-Further work could use separate networks and an independent implementation of the signed objects, support login-server key replacement, a lost-reply receipt query and NLIP's WebSocket and AMQP bindings, and study trust-rule usability with operators.
+Further work could use separate networks, an independent implementation of the signed objects, login-server key replacement, a lost-reply receipt query, NLIP's WebSocket and AMQP bindings, and a trust-rule usability study.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{report}
@@ -608,7 +601,7 @@ This section specifies the main baseline used for the checks, audit and cost com
   \toprule
   Control & Implemented in the main baseline \\
   \midrule
-  Tokens & DPoP-bound access tokens via token exchange; audience and actor checks; ten-minute lifetime; the client reuses its token, and forwarding agents exchange one per request. \\
+  Tokens & DPoP-bound access tokens via token exchange~\cite{rfc8693}; audience and actor checks; ten-minute lifetime; the client reuses its token, and forwarding agents exchange one per request. \\
   Signatures & Detached JWS (body, not-before time) or RFC 9421 (method, target, digest; on a reply, status and both digests); 300-second validity; replay checked. \\
   Sessions & Conversation token bound to the authenticated caller. \\
   Logs & Per party, a hash-chained journal of the signed HTTP bytes and headers and of signed links from incoming to outgoing requests; signed login-server token logs; trace context propagated. \\
