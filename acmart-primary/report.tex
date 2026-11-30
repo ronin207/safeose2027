@@ -367,46 +367,23 @@ In the lifecycle runs, we enrol parties using one-time codes. In the other exper
 \subsection{RQ1: Checks and Evidence Compared with the Guidelines Configuration}
 \label{sec:misuse}
 
-\begin{table}[t]
-  \caption{Ten misuse cases in the in-process setting.}
-  \label{tab:misuse}
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    Case & Guidelines & Ours \\
-    \midrule
-    1. Someone poses as the client & R & R \\
-    2. A stolen login token is used & R & R \\
-    3. An agent poses as the preceding agent & R & R \\
-    4. A rewrite has no forwarding note & M & R \\
-    5. A note is removed to hide an agent & C & R \\
-    6. The first message is sent again & R & R \\
-    7. A copy is sent to a different agent & R & R \\
-    8. A note is removed from the reply & n/a & L \\
-    9. A revoked agent keeps sending & R & R$^{*}$ \\
-    10. An agent widens the request & M & C \\
-    \bottomrule
-  \end{tabular}
-  \par\smallskip
-  \raggedright\footnotesize
-  R: refused before the service acts. C: acted on, attributed in the service's record. L: acted on, detected by the client afterwards. M: missed. n/a: cannot be posed. $^{*}$With no remembered good status for that key. Case 9 concerns a forwarding agent; Section~\ref{sec:q3} reports a revoked client. Cases 4, 5 and 8 are adapted to each configuration. Case 10 is attributed only when a single agent changed the text. Both guidelines variants agree.
-  % source: results/plan_cases.md (case table, columns "Guidelines: DPoP + detached JWS", "Guidelines: DPoP + RFC 9421" and "Ours"; both guidelines variants give the same column), run of 2026-11-21
-\end{table}
-
 \textbf{Checks at the service.}
-Each case in Table~\ref{tab:misuse} tests whether a configuration enforces its own controls. Many outcomes follow from construction, and the totals do not rank security.
-Against the goals of Section~\ref{sec:problem}, case 1 concerns client authentication (G1), case 6 freshness (G2), cases 4 and 5 the declared history (G3), and case 9 credential status (G4), and the table does not verify the goals exhaustively.
+We ran ten misuse cases in process against both configurations. Each case tests whether a configuration enforces its own controls, so most outcomes follow from construction, and the cases do not verify the goals of Section~\ref{sec:problem} exhaustively.
+% source: results/plan_cases.md (case table, columns "Guidelines: DPoP + detached JWS", "Guidelines: DPoP + RFC 9421" and "Ours"; both guidelines variants give the same column), run of 2026-11-21
+Both configurations refused, before the service acted, a party posing as the client, a stolen login token, an agent posing as the preceding agent, a repeated first message and a copy sent to a different agent; these exercise client authentication (G1) and freshness (G2).
+Both also refused a revoked forwarding agent (G4); the extension did so only after the receiver's remembered good status for that agent's key had lapsed (Section~\ref{sec:q3}).
+% source: results/plan_cases.md (cases 1, 2, 3, 6, 7 and 9, and the note on case 9 above the table)
 
-Cases 4, 5 and 8 are adapted to each configuration, not identical attacks. In case 4, the baseline signs the rewritten message but has no forwarding-note check. In case 5, the baseline's second agent sends under its own name, and the service's record names that agent as the requester. The extension instead has a note removed. Case 8 requires a returned history and checks it after the action.
-In the unencrypted in-process tests, NLIP as shipped accepts the messages for cases 1 to 7, 9 and 10; in cases 2, 3 and 5, the attacked token, identity or note does not exist. Case 8 cannot be posed because no history is returned.
-% source: results/plan_cases.md (column "NLIP as shipped": nine missed, case 8 cannot be posed; the paragraphs above the case table state that in cases 2, 3 and 5 "the case's message is sent and acted on, although no token, identity or note is involved" and that case 8 "is shown as cannot be posed because there is no trail"); results/tls_only.md (case 6 and 7 on the wire: not acted on; case 6 from an endpoint: acted on)
-% source: results/plan_cases.md (notes above the table); src/nlip_trail/misuse.py (c05); src/nlip_trail/misuse_wire.py (w05)
-A revoked agent (case 9) is refused only once the receiver holds no remembered good status for its key.
-In case 10, our record names the agent that changed the text only when a single agent changed it, and the case can satisfy all four goals although the meaning of the request changed.
-No configuration, including ours, detects an unrecorded party that rewrites the request behind an agent that does sign.
-% source: results/scripted.md (12_unrecorded_helper_rewrites); results/guidelines.md (row 12, both guidelines variants)
-Separately from the table, we ran UIUC's framework at commit a93b66c with no extension loaded and a test application of ours that returns a conversation's earlier messages. A second client that sent a message carrying the first client's session code received the first client's earlier message.
+The configurations differ on the declared history (G3), and here the cases are adapted to each configuration, not identical attacks.
+The extension refused, before the service acted, a rewrite that carried no forwarding note and a request from which a note had been removed, and its client detected, after the action, a note removed from the reply.
+The guidelines configuration has no forwarding note and returns no history, so the third of these cases cannot be posed. In its versions of the first two, its service acted on the rewritten message, which the sending agent had signed, and when the second agent sent under its own name to hide the first, the service's record named the second agent as the requester.
+% source: results/plan_cases.md (cases 4, 5 and 8, and the notes above the table); src/nlip_trail/misuse.py (c05); src/nlip_trail/misuse_wire.py (w04, w05)
+In the tenth case, an agent widens the request by adding to what the user asked, and neither configuration stops it. The extension's record names the agent that changed the text only when a single agent changed it, and such a request can satisfy all four goals although its meaning changed.
+In a further test, neither detects an unrecorded party that rewrites the request behind an agent that does sign.
+% source: results/plan_cases.md (case 10 and its note); results/scripted.md (12_unrecorded_helper_rewrites); results/guidelines.md (row 12, both guidelines variants)
+NLIP as shipped acted in every case except the reply case, which cannot be posed without a returned history; in three of them the attacked token, identity or note does not exist.
+% source: results/plan_cases.md (column "NLIP as shipped": nine missed, case 8 cannot be posed; the paragraphs above the case table state that in cases 2, 3 and 5 "the case's message is sent and acted on, although no token, identity or note is involved")
+Separately, we ran UIUC's framework at commit a93b66c with no extension loaded and a test application of ours that returns a conversation's earlier messages. A second client that sent a message carrying the first client's session code received the first client's earlier message.
 % source: src/tests/test_upstream_issues.py (class Notebook, client_for, test_copied_session_code_takes_over_the_session)
 In our testbed, the second client's message in this takeover is acted on as shipped and refused with the extension.
 % source: results/scripted.md (02b_session_takeover); src/tests/test_upstream_issues.py (test_takeover_in_the_demo_cast)

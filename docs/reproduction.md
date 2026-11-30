@@ -71,7 +71,7 @@ Each row is one result in the report. A row that names a file under `results/` r
 
 | Result in the report | Command | Output |
 | --- | --- | --- |
-| Table 1, misuse cases | `.venv/bin/python src/evaluation/run_plan_table.py` | `results/plan_cases.md` |
+| Ten misuse cases (Section 5.1) | `.venv/bin/python src/evaluation/run_plan_table.py` | `results/plan_cases.md` |
 | Matched audit: which agent each design names for an added sentence | `.venv/bin/python src/evaluation/run_audit_comparison.py` | `results/audit_comparison.md` |
 | Message bytes, audit bytes and request time | `.venv/bin/python src/evaluation/run_audit_comparison.py` and `.venv/bin/python src/evaluation/run_guidelines.py` | `results/audit_comparison.md` and `results/guidelines.md` |
 | Lifecycle steps: enrolment, rotation, revocation and recovery | `.venv/bin/python src/evaluation/run_third_plan.py NEW_LABEL` | `results/third_plan.*`, with a copy under `results/verification/NEW_LABEL/`. A later section shows how to run it in a disposable copy. |
