@@ -325,12 +325,12 @@ A user can also cancel one request, a configurable control outside G1 to G4 that
 Enrolment, rotation and recovery each ask the login server for a credential and then install a new key, and either step can be interrupted.
 The installing party therefore keeps the new key as pending until the key and its credential are both installed.
 On a retry, it first asks the login server, with a signed query that changes nothing, whether a credential was already issued for the pending key.
-If so, it installs that pair and requests no further key.
+If so, it installs that pair and requests no further credential.
 % source: src/nlip_trail/lifecycle_deploy.py (_pending, _adopt, _write_atomic); src/nlip_trail/lifecycle.py ("credential" request); docs/lifecycle-design.md, 3.1 and 3.3
 
 \subsection{Implementation on NLIP}
 \label{sec:impl}
-We implement the design as one UIUC security extension, registered at UIUC's four hook positions, the entry and exit on the server side and on the client side.\footnote{Code and evaluation artifacts: \url{https://github.com/ronin207/safeose2027.git}.}
+We implement the design as one UIUC security extension, registered at UIUC's four hook positions, the entry and exit on the server side and on the client side.\footnote{Code and evaluation artifacts: \url{https://github.com/ronin207/safeose2027.git}; \texttt{docs/reproduction.md} maps each reported result to its command and output file.}
 UIUC's client-side exit hook sees only the outgoing session, so our forwarding code inside the agent links the request that an agent received to the request that it sends.
 The sample chat agent that we adapted does not forward a request to another NLIP agent, so we wrote the forwarding agent on top of its model client~\cite{nlip-soln}.
 % source: docs/evidence-ledger.md (nlip_soln, selected files)
@@ -354,7 +354,7 @@ In the \emph{in-process} setting, all parties run in one process with scripted r
 In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine, with either scripted rewrites or the local model \texttt{qwen3.5:9b} at temperature 0.
 % source: headers of results/plan_cases.md, results/scripted.md, results/models_repeated.md, results/third_plan.md
 The two baselines have different roles.
-The \emph{guidelines configuration}, our implementation of selected NLIP guideline controls including DPoP-bound tokens and detached JSON Web Signatures (JWS), is the main baseline for checks, audit evidence, scripted protocol cost and one revocation comparison (Sections~\ref{sec:misuse} and~\ref{sec:q3}, Table~\ref{tab:cost}).
+The \emph{guidelines configuration}, our implementation of selected NLIP guideline controls (Appendix~\ref{app:baseline}) including DPoP-bound tokens and detached JSON Web Signatures (JWS), is the main baseline for checks, audit evidence, scripted protocol cost and one revocation comparison (Sections~\ref{sec:misuse} and~\ref{sec:q3}, Table~\ref{tab:cost}).
 \emph{NLIP as shipped}, UIUC's framework with no extension loaded, is the unextended baseline for the takeover observation (Section~\ref{sec:misuse}) and for end-to-end time with a model (Section~\ref{sec:q3}).
 A variant of the guidelines configuration that uses RFC 9421 HTTP Message Signatures gave the same outcome in every comparison of Section~\ref{sec:misuse}; the note of Table~\ref{tab:cost} gives its costs.
 Both variants retain every signed request and reply, which exceeds the guidelines' minimum logging.
@@ -372,7 +372,7 @@ In the lifecycle runs, we enrol parties using one-time codes. In the other exper
 \textbf{Checks at the service.}
 Ten misuse cases, run in process against both configurations, show where the extension's checks add to the guideline controls and where they do not; the outcomes follow from how each design is built.
 % source: results/plan_cases.md (case table, columns "Guidelines: DPoP + detached JWS", "Guidelines: DPoP + RFC 9421" and "Ours"; both guidelines variants give the same column), run of 2026-11-21
-The extension adds nothing on sender authentication, replay or revocation (G1, G2, G4). Both configurations refused, before the service acted, a party posing as the client, a stolen login token, an agent posing as the preceding agent, a repeated first message, a copy sent to a different agent and a revoked agent; the extension refused the revoked agent only after the receiver's remembered status for that agent had lapsed (Section~\ref{sec:q3}).
+On sender authentication and replay, the extension adds nothing in the tested cases; on revocation, the two differ by status policy (G1, G2, G4). Both configurations refused, before the service acted, a party posing as the client, a stolen login token, an agent posing as the preceding agent, a repeated first message, a copy sent to a different agent and a revoked agent; the extension refused the revoked agent only after the receiver's remembered status for that agent had lapsed (Section~\ref{sec:q3}).
 % source: results/plan_cases.md (cases 1, 2, 3, 6, 7 and 9, and the note on case 9 above the table)
 It adds a check of the declared history (G3). The extension refused, before the service acted, a rewrite without a forwarding note and a request with a note removed, and its client detected a note removed from the reply. The guidelines configuration has no note to check, so these three cases have no like-for-like counterpart. In the guidelines configuration's versions of the first two, the service acted, and in the second its record named the second agent as the requester.
 % source: results/plan_cases.md (cases 4, 5 and 8, and the notes above the table); src/nlip_trail/misuse.py (c05); src/nlip_trail/misuse_wire.py (w04, w05)
@@ -391,7 +391,7 @@ In the 10 instances with an addition, the extension and the guidelines configura
 % source: results/audit_comparison.md and .json (45 records = 3 designs x 3 cases x 5 rounds; the baseline additionally receives issuer-signed party credentials out of band); src/evaluation/run_audit_comparison.py (baseline bundle: records, issuances, credentials)
 This matched comparison shows no additional attribution from the notes.
 The extension delivers $o$, the notes and $\rho$ to the client with the reply, and the guidelines configuration keeps its evidence in each party's logs.
-In a deterministic in-process check, given only the client's own records, with the issuers' keys and the client's rules, the extension's offline verifier accepts the history and names both agents and the service, and the guidelines configuration's audit ends as incomplete.
+In a deterministic in-process check, given only the client's own records, with the issuers' keys and the client's rules, the extension's offline verifier (Appendix~\ref{app:offline}) accepts the history and names both agents and the service, and the guidelines configuration's audit ends as incomplete.
 % source: results/client_only_audit.md (in process, scripted, one request per design, both guidelines variants); src/evaluation/run_client_only_audit.py
 The client holds this evidence only when the reply arrives and is accepted. In a second such check, we dropped the reply on its last hop after the service had acted: a resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in the guidelines configuration.
 % source: results/lost_reply.md (in process, scripted, one run per design, both guidelines variants); src/evaluation/run_lost_reply.py
@@ -454,7 +454,7 @@ When we discarded the reply to an enrolment or to a rotation in that run, the re
 % source: archive/verification/host-run/third_plan.md rows "lost reply" (8 rows)
 Separately, 38 in-process fault checks passed on both machines.
 In 26 of them, we made a file write, a rename or the removal of the pending key fail during installation. In 6, the installed credential was missing, truncated or for another key.
-In each of these 32, the retry finished with the one issued key and credential, and no further credential was issued.
+In each of these 32, the retry finished with one key and the credential issued for it, and no further credential was issued.
 In the remaining 6, the query was correctly refused for an unknown, a revoked or a wrongly named key.
 % source: archive/verification/host-run/atomic-probes.json (host, 38 passed: 12 interruption, 12 repair, 14 pending and retired-file checks); archive/verification/host-run/atomic_probes.py (local dispatch);
 % archive/verification/fresh-vm-run/vm-atomic_probes.json (fresh VM, 38); archive/reviews/lifecycle-review.md
@@ -593,5 +593,38 @@ The client then verifies $\rho$ under check (4), confirms that its signer is all
 If the hash of the reply content differs from the result hash in the receipt, the client reports that the reply was reworded and does not refuse it.
 % source: src/nlip_trail/core.py (verify_reply); src/nlip_trail/extension.py (_client_ingress)
 
+% ===== Appendix B =====
+\section{Baseline Specification and Offline Verification}
+\label{app:baseline-and-offline}
+
+\subsection{The Guidelines Configuration}
+\label{app:baseline}
+This section specifies the main baseline used for the checks, audit and cost comparisons in Section~\ref{sec:evaluation}.
+
+\smallskip
+\noindent{\small
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.76\columnwidth}@{}}
+  \toprule
+  Control & Implemented in the main baseline \\
+  \midrule
+  Tokens & DPoP-bound access tokens via token exchange; audience and actor checks; ten-minute lifetime; the client reuses its token, and forwarding agents exchange one per request. \\
+  Signatures & Detached JWS (body, not-before time) or RFC 9421 (method, target, digest; on a reply, status and both digests); 300-second validity; replay checked. \\
+  Sessions & Conversation token bound to the authenticated caller. \\
+  Logs & Per party, a hash-chained journal of the signed HTTP bytes and headers and of signed links from incoming to outgoing requests; signed login-server token logs; trace context propagated. \\
+  \bottomrule
+\end{tabular}}
+% source: docs/baseline-profile.md (control table); src/nlip_trail/wire.py (TOKEN_LIFETIME = 600, PROOF_WINDOW = 300, REQUEST_COVERED, REPLY_COVERED, detached JWS header with nbf and exp, replay memory, session binding, traceparent); src/nlip_trail/wire_audit.py (SignedJournal: seq and previous digest); results/guidelines.md ("The baseline's user token lives 10 minutes and is reused; each forwarding agent exchanges a token on every request")
+\smallskip
+
+Our implementation is based on the guidelines' working draft at commit 3ea9103 and omits their key custody, rotation, decommissioning, SIEM and retention operations.
+% source: docs/baseline-profile.md (commit; "The guidelines also cover key custody, rotation, certificate status, revocation, decommissioning, SIEM and retention operations"); a revoked key is refused at token exchange (src/nlip_trail/login.py, LoginServer.token), so revocation is not listed as omitted
+
+\subsection{The Client's Offline Check}
+\label{app:offline}
+This section details the client-only check that supports the Accountability comparison in Section~\ref{sec:misuse}.
+The offline verifier takes only the client's saved record (its signed original, the returned notes, the service's receipt, the signers' credentials and the signed status answers used), the trusted issuers' keys and the client's rules, with nothing from the other three parties.
+It checks the original's signature, verifies the receipt's signature and its binding to this request and these notes, validates the note chain up to the acted-on content at the receipt's date, and requires for every signer a credential signed by a trusted issuer, a configured role and a status answer dated near the receipt that reports its key as good.
+Because timestamps are the signers' own claims, the offline check does not independently prove when each signature was made.
+% source: src/nlip_trail/audit.py (verify_record; _Keys.resolve: credential signed by a supplied login-server key, object dated inside the credential's window; _status: for every signer a login-server answer within STATUS_WINDOW of the receipt's date reporting good; _policy: role by rules; LIMITS: "Every date is a claim by its signer"); src/evaluation/run_client_only_audit.py (inputs: the client's record, anchors, rules)
 
 \end{document}
