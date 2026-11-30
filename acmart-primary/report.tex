@@ -219,11 +219,12 @@ HTTP Message Signatures sign selected parts of a request, and such a signature c
 \textbf{Signed records of forwarding.}
 Authenticated Received Chain (ARC) lets participating mail handlers append signed authentication assessments as a message is forwarded~\cite{rfc8617}.
 A deployer hosts an agent and controls its signing key.
-Signed delegation ancestry has each deployer's runtime sign its released outputs.
-Its co-signed variant requires both deployers to sign a cross-deployer edge~\cite{ancestry}.
+Signed delegation ancestry has each deployer's runtime sign its released outputs~\cite{ancestry}.
+We compare with it by design only: our notes add no security over it for the property both share, an authenticated record of adjacent hand-offs under honest runtimes and uncompromised keys.
+Its co-signed variant requires both deployers to sign each cross-deployer edge, including the receiver's output hash, and our notes do not carry that endorsement.
+% source: docs/analysis-delegation-ancestry.md; arXiv:2608.30387v1, Section V-D (edge manifest binds every child field, including the output hash)
 
-We apply both categories inside NLIP's message format, with credentials from NLIP's login server.
-In Section~\ref{sec:evaluation}, we run the extension against our selected guidelines configuration and compare it with delegation ancestry by analysis only.
+We apply both categories inside NLIP's message format, with credentials from NLIP's login server, and Section~\ref{sec:evaluation} runs the extension against our selected guidelines configuration.
 % ===== 3 System Model =====
 \section{System Model}
 \label{sec:problem}
@@ -352,11 +353,12 @@ The evaluation answers RQ1 and RQ2 in turn, in two settings, and then reports ru
 In the \emph{in-process} setting, all parties run in one process with scripted rewrites.
 In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine, with either scripted rewrites or the local model \texttt{qwen3.5:9b} at temperature 0.
 % source: headers of results/plan_cases.md, results/scripted.md, results/models_repeated.md, results/third_plan.md
-Our main baseline is the \emph{guidelines configuration}: our implementation of selected NLIP guideline controls, including DPoP-bound tokens and detached JSON Web Signatures (JWS).
-We also evaluate a variant using RFC 9421 HTTP Message Signatures.
+The two baselines have different roles.
+The \emph{guidelines configuration}, our implementation of selected NLIP guideline controls including DPoP-bound tokens and detached JSON Web Signatures (JWS), is the main baseline for checks, audit evidence, scripted protocol cost and one revocation comparison (Sections~\ref{sec:misuse} and~\ref{sec:q3}, Table~\ref{tab:cost}).
+\emph{NLIP as shipped}, UIUC's framework with no extension loaded, is the unextended baseline for the takeover observation (Section~\ref{sec:misuse}) and for end-to-end time with a model (Section~\ref{sec:q3}).
+A variant of the guidelines configuration that uses RFC 9421 HTTP Message Signatures gave the same outcome in every comparison of Section~\ref{sec:misuse}; the note of Table~\ref{tab:cost} gives its costs.
 Both variants retain every signed request and reply, which exceeds the guidelines' minimum logging.
-% source: docs/baseline-profile.md
-We use \emph{NLIP as shipped} to mean NLIP with UIUC's framework and no extension loaded.
+% source: docs/baseline-profile.md; results/plan_cases.md, results/audit_comparison.md, results/client_only_audit.md and results/lost_reply.md (both guidelines variants give the same outcomes)
 A service action in these experiments records the received request in the test service's action log.
 It does not place an external order.
 % source: src/nlip_trail/agents.py (ActingService.handle appends to actions); src/nlip_trail/deploy.py (actions.jsonl)
@@ -368,21 +370,14 @@ In the lifecycle runs, we enrol parties using one-time codes. In the other exper
 \label{sec:misuse}
 
 \textbf{Checks at the service.}
-We ran ten misuse cases in process against both configurations. Each case tests whether a configuration enforces its own controls, so most outcomes follow from construction, and the cases do not verify the goals of Section~\ref{sec:problem} exhaustively.
+Ten misuse cases, run in process against both configurations, show where the extension's checks add to the guideline controls and where they do not; the outcomes follow from how each design is built.
 % source: results/plan_cases.md (case table, columns "Guidelines: DPoP + detached JWS", "Guidelines: DPoP + RFC 9421" and "Ours"; both guidelines variants give the same column), run of 2026-11-21
-Both configurations refused, before the service acted, a party posing as the client, a stolen login token, an agent posing as the preceding agent, a repeated first message and a copy sent to a different agent; these exercise client authentication (G1) and freshness (G2).
-Both also refused a revoked forwarding agent (G4); the extension did so only after the receiver's remembered good status for that agent's key had lapsed (Section~\ref{sec:q3}).
+The extension adds nothing on sender authentication, replay or revocation (G1, G2, G4). Both configurations refused, before the service acted, a party posing as the client, a stolen login token, an agent posing as the preceding agent, a repeated first message, a copy sent to a different agent and a revoked agent; the extension refused the revoked agent only after the receiver's remembered status for that agent had lapsed (Section~\ref{sec:q3}).
 % source: results/plan_cases.md (cases 1, 2, 3, 6, 7 and 9, and the note on case 9 above the table)
-
-The configurations differ on the declared history (G3), and here the cases are adapted to each configuration, not identical attacks.
-The extension refused, before the service acted, a rewrite that carried no forwarding note and a request from which a note had been removed, and its client detected, after the action, a note removed from the reply.
-The guidelines configuration has no forwarding note and returns no history, so the third of these cases cannot be posed. In its versions of the first two, its service acted on the rewritten message, which the sending agent had signed, and when the second agent sent under its own name to hide the first, the service's record named the second agent as the requester.
+It adds a check of the declared history (G3). The extension refused, before the service acted, a rewrite without a forwarding note and a request with a note removed, and its client detected a note removed from the reply. The guidelines configuration has no note to check, so these three cases have no like-for-like counterpart. In its versions of the first two, its service acted; in one, its record named the second agent as the requester.
 % source: results/plan_cases.md (cases 4, 5 and 8, and the notes above the table); src/nlip_trail/misuse.py (c05); src/nlip_trail/misuse_wire.py (w04, w05)
-In the tenth case, an agent widens the request by adding to what the user asked, and neither configuration stops it. The extension's record names the agent that changed the text only when a single agent changed it, and such a request can satisfy all four goals although its meaning changed.
-In a further test, neither detects an unrecorded party that rewrites the request behind an agent that does sign.
+In the tenth case, neither configuration stops an agent from adding to the request; the extension's record names the agent only if no other agent changed the text. In a separate test, neither detects an unrecorded party that rewrites the request behind an agent that does sign.
 % source: results/plan_cases.md (case 10 and its note); results/scripted.md (12_unrecorded_helper_rewrites); results/guidelines.md (row 12, both guidelines variants)
-NLIP as shipped acted in every case except the reply case, which cannot be posed without a returned history; in three of them the attacked token, identity or note does not exist.
-% source: results/plan_cases.md (column "NLIP as shipped": nine missed, case 8 cannot be posed; the paragraphs above the case table state that in cases 2, 3 and 5 "the case's message is sent and acted on, although no token, identity or note is involved")
 Separately, we ran UIUC's framework at commit a93b66c with no extension loaded and a test application of ours that returns a conversation's earlier messages. A second client that sent a message carrying the first client's session code received the first client's earlier message.
 % source: src/tests/test_upstream_issues.py (class Notebook, client_for, test_copied_session_code_takes_over_the_session)
 In our testbed, the second client's message in this takeover is acted on as shipped and refused with the extension.
@@ -392,22 +387,15 @@ In our testbed, the second client's message in this takeover is acted on as ship
 A refusal does not say who is responsible, and a missed case can still leave evidence for an audit.
 We test attribution on three scripted in-process cases, each run five times per design.
 An auditor receives the evidence that all four parties disclose, with the issuers' keys, and names the first signer of a fixed added sentence.
-In the 10 instances with an addition, the extension and both guidelines variants name the same agent, and in the 5 without, none names an agent.
+In the 10 instances with an addition, the extension and the guidelines configuration name the same agent, and in the 5 without, neither names an agent.
 % source: results/audit_comparison.md and .json (45 records = 3 designs x 3 cases x 5 rounds)
 This matched comparison shows no additional attribution from the notes.
 The extension delivers $o$, the notes and $\rho$ to the client with the reply, and the guidelines configuration keeps its evidence in each party's logs.
-Given only the client's own records, with the issuers' keys and the client's rules, the extension's offline check therefore accepts the history and names both agents and the service, and the audit of both guidelines variants ends as incomplete.
-% source: results/client_only_audit.md (in process, scripted, one request per design); src/evaluation/run_client_only_audit.py
-The client holds this evidence only when the reply arrives and is accepted.
-In one scripted in-process run per design, we dropped the reply on its last hop after the service had acted: the client held no evidence, a resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in both guidelines variants.
-% source: results/lost_reply.md (in process, scripted, one run per design); src/evaluation/run_lost_reply.py
+In a deterministic in-process check, given only the client's own records, with the issuers' keys and the client's rules, the extension's offline verifier accepts the history and names both agents and the service, and the guidelines configuration's audit ends as incomplete.
+% source: results/client_only_audit.md (in process, scripted, one request per design, both guidelines variants); src/evaluation/run_client_only_audit.py
+The client holds this evidence only when the reply arrives and is accepted. In a second such check, we dropped the reply on its last hop after the service had acted: a resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in the guidelines configuration.
+% source: results/lost_reply.md (in process, scripted, one run per design, both guidelines variants); src/evaluation/run_lost_reply.py
 When more than one agent changes the content, the signed hashes cannot by themselves show which agent introduced an addition; locating it needs the intermediate requests.
-
-\textbf{Analysed designs.}
-For signed delegation ancestry~\cite{ancestry}, we find no extra security in our notes for the property both share, an authenticated record of adjacent hand-offs under honest runtimes and uncompromised keys.
-For cross-deployer edges, its co-signed variant covers the receiver's output hash in the manifest signed by both deployers.
-Our notes do not carry that endorsement.
-% source: docs/analysis-delegation-ancestry.md; arXiv:2608.30387v1, Section V-D (edge manifest binds every child field, including the output hash)
 
 \begin{rqanswer}{RQ1}
   \item It verifies the declared history before the service acts.
@@ -436,6 +424,7 @@ Our notes do not carry that endorsement.
   \par\smallskip
   \raggedright\footnotesize
   Two forwarding agents. In-process: one program. Message bytes: NLIP request and reply bodies and headers over all hops, without TLS framing, HTTP start lines or login-server traffic. Audit-file bytes: the parties' saved files and, for the guidelines configuration, issuer token logs. TLS request times are medians of five run medians, with 40 requests per run. In-process rows are medians over 15 requests per design in the audit of Section~\ref{sec:misuse}. The RFC 9421 variant of the guidelines configuration gives 18.4\,ms, 11.3\,ms, 7,657 and 37,204 in the four rows.
+  % source: results/guidelines.md ("Time per request over TLS": 18.4); results/audit_comparison.md (wire9421 row: 37204, 7657, 11.27)
   % source: results/guidelines.md ("Time per request over TLS": 5 runs of 40 requests, median of run medians);
   % results/audit_comparison.md (full and wire+bind rows: 13.26 and 11.16 ms, 20931 and 7270, 17440 and 35602);
   % results/audit_comparison.json (15 records per design: modes full, wire+bind, wire9421)
@@ -443,11 +432,10 @@ Our notes do not carry that endorsement.
 
 \textbf{Ordinary operation.}
 We ran 12 distinct honest requests twice each, with a local model writing each agent's request. The model reworded all 24, and the extension accepted all 24.
-In a separate model run over TLS with 24 matched request pairs at each chain length, median end-to-end times through one, two and three forwarding agents were 0.91, 2.32 and 3.91\,s with the extension, versus 0.78, 2.11 and 3.45\,s as shipped. These measurements describe one run on one machine.
-% source: results/per_agent.md (run of 2026-11-21, qwen3.5:9b, columns "Median, ours" and "Median, as shipped", 24 pairs per row); src/evaluation/run_per_agent.py
 % source: results/models_repeated.md; src/evaluation/run_models.py (REQUESTS has 12 entries, run with --rounds 2)
-% source: results/guidelines.md ("Time per request over TLS": 18.4); results/audit_comparison.md (wire9421 row: 37204, 7657, 11.27)
-The timings in Table~\ref{tab:cost} establish no consistent speed advantage across the two settings.
+End-to-end time with a model is compared with NLIP as shipped: in a separate model run over TLS with 24 matched request pairs at each chain length, median times through one, two and three forwarding agents were 0.91, 2.32 and 3.91\,s with the extension, versus 0.78, 2.11 and 3.45\,s as shipped. These measurements describe one run on one machine.
+% source: results/per_agent.md (run of 2026-11-21, qwen3.5:9b, columns "Median, ours" and "Median, as shipped", 24 pairs per row); src/evaluation/run_per_agent.py
+Protocol cost with scripted rewrites is compared with the guidelines configuration in Table~\ref{tab:cost}, whose timings establish no consistent speed advantage across the TLS and in-process settings.
 Under our chosen logging configuration, the guidelines configuration's audit files occupy about twice as many bytes as the extension's, including signed requests and replies and issuer token logs.
 % source: results/audit_comparison.md (notes below the table); src/evaluation/run_audit_comparison.py (http_bytes, file_bytes and trust_bytes are computed separately)
 
@@ -484,7 +472,7 @@ In three rotations of the second agent's key on the host and three in the virtua
 % source: archive/verification/host-run/third_plan.json (host: 2, 2, 1);
 % archive/verification/fresh-vm-run/vm-third_plan.json (fresh VM: 0, 19, 19)
 Rejecting a reply does not undo the action. The counts depend on the request pace and the remembered time left.
-After one accepted request in process, with the extension's cancellation checking disabled, revoking the second agent made the baseline refuse at token exchange while the extension acted on cached status. When the client was revoked at its login server, both configurations acted on the next request sent immediately afterwards; the guidelines configuration reused a ten-minute token.
+After one accepted request in process, with the extension's cancellation checking disabled, revoking the second agent made the guidelines configuration refuse at token exchange while the extension acted on cached status. When the client was revoked at its login server, both configurations acted on the next request sent immediately afterwards; the guidelines configuration reused a ten-minute token.
 % source: results/guidelines.md ("Revocation and outage (one process)": full design with cancellation check off against wire+bind); this table records the refusal
 % source for the refusal point, by code: src/nlip_trail/wire.py (WireAuth.outgoing calls WireAuth.token_for for each forwarded request), then src/nlip_trail/login.py (revoked-key check in LoginServer.token)
 % source: docs/acceptance-rules.md (choice D)
