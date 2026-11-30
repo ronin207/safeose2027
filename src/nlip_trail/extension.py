@@ -74,6 +74,8 @@ class TrailExtension(SecurityExtension):
         self._jti = core.SeenOnce()
         self._rid = core.SeenOnce()
         self._bound: dict[str, str] = {}        # server session id -> authenticated sender
+        self._bound_kid: dict[str, str] = {}    # server session id -> sender's current key on it
+        self._retired: dict[str, set[str]] = {} # server session id -> keys superseded on it
         self._inbound: dict[str, Inbound] = {}  # server session id -> current verified request
         self._links: dict[str, str] = {}        # outbound session id -> server session id
         self._pending: dict[str, Json] = {}     # outbound session id -> request awaiting reply
@@ -95,6 +97,8 @@ class TrailExtension(SecurityExtension):
 
     def forget(self, server_session_id: str) -> None:
         self._bound.pop(server_session_id, None)
+        self._bound_kid.pop(server_session_id, None)
+        self._retired.pop(server_session_id, None)
         self._inbound.pop(server_session_id, None)
         self._downstream.pop(server_session_id, None)
         self._forwarded.pop(server_session_id, None)
@@ -213,9 +217,16 @@ class TrailExtension(SecurityExtension):
         if self._jti.seen(proof["jti"]):
             raise Refused("replayed", "message already received")
         sender = proof["sender"]
+        kid = proof["kid"]
         bound = self._bound.get(event.session.id)
         if bound is not None and bound != sender:
             raise Refused("session_not_yours", "session belongs to another sender")
+        # The session follows its sender's current key: a later valid key continues it
+        # (rotation, recovery, re-enrolment) and retires the old one, so a key the sender
+        # has rotated away from can no longer carry the session, without waiting for status.
+        if bound is not None and kid != self._bound_kid[event.session.id] \
+                and kid in self._retired.get(event.session.id, frozenset()):
+            raise Refused("session_rekeyed", "this key was superseded on this session")
 
         origin = envelope.get("origin")
         if isinstance(origin, dict) and "privacy" in origin and not self.supports_privacy:
@@ -273,7 +284,11 @@ class TrailExtension(SecurityExtension):
         self._jti.add(proof["jti"], proof["iat"] + self.window + core.MAX_SKEW, now)
         if origin is not None:
             self._rid.add(origin["rid"], origin["exp"], now)
+        if bound is not None and kid != self._bound_kid.get(event.session.id):
+            self._retired.setdefault(event.session.id, set()).add(
+                self._bound_kid[event.session.id])
         self._bound[event.session.id] = sender
+        self._bound_kid[event.session.id] = kid
         self._inbound[event.session.id] = Inbound(sender, proof["jti"], origin, notes,
                                                   list(creds.values()), in_hash)
         self._downstream.pop(event.session.id, None)

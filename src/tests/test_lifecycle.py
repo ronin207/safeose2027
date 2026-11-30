@@ -318,6 +318,46 @@ async def test_rotated_key_works_and_the_old_one_stops(name: str) -> None:
     assert len(world.service.actions) == 3
 
 
+async def test_old_key_is_dropped_on_its_session_as_soon_as_the_new_one_is_used() -> None:
+    """Policy 3 at the session: a session follows its sender's current key. Once the
+    sender uses a rotated key on a session, the key it rotated away from can no longer
+    carry that session, even while the receiver still remembers that old key as good,
+    so a thief holding the old key is cut at once rather than after the status window."""
+    from nlip_sdk import NLIPMessage
+    from nlip_trail.misuse import craft, grant_for, all_creds
+    world, clock, cycles = setup()
+    await try_ask(world)  # open the alice -> assistant session with alice's current key
+    reply = world.net.sent("alice", "assistant")[0]["response"]
+    token = next(p for p in reply["submessages"]
+                 if p["format"] == "token" and p["subformat"] == "conversation_assistant")
+    session = world.assistant._sessions[token["content"]]
+    old_cred = world.ids["alice"].cred  # the thief keeps the old key and its credential
+    old, new, cred = await rotate(world, clock, cycles, "alice")
+    install(world, "alice", new, cred)
+
+    def crafted(key: Key, text: str, creds=None) -> dict:
+        origin = core.make_origin(key, "alice@orga", world.ids["assistant"].id,
+                                  NLIPMessage.text(text), now=clock())
+        return craft(world, key=key, sender="alice@orga", kid=key.kid, dest="assistant",
+                     text=text, origin=origin, tokens=[token], now=clock(), creds=creds,
+                     grant=grant_for(world, "alice", "assistant", txn=origin["rid"]))
+
+    turns = len(session.history)
+    await world.net.deliver("alice", "assistant", crafted(new, "With the new key."))
+    assert len(session.history) > turns, list(world.refusals())  # the session follows the new key
+
+    # The old key's status is still remembered as good; only the session binding cuts it.
+    with_old = all_creds(world) + [old_cred]
+    turns = len(session.history)
+    await world.net.deliver("alice", "assistant", crafted(old, "With the old key.", with_old))
+    assert len(session.history) == turns, list(world.refusals())  # the retired key cannot carry it
+    assert ("assistant", "server_ingress", "session_rekeyed") in world.refusals()
+
+    turns = len(session.history)
+    await world.net.deliver("alice", "assistant", crafted(old, "Old key once more.", with_old))
+    assert len(session.history) == turns  # and it stays refused: no flip-flop back
+
+
 async def test_in_flight_request_signed_with_the_old_key_is_refused_once_status_is_fresh() -> None:
     """Policy 3: no grace period by signing time. With no remembered answer the
     refusal is immediate."""

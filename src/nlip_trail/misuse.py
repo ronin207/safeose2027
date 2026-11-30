@@ -98,7 +98,7 @@ def all_creds(world: World, *extra: dict) -> list[dict]:
 def craft(world: World, *, key: Key, sender: str, kid: str | None = None, dest: str,
           text: str, origin: dict | None = None, notes: list[dict] | None = None,
           creds: list[dict] | None = None, tokens: list[dict] = (),
-          grant: dict | None = None) -> dict:
+          grant: dict | None = None, now: float | None = None) -> dict:
     """A message built by hand with whatever key the attacker holds."""
     message = NLIPMessage.text(text)
     for token in tokens:
@@ -110,7 +110,7 @@ def craft(world: World, *, key: Key, sender: str, kid: str | None = None, dest: 
         envelope.update(origin=origin, notes=(notes or []) if world.mode == "full" else [])
     if grant is not None:
         envelope["grant"] = grant
-    proof = core.make_proof(key, sender, world.ids[dest].id, message, envelope)
+    proof = core.make_proof(key, sender, world.ids[dest].id, message, envelope, now=now)
     if kid is not None:  # claim another key's id; re-sign so only the claim is false
         body = {k: v for k, v in proof.items() if k not in ("sig", "v", "typ")}
         body["kid"] = kid

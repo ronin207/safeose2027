@@ -31,11 +31,12 @@ Takumi on 24 November 2026:
    key claims to have signed at, because the holder of a stolen key chooses
    that time. A request signed with the old key and not yet accepted is refused
    and has to be sent again.
-4. Sessions are bound to an identity, and every message proves its key, so a
-   session continues only on messages signed with the new key. The approved
-   policy also says "conversation tokens tied to the old key are dropped". In
-   this code a conversation token is tied to a name and never to a key, so
-   there is nothing to drop; that clause is not built and is reported as such.
+4. Sessions are bound to an identity's current key, and every message proves its
+   key, so a session continues only on messages signed with the new key. The
+   approved policy also says "conversation tokens tied to the old key are
+   dropped": a receiver's session follows its sender's current key, so once the
+   new key carries the session the old key is retired from it and can no longer
+   continue it, without waiting for status (extension.py _bound_kid, _retired).
 5. Recovery: administrator only. The lost key cannot authorise its own
    recovery. Every key of the identity is revoked for good before the new one
    is enrolled.
