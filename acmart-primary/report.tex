@@ -18,7 +18,7 @@
 \newsavebox{\rqbox}
 \newenvironment{rqanswer}[1]{\par\smallskip\noindent\begin{lrbox}{\rqbox}\begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}\textbf{In answer to #1:}\begin{itemize}}{\end{itemize}\end{minipage}\end{lrbox}\fbox{\usebox{\rqbox}}\par\smallskip}
 % Draft notes: \Comment{<text>}{<note>} and \Suggest{<text>}{<note>} mark the text like a highlighter pen and append the note in red brackets.
-% \hl needs plain text: wrap inline math in \text{...} or \mbox{...}, because soul chokes on raw math.
+% \hl needs plain text: wrap inline math, \ref and \cite in \text{...} or \mbox{...}, because soul chokes on commands that typeset themselves.
 \sethlcolor{yellow!50} % highlight strength; yellow!50 is softer than soul's plain yellow
 \newcommand{\draftnote}[3]{\hl{#1} \textcolor{red}{[#2: #3]}}
 \newcommand{\Comment}[2]{\draftnote{#1}{comment}{#2}}
@@ -78,20 +78,20 @@ We build it on the \Comment{UIUC}{not defined} NLIP security framework and NLIP'
 % ===== 1 Introduction =====
 \section{Introduction}
 
-The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} lets applications and agents exchange natural-language messages.
-A request can pass through a chain of agents in different organisations, and the model in each may rewrite it before forwarding, so the service at the end may act on words the user did not write.
+The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} lets applications and agents \Comment{exchange natural-language messages.}{Could add more informative stuff.}
+A \Comment{request}{what request? Possibly, we should add a sentence before this that tasks can be requested across the apps/agents with NLIP.} can pass through a chain of agents in different \Comment{organisations}{Make sure to use American spelling throughout}, and \Suggest{the model in each may rewrite it before forwarding, so the service at the end may act on words the user did not write.}{I would raise a problem with a fresh paragraph. In the same para, we can list the state-of-the-art countermeasures (i.e., NLIP's security guidelines below.)}
 
 NLIP's security guidelines recommend sender-bound tokens and signed logs at each party~\cite{nlip-guidelines}.
-The evidence of who forwarded and changed a request then lives in those logs, some held by an organisation the client cannot compel. In an audit of such a configuration, the client's own records did not suffice to reconstruct the chain (Section~\ref{sec:misuse}).
+\Comment{The evidence of who forwarded and changed a request then lives in those logs, some held by an organisation the client cannot compel.}{I see a jump from the previous sentence; this sentence should be what's wrong with the NLIP's security guidelines approaches.} In an audit of such a configuration, the client's own records did not suffice to reconstruct the chain (Section~\ref{sec:misuse}).
 % source: docs/baseline-profile.md; results/client_only_audit.md
 The checks must also continue to enforce the configured trust rules as credentials are issued, renewed, rotated, revoked and recovered.
 
 We present \emph{nlip-trail}, an NLIP extension that returns the forwarding evidence with the reply.
-From its own records, with no other party's logs, the client verifies which agents signed for its request and that each hand-off is signed, and the service verifies that declared history before it acts.
+\Comment{From}{Before this sentence, we should put the details of our proposal.} its own records\Comment{, with no other party's logs, }{We should cut this kind of frills which AI often uses but doesn't add value.}the client verifies which agents signed for its request and that each hand-off is signed, and the service verifies that declared history before it acts.
 We evaluate the extension with two questions.
 \begin{description}
-  \item[RQ1.] What checks and audit evidence does the extension provide compared with the selected guidelines configuration?
-  \item[RQ2.] How does the extension behave, and what does it cost, during ordinary operation and credential changes?
+  \item[RQ1.] What checks and audit evidence does the extension \Suggest{provide}{should provide} \Comment{compared with the selected guidelines configuration}{we can cut this}?
+  \item[RQ2.] \Comment{How does the extension behave, and}{we can cut this (this question doesn't make much sense).} what does it cost, during ordinary operation and credential changes?
 \end{description}
 Our contributions are as follows.
 \begin{itemize}
@@ -210,7 +210,7 @@ Our contributions are as follows.
 % ===== 2 Related Work =====
 \section{Related Work}
 \label{sec:related}
-
+\Suggest{Title: }{Preliminaries and Related Work}
 \textbf{NLIP.}
 ECMA-430 defines the message format, including token submessages whose contents are opaque to the protocol~\cite{ecma430}.
 ECMA-434 requires a client to authenticate the agent it contacts~\cite{ecma434}.
@@ -232,7 +232,7 @@ AEX attests multi-hop request and output transforms at an LLM API boundary, thro
 Notarized Agents (Sello) has the receiving service sign a receipt, encrypt it to the agent's owner, and publish it to a transparency log, so the owner can retrieve it after the interaction even when the agent is unavailable, for post-hoc audit~\cite{sello}.
 % source: arXiv:2603.14283 (AEX, abstract and Section 1: signed request-transform receipts for trusted intermediaries at the API boundary); arXiv:2606.04193 (Sello/Notarized Agents, abstract: receiver-signed HPKE receipt to a witness-cosigned Merkle log, owner-side discovery)
 
-We use a proof of key possession carried inside the NLIP message to authenticate each sender, and a hash-linked chain of signed notes to bind each rewrite to the agent that made it.
+\Comment{We use a proof of key possession carried inside the NLIP message to authenticate each sender, and a hash-linked chain of signed notes to bind each rewrite to the agent that made it.}{I'd add a clear sentence before this that any of the above have not been considered in NLIP, or something that we can clearly show the unsolved issue.}
 % source: src/nlip_trail/core.py (module docstring; make_proof, make_note)
 % ===== 3 System Model =====
 \section{System Model}
