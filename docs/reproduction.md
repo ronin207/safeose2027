@@ -183,8 +183,9 @@ node --test src/conformance/independent-node/check.test.mjs \
   > "results/verification/$run_label/node-tests.log"
 ```
 
-The reviewed snapshot produced 813 passing tests, 87 expected lifecycle steps, 348
-matching vectors in each checker and three passing Node tests. These are separate
+A fresh clone of this snapshot produces 814 passing tests, 87 expected lifecycle steps, 348
+matching vectors in each checker and three passing Node tests; the frozen host and VM runs under
+`archive/verification/` predate the session-key test and recorded 813. These are separate
 commands: `setup.sh` installs the Python environment and runs the non-model test suite;
 it does not run the lifecycle evaluation or install/run Node. The lifecycle evaluation
 starts and stops its own TLS processes, including the login servers. It needs no model.
