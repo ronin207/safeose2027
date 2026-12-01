@@ -11,11 +11,18 @@
 \graphicspath{{figures/}}
 \usepackage{tikz}
 \usepackage{fontawesome5}
+\usepackage{soul}
 \usetikzlibrary{positioning,arrows.meta,backgrounds,calc}
 % Spacing around figures and tables, tightened from the class defaults. Fonts and margins are unchanged.
 % Answer box at the end of each research question, as in the authors' earlier paper. Plain \fbox, no extra package.
 \newsavebox{\rqbox}
 \newenvironment{rqanswer}[1]{\par\smallskip\noindent\begin{lrbox}{\rqbox}\begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}\textbf{In answer to #1:}\begin{itemize}}{\end{itemize}\end{minipage}\end{lrbox}\fbox{\usebox{\rqbox}}\par\smallskip}
+% Draft comments: \Comment{<text>}{<note>} marks the text like a highlighter pen and appends the note in red brackets.
+% \hl needs plain text: wrap inline math in \text{...} or \mbox{...}, because soul chokes on raw math.
+\sethlcolor{yellow!50} % highlight strength; yellow!50 is softer than soul's plain yellow
+\newcommand{\Comment}[2]{\hl{#1} \textcolor{red}{[comment: #2]}}
+% \renewcommand{\Comment}[2]{#1} % final version: text kept as-is, highlight and note dropped
+
 % Columns are not stretched to equal height: the class default (\flushbottom) opened gaps above section headings.
 \raggedbottom
 \setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
@@ -31,13 +38,13 @@
 \author{Takumi Otsuka}
 \email{takumi.otsuka@aift.io}
 \affiliation[obeypunctuation=true]{%
-  \institution{AIFT}, \country{Singapore}
+  \institution{Vulcan Research, AIFT}, \country{Singapore}
 }
 
 \author{Kentaroh Toyoda}
 \email{kentaroh.toyoda@aift.io}
 \affiliation[obeypunctuation=true]{%
-  \institution{AIFT}, \country{Singapore}
+  \institution{Vulcan Research, AIFT}, \country{Singapore}
 }
 \affiliation[obeypunctuation=true]{%
   \institution{Keio Global Research Institute}, \country{Japan}
@@ -46,7 +53,7 @@
 \author{Alex Leung}
 \email{alex.leung@aift.io}
 \affiliation[obeypunctuation=true]{%
-  \institution{AIFT}, \country{Singapore}
+  \institution{Vulcan Research, AIFT}, \country{Singapore}
 }
 
 \begin{abstract}
