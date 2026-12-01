@@ -8,10 +8,11 @@ A request can pass through a chain of agents in different organisations, and eac
 
 ## What nlip-trail adds
 
-Each message carries three signed objects:
+Each message carries signed objects:
 
 - the user's original request;
 - a note from each forwarding agent, recording what it received and what it sent;
+- a proof from the agent that sends the message, authenticating the immediate sender;
 - the service's receipt, which returns with the reply.
 
 The service checks the original and the notes before it acts. The user's app checks them again, with the receipt, when the reply returns.
