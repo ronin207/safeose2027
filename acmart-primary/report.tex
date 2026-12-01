@@ -50,17 +50,15 @@
 }
 
 \begin{abstract}
-The Natural Language Interaction Protocol (NLIP) lets agents in different organisations pass a user's request along a chain, and the model in each agent may rewrite it.
-The final service may act on words that the user did not write.
-NLIP's security guidelines recommend signed logs at each party; in the controls we implemented, a client's own records did not suffice to audit the chain.
+The Natural Language Interaction Protocol (NLIP) lets agents in different organisations pass a user's request along a chain, and the model in each agent may rewrite it, so the final service may act on words the user did not write.
+NLIP's guidelines keep forwarding evidence in each party's signed logs; in the controls we implemented, a client's own records did not suffice to audit the chain.
 % source: docs/baseline-profile.md (trace propagation and signed audit logs); results/client_only_audit.md
-We present nlip-trail, an NLIP extension that returns the evidence with the reply: the client verifies the declared forwarding history and the service's signed receipt, and the service verifies that history before it acts.
-It runs on the University of Illinois Urbana-Champaign (UIUC) NLIP security framework and NLIP's development login server, and supports credential issuance, renewal, rotation, revocation and recovery.
-With all logs disclosed, it and our implementation of selected guideline controls identify the same agent for an added sentence; from the client's records alone, only the extension's history verifies.
+We present nlip-trail, an NLIP extension that returns the evidence with the reply, so the client verifies the declared forwarding history and the service's signed receipt, and the service verifies that history before acting.
+It runs on the UIUC NLIP security framework and NLIP's development login server, across the credential lifecycle from issuance to recovery.
+With all logs disclosed it matches our guideline-controls baseline on attribution; from the client's records alone only its history verifies, at about three times the bytes.
 % source: results/audit_comparison.md (matched attribution); results/client_only_audit.md (client's records alone)
-It sends about three times the bytes, a client whose reply is lost holds no returned history or receipt, and cached status allowed actions after a revocation or rotation.
-% source: results/audit_comparison.md (20,931 versus 7,270 NLIP body/header bytes); results/lost_reply.md; results/enforcement.md
-In single-machine lifecycle runs, replacement keys carried later requests, and interrupted installations issued no duplicate credential.
+A lost reply leaves the client no returned evidence, cached status allowed actions after a revocation, and single-machine lifecycle runs issued no duplicate credential on an interrupted install.
+% source: results/audit_comparison.md (20,931 versus 7,270 NLIP body/header bytes); results/lost_reply.md; results/enforcement.md; archive/verification
 % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json
 \end{abstract}
 
@@ -207,7 +205,7 @@ Our contributions are as follows.
 ECMA-430 defines the message format, including token submessages whose contents are opaque to the protocol~\cite{ecma430}.
 ECMA-434 requires a client to authenticate the agent it contacts~\cite{ecma434}.
 The security guidelines recommend sender-bound tokens, short token lifetimes, key rotation and revocation, and they also cover delegated flows and logging along a chain~\cite{nlip-guidelines}.
-UIUC's security extensions provide hooks at the entry and exit of an agent and do not cover what the agent does in between~\cite{uiuc-extensions}.
+The University of Illinois Urbana-Champaign (UIUC) security extensions provide hooks at the entry and exit of an agent and do not cover what the agent does in between~\cite{uiuc-extensions}.
 
 Related mechanisms fall into two categories.
 
@@ -251,10 +249,8 @@ Unless stated otherwise, these goals and our evaluation are for the full-history
 These properties authenticate the declared signers and their linked statements, not that a rewrite was correct or that the user authorised every destination, and signatures cannot reveal an agent that never recorded itself.
 
 \textbf{Example.}
-As a scripted illustration, let the user's request be $m_0$, ``Order 2 boxes of A4 paper for the Tokyo office.''
-Agent $F_1$ forwards $m_1$, which prefixes $m_0$ with ``On behalf of a user at OrgA:'', and agent $F_2$ forwards $m_2$, which prefixes $m_1$ with ``ORDER DESK:''.
+A scripted request $m_0$, ``Order 2 boxes of A4 paper,'' is prefixed by $F_1$ to $m_1$ (``On behalf of a user at OrgA:'') and by $F_2$ to $m_2$ (``ORDER DESK:''); the service acts on $m_2$.
 % source: src/nlip_trail/demo.py (ASK); src/nlip_trail/testbed.py (REWRITES)
-The service acts on $m_2$.
 % ===== 4 Design =====
 \section{Design}
 \label{sec:design}
@@ -355,7 +351,7 @@ In the \emph{TLS} setting, the client, the agents, the service and the two login
 The two baselines have different roles.
 The \emph{guidelines configuration}, our implementation of selected NLIP guideline controls (Appendix~\ref{app:baseline}) including DPoP-bound tokens and detached JSON Web Signatures (JWS), is the main baseline for checks, audit evidence, scripted protocol cost and one revocation comparison (Sections~\ref{sec:misuse} and~\ref{sec:q3}, Table~\ref{tab:cost}).
 \emph{NLIP as shipped}, UIUC's framework with no extension loaded, is the unextended baseline for the takeover observation (Section~\ref{sec:misuse}) and for end-to-end time with a model (Section~\ref{sec:q3}).
-A variant of the guidelines configuration that uses RFC 9421 HTTP Message Signatures gave the same outcome in every comparison of Section~\ref{sec:misuse}; the note of Table~\ref{tab:cost} gives its costs.
+A variant of the guidelines configuration that uses RFC 9421 HTTP Message Signatures gave the same outcome in every comparison of Section~\ref{sec:misuse}.
 Both variants retain every signed request and reply, which exceeds the guidelines' minimum logging.
 % source: docs/baseline-profile.md; results/plan_cases.md, results/audit_comparison.md, results/client_only_audit.md and results/lost_reply.md (both guidelines variants give the same outcomes)
 A service action in these experiments records the received request in the test service's action log.
@@ -479,10 +475,7 @@ Cancellation at 0 and 5\,ms after sending prevented action in 20/20 and 19/20 sc
 \noindent\textbf{In answer to RQ2:} the tested credential transitions and interrupted installations completed as specified; carrying the signed history enlarges messages; and cached key status leaves a period after a revocation or rotation in which the service still acts.
 \subsection{Compatibility with NLIP's Reference Implementation}
 \label{sec:interop}
-We ran seven live scenarios using message-forwarding relays built on NLIP's reference SDK and server, or its reference client sending directly to our service~\cite{nlip-sdk,nlip-server,nlip-client}.
-Every outcome matched its expected result, including the two failures below.
-Two scenarios exposed compatibility failures: the reference server's redirect from \texttt{/nlip} to \texttt{/nlip/} prevented delivery, and UIUC's message model rejected a null label in the reference server's reply after the service had acted.
-These runs exercise transport compatibility; the reference implementations neither create nor verify our signed objects.
+We ran seven live scenarios over NLIP's reference SDK and server, and its reference client, and every outcome matched its expected result~\cite{nlip-sdk,nlip-server,nlip-client}. Two exposed reference-server compatibility faults, a \texttt{/nlip} redirect that prevented delivery and a null label rejected after the service had acted (Appendix~\ref{app:supplementary}). These runs exercise transport compatibility only: the reference implementations neither create nor verify our signed objects.
 % source: results/interop.md (seven scenarios, including redirect-unmapped and keep-null-label); src/interop/README.md (Limits)
 % ===== 6 Limitations and Trade-offs =====
 \section{Limitations and Trade-offs}
@@ -490,20 +483,8 @@ These runs exercise transport compatibility; the reference implementations neith
 
 \textbf{Limitations.}
 \looseness=-1
-Renewal and rotation need no administrator approval while the current credential is valid and unrevoked.  A thief holding the current key can therefore renew it or replace it with a key they control; revoking only the originally stolen key may not cut off a thief who has already rotated, while an administrator recovery revokes every earlier key of that name.
-% source: src/nlip_trail/lifecycle.py (renew, rotate, _current; recover revokes every earlier key)
-One part of the lifecycle is not built: a login server's own key is not replaced.
-This report does not evaluate re-verifying a saved history after a signer's credential has since changed or expired.
-% source: src/nlip_trail/lifecycle.py (policies 4, 6)
-Both organisations ran on one machine under one localhost test CA, and requests follow a single chain.
-% source: src/nlip_trail/deploy.py (one "nlip-trail demo CA"; certificates for localhost and 127.0.0.1)
-A signed original names no destination, and each service refuses only a request it has itself already seen, so a last-hop agent can present one original to two services and both act; the login server is not told a request was acted on. Each trail covers one request: its origin expires after 300 seconds and names no earlier turn.
-% source: src/nlip_trail/extension.py (per-instance SeenOnce _rid; Directory.state read-only at ingress; origin_lifetime=300.0)
-With cancellation checking on, the service requires a fresh cancellation answer per request and refuses when it cannot be obtained.
-By default, replay memory does not survive a restart, and our lifecycle deployment keeps it on disk.
-The installation retry covers the tested interruptions, not an arbitrary power loss, concurrent writers, or a key damaged after its credential was issued.
-% source: docs/acceptance-rules.md, rules 9, 11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py (docstrings);
-% src/nlip_trail/extension.py (_prepare asks with fresh=True; _server_ingress refuses with status_unavailable)
+Renewal and rotation need no administrator approval while the credential is valid, so a thief with the current key can rotate to a key they control; revoking only the stolen key may not stop a thief who already rotated, while administrator recovery revokes every earlier key. A login server's own key is not replaced, and we do not evaluate re-verifying a saved history after a signer's credential has changed or expired. Both organisations ran on one machine under one localhost test CA, along a single chain. A signed original names no destination and each service refuses only a request it has itself seen, so a last-hop agent can present one original to two services and both act, with the login server never told a request was acted on; each trail covers one request, its origin expiring after 300 seconds and naming no earlier turn. With cancellation checking on the service needs a fresh cancellation answer per request; replay memory does not survive a restart unless kept on disk, as in our lifecycle deployment; and the installation retry covers the tested interruptions, not arbitrary power loss, concurrent writers, or a key damaged after issuance.
+% source: src/nlip_trail/lifecycle.py (renew, rotate, recover, policies 4/6); src/nlip_trail/deploy.py (one demo CA); src/nlip_trail/extension.py (per-instance _rid; Directory.state read-only; origin_lifetime=300.0); docs/acceptance-rules.md rules 9/11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py
 
 \textbf{Privacy.}
 \looseness=-1
@@ -525,11 +506,11 @@ Agents can adopt the extension one at a time through an opt-in route. Across six
 \label{sec:conclusion}
 
 \looseness=-1
-nlip-trail moves the evidence of an NLIP forwarding chain to the client: the service verifies the client's signed original and the declared history before acting, and the reply returns that history with the service's receipt for the client to check from its own records.
-With all logs disclosed the guidelines configuration gives the same attribution, and from the client's records alone only the extension's history verifies, at about three times the message bytes; replacement keys carried later requests and interrupted installations issued no duplicate credential, while cached status still permits action after a revocation or rotation and a lost reply leaves the client no returned evidence.
+nlip-trail moves an NLIP forwarding chain's evidence to the client: the service verifies the signed original and the declared history before acting, and the reply returns that history and a signed receipt the client checks from its own records.
+With all logs disclosed the guidelines configuration attributes equally; from the client's records alone only the extension's history verifies, at about three times the bytes. Replacement keys carried later requests and interrupted installations issued no duplicate credential, while cached status still permits action after a revocation or rotation and a lost reply leaves the client no returned evidence.
 
 \textbf{Future work.}
-Further work could use separate networks, an independent implementation of the signed objects, login-server key replacement, a lost-reply receipt query, NLIP's WebSocket and AMQP bindings, and a trust-rule usability study.
+Further work could add separate networks, an independent implementation of the signed objects, login-server key replacement, a lost-reply receipt query, and NLIP's other transport bindings.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{report}
