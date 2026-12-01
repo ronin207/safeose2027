@@ -17,11 +17,15 @@
 % Answer box at the end of each research question, as in the authors' earlier paper. Plain \fbox, no extra package.
 \newsavebox{\rqbox}
 \newenvironment{rqanswer}[1]{\par\smallskip\noindent\begin{lrbox}{\rqbox}\begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}\textbf{In answer to #1:}\begin{itemize}}{\end{itemize}\end{minipage}\end{lrbox}\fbox{\usebox{\rqbox}}\par\smallskip}
-% Draft comments: \Comment{<text>}{<note>} marks the text like a highlighter pen and appends the note in red brackets.
+% Draft notes: \Comment{<text>}{<note>} and \Suggest{<text>}{<note>} mark the text like a highlighter pen and append the note in red brackets.
 % \hl needs plain text: wrap inline math in \text{...} or \mbox{...}, because soul chokes on raw math.
 \sethlcolor{yellow!50} % highlight strength; yellow!50 is softer than soul's plain yellow
-\newcommand{\Comment}[2]{\hl{#1} \textcolor{red}{[comment: #2]}}
-% \renewcommand{\Comment}[2]{#1} % final version: text kept as-is, highlight and note dropped
+\newcommand{\draftnote}[3]{\hl{#1} \textcolor{red}{[#2: #3]}}
+\newcommand{\Comment}[2]{\draftnote{#1}{comment}{#2}}
+\newcommand{\Suggest}[2]{\draftnote{#1}{suggest}{#2}}
+% Final version: text kept as-is, highlight and note dropped. Uncomment both lines:
+% \renewcommand{\Comment}[2]{#1}
+% \renewcommand{\Suggest}[2]{#1}
 
 % Columns are not stretched to equal height: the class default (\flushbottom) opened gaps above section headings.
 \raggedbottom
@@ -57,14 +61,14 @@
 }
 
 \begin{abstract}
-The Natural Language Interaction Protocol (NLIP) lets agents in different organisations pass a user's request along a chain, and the model in each agent may rewrite it, so the service may act on words the user did not write.
+  The Natural Language Interaction Protocol (NLIP) lets \Suggest{agents}{multi-agents} in different organisations pass a user's request along a chain, and the model in each agent may rewrite it, so the service may act on words the user did not write.
 NLIP's guidelines keep the evidence of who rewrote it in each party's signed logs, which a client cannot compel.
 % source: docs/baseline-profile.md (trace propagation and signed audit logs); results/client_only_audit.md
-We present nlip-trail, an NLIP extension that returns that evidence with the reply: the client verifies the declared history and the service's signed receipt from its own records, and the service verifies it before acting.
-We build it on the UIUC NLIP security framework and NLIP's login server, over the credential lifecycle from issuance to recovery.
-Only nlip-trail refuses a forged or incomplete history before the service acts, and only it verifies the chain from the client's records alone; the guideline-controls baseline does neither. With all logs disclosed, the two attribute equally.
+We present nlip-trail, an NLIP extension that returns that evidence with the reply: \Comment{the client verifies the declared history and the service's signed receipt from its own records, and the service verifies it before acting.}{Good to add what technology (e.g., a signature with a public key) is used to achieve this.}
+We build it on the \Comment{UIUC}{not defined} NLIP security framework and NLIP's login server, over the credential lifecycle from issuance to recovery.
+\Suggest{Only nlip-trail refuses}{nlip-trail can refuse} a forged or incomplete history before the service acts, and \Suggest{only it verifies}{Ditto} the chain from the client's records alone; \Suggest{the guideline-controls baseline does neither. With all logs disclosed, the two attribute equally.}{I'd cut this (not important). Also these look very AI-generated.}
 % source: results/audit_comparison.md (matched attribution); results/client_only_audit.md (client's records alone)
-nlip-trail sends about three times the message bytes, a lost reply leaves the client no returned evidence, and a revoked key stays usable until its cached status expires. In single-machine lifecycle runs, an interrupted installation issued no duplicate credential.
+\Comment{nlip-trail sends about three times the message bytes, a lost reply leaves the client no returned evidence, and a revoked key stays usable until its cached status expires. In single-machine lifecycle runs, an interrupted installation issued no duplicate credential.}{Need a context. This should start with a sentence: e.g., We evaluated nlip-trail in ... Also, I wouldn't start with a negative side but a key positive result: e.g., We evaluated nlip-trail in ... and verified that it could ... with a negligible delay/memory and computing footprint.}
 % source: results/audit_comparison.md (20,931 versus 7,270 NLIP body/header bytes); results/lost_reply.md; results/enforcement.md; archive/verification
 % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json
 \end{abstract}
