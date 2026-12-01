@@ -221,7 +221,8 @@ AEX attests multi-hop request and output transforms at an LLM API boundary, thro
 Notarized Agents (Sello) has the receiving service sign a receipt, encrypt it to the agent's owner, and publish it to a transparency log, so the owner can retrieve it after the interaction even when the agent is unavailable, for post-hoc audit~\cite{sello}.
 % source: arXiv:2603.14283 (AEX, abstract and Section 1: signed request-transform receipts for trusted intermediaries at the API boundary); arXiv:2606.04193 (Sello/Notarized Agents, abstract: receiver-signed HPKE receipt to a witness-cosigned Merkle log, owner-side discovery)
 
-We apply both categories inside NLIP's message format, with credentials from NLIP's login server, and Section~\ref{sec:evaluation} runs the extension against our selected guidelines configuration.
+We use a proof of key possession carried inside the NLIP message to authenticate each sender, and a hash-linked chain of signed notes to bind each rewrite to the agent that made it.
+% source: src/nlip_trail/core.py (module docstring; make_proof, make_note)
 % ===== 3 System Model =====
 \section{System Model}
 \label{sec:problem}
@@ -353,8 +354,7 @@ The \emph{guidelines configuration}, our implementation of selected NLIP guideli
 A variant of the guidelines configuration that uses RFC 9421 HTTP Message Signatures gave the same outcome in every comparison of Section~\ref{sec:misuse}.
 Both variants retain every signed request and reply, which exceeds the guidelines' minimum logging.
 % source: docs/baseline-profile.md; results/plan_cases.md, results/audit_comparison.md, results/client_only_audit.md and results/lost_reply.md (both guidelines variants give the same outcomes)
-A service action in these experiments records the received request in the test service's action log.
-It does not place an external order.
+A service action in these experiments only records the received request in the test service's action log.
 % source: src/nlip_trail/agents.py (ActingService.handle appends to actions); src/nlip_trail/deploy.py (actions.jsonl)
 The lifecycle, revocation-delay and cancellation results use the TLS setting with scripted rewrites, except the fault checks and the revocation comparison with the guidelines configuration, which run in process; we obtained the lifecycle results on the host and on a fresh virtual machine.
 In the lifecycle runs, we enrol parties using one-time codes. In the other experiments that use credentials, we provision their keys and credentials centrally through the test harness.
@@ -386,14 +386,14 @@ In the 10 instances with an addition, the extension and the guidelines configura
 This matched comparison shows no additional attribution from the notes.
 The extension delivers $o$, the notes and $\rho$ to the client with the reply, and the guidelines configuration keeps its evidence in each party's logs.
 Given only the client's records, the issuers' keys and the client's rules, the extension's offline verifier (Appendix~\ref{app:offline}) accepts the history and names both agents and the service, while the guidelines configuration's audit ends incomplete.
-Had the guidelines configuration returned each party's signed journal entry, the client could attribute too; the extension's gain is then the pre-action check and one receipt-bound object, not each party's logs.
+Had the guidelines configuration returned each party's signed journal entry, the client could attribute too.
 % source: results/client_only_audit.md (in process, scripted, one request per design, both guidelines variants); src/evaluation/run_client_only_audit.py
 The client holds this evidence only when the reply arrives and is accepted. In a second such check, we dropped the reply on its last hop after the service had acted: a resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in the guidelines configuration.
 % source: results/lost_reply.md (in process, scripted, one run per design, both guidelines variants); src/evaluation/run_lost_reply.py
 When more than one agent changes the content, the signed hashes cannot by themselves show which agent introduced an addition; locating it needs the intermediate requests. With a model rewriting each agent's request, both forwarding agents reworded the text in all 24 runs, so the client's records then show that both changed it, not which one added a sentence.
 % source: results/models_repeated.json (changed_by = [assistant@orga, gobetween@orgb] in 24 of 24)
 
-\noindent\textbf{In answer to RQ1:} the extension verifies the declared history before the service acts and returns signed evidence with the reply, so the client's own records suffice to verify that history. A client whose reply is lost holds no returned history or receipt, and with all logs disclosed the matched audit finds no additional attribution. It cannot show that every actual participant was recorded.
+\noindent\textbf{In answer to RQ1:} the extension verifies the declared history before the service acts and returns signed evidence with the reply, so the client's own records suffice to verify that history. A client whose reply is lost holds no returned history or receipt, and with all logs disclosed the matched audit finds no additional attribution. Compared with the guidelines configuration, the extension therefore changes when the history is checked and who holds the evidence, and it leaves attribution unchanged. It cannot show that every actual participant was recorded.
 
 \subsection{RQ2: Operating Behaviour and Cost}
 \label{sec:q3}
