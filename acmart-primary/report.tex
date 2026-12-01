@@ -18,14 +18,18 @@
 \newsavebox{\rqbox}
 \newenvironment{rqanswer}[1]{\par\smallskip\noindent\begin{lrbox}{\rqbox}\begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}\textbf{In answer to #1:}\begin{itemize}}{\end{itemize}\end{minipage}\end{lrbox}\fbox{\usebox{\rqbox}}\par\smallskip}
 % Draft notes: \Comment{<text>}{<note>} and \Suggest{<text>}{<note>} mark the text like a highlighter pen and append the note in red brackets.
+% With one argument, \Comment{<note>} / \Suggest{<note>} prints only the red note, nothing highlighted.
 % \hl needs plain text: wrap inline math, \ref and \cite in \text{...} or \mbox{...}, because soul chokes on commands that typeset themselves.
 \sethlcolor{yellow!50} % highlight strength; yellow!50 is softer than soul's plain yellow
+\makeatletter
 \newcommand{\draftnote}[3]{\hl{#1} \textcolor{red}{[#2: #3]}}
-\newcommand{\Comment}[2]{\draftnote{#1}{comment}{#2}}
-\newcommand{\Suggest}[2]{\draftnote{#1}{suggest}{#2}}
+\newcommand{\plaindraft}[2]{#1}
+\newcommand{\Comment}[1]{\@ifnextchar\bgroup{\draftnote{#1}{comment}}{\textcolor{red}{[comment: #1]}}}
+\newcommand{\Suggest}[1]{\@ifnextchar\bgroup{\draftnote{#1}{suggest}}{\textcolor{red}{[suggest: #1]}}}
+\makeatother
 % Final version: text kept as-is, highlight and note dropped. Uncomment both lines:
-% \renewcommand{\Comment}[2]{#1}
-% \renewcommand{\Suggest}[2]{#1}
+% \renewcommand{\Comment}[1]{\@ifnextchar\bgroup{\plaindraft{#1}}{#1}}
+% \renewcommand{\Suggest}[1]{\@ifnextchar\bgroup{\plaindraft{#1}}{#1}}
 
 % Columns are not stretched to equal height: the class default (\flushbottom) opened gaps above section headings.
 \raggedbottom
@@ -210,7 +214,7 @@ Our contributions are as follows.
 % ===== 2 Related Work =====
 \section{Related Work}
 \label{sec:related}
-\Suggest{Title: }{Preliminaries and Related Work}
+\Suggest{Section title: }{Preliminaries and Related Work}
 \textbf{NLIP.}
 ECMA-430 defines the message format, including token submessages whose contents are opaque to the protocol~\cite{ecma430}.
 ECMA-434 requires a client to authenticate the agent it contacts~\cite{ecma434}.
@@ -238,7 +242,7 @@ Notarized Agents (Sello) has the receiving service sign a receipt, encrypt it to
 \section{System Model}
 \label{sec:problem}
 
-Figure~\ref{fig:model} shows the parties and one request passing between them; each envelope is an NLIP message carrying the signed objects of Section~\ref{sec:objects}.
+Figure~\ref{fig:model} shows the parties and one request passing between them; each envelope is an NLIP message \Comment{carrying the signed objects of Section~\mbox{\ref{sec:objects}}}{I wouldn't describe something that we haven't introduced. I don't use a forward cross-reference. I would solve this by putting this section as a subsection in the next section.}.
 A user's client $C$ sends a request to a forwarding agent in its own organisation.
 That agent sends its own request to a forwarding agent in a second organisation.
 The second agent sends its request to the service $S$ that acts.
@@ -255,23 +259,24 @@ The evaluation assumes honest login servers and correctly executing client and s
 
 \textbf{Goal.}
 We require four properties across the request and reply: (G1) the service authenticates the client before acting, and the client authenticates the service from its returned receipt; (G2) the request is fresh at acceptance, and its session belongs to the authenticated caller; (G3) the service verifies every note in the declared history before acting, with no broken link, and the client verifies that history from the reply; and (G4) every signing key is vouched for by a trusted login server, and the status answer used at acceptance reports it as good and satisfies the configured cache-age limit.
-Unless stated otherwise, these goals and our evaluation are for the full-history configuration. Partial adoption gives only the applicable hop-local guarantees, and the privacy profile changes original-content disclosure (Section~\ref{sec:limits}).
+Unless stated otherwise, these goals and our evaluation are for the full-history configuration. \Comment{Partial adoption gives only the applicable hop-local guarantees, and the privacy profile changes original-content disclosure (Section~\mbox{\ref{sec:limits}}).}{Hmm, could cut?}
 % source: src/nlip_trail/extension.py (_server_ingress, _client_ingress); src/nlip_trail/login.py (Directory.state); src/nlip_trail/core.py (verify_trail, verify_reply)
 These properties authenticate the declared signers and their linked statements, not that a rewrite was correct or that the user authorised every destination, and signatures cannot reveal an agent that never recorded itself.
 
 \textbf{Example.}
-A scripted request $m_0$, ``Order 2 boxes of A4 paper,'' is prefixed by $F_1$ to $m_1$ (``On behalf of a user at OrgA:'') and by $F_2$ to $m_2$ (``ORDER DESK:''); the service acts on $m_2$.
+\Comment{A scripted request $m_0$, ``Order 2 boxes of A4 paper,'' is prefixed by $F_1$ to $m_1$ (``On behalf of a user at OrgA:'') and by $F_2$ to $m_2$ (``ORDER DESK:''); the service acts on $m_2$.}{Giving an example is nice, but it's too short for an example.}
 % source: src/nlip_trail/demo.py (ASK); src/nlip_trail/testbed.py (REWRITES)
 % ===== 4 Design =====
 \section{Design}
 \label{sec:design}
-
-The design gives each party a credential that another organisation can check (Section~\ref{sec:creds}), attaches signed objects to each message that carry the request's history (Section~\ref{sec:objects}), and keeps both usable while credentials change (Section~\ref{sec:lifecycle}).
+\Suggest{}{Section title could be ``nlip-trace'' or ``Proposed Method.'' Also, in this lead-in para, I'll show the key idea of he proposal.}
+\Suggest{The design gives}{I'd start with we as a subject, e.g., We describe ...} each party a credential that another organisation can check (Section~\ref{sec:creds}), attaches signed objects to each message that carry the request's history (Section~\ref{sec:objects}), and keeps both usable while credentials change (Section~\ref{sec:lifecycle}).
 
 \subsection{Credentials and Trust}
 \label{sec:creds}
-An identity is a name within an organisation, such as \texttt{agent@orga}.
-A name becomes bound to a key in three steps.
+\Suggest{Sections 4.1 and 4.2 look a bit lengthy, and I don't see the reason to split them (unless you care about the dense merged section). Can we merge these two but keep them concise? System model/assumption -> Procedures would be nice.}
+\Suggest{An identity is}{In this paper, we call an identity} a name within an organisation, such as \texttt{agent@orga}.
+\Comment{A name becomes bound to a key in three steps.}{I think, as I suggested, we should move the system model here and merge.}
 First, an administrator of the organisation authorises enrolment by issuing a one-time code for that name.
 Second, the party $X$ creates its own key pair and proves to its organisation's login server $L$ that it holds the private key.
 Third, $L$ issues a credential with an expiry time, $c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}})$, where $\mathsf{Sig}_L$ denotes the listed fields signed with the login server's key.
@@ -316,6 +321,7 @@ In the example of Section~\ref{sec:problem}, $\nu_1$ binds $m_0$ to $m_1$ under 
 
 \subsection{Credential Lifecycle}
 \label{sec:lifecycle}
+\Comment{}{This subsection could be moved to Appendix if space is tight.}
 Renewal keeps the key and extends the credential.
 Rotation replaces the key, and the login server reports the old key as revoked from that moment.
 After a credential expires, the party enrols again with a new code.
@@ -336,11 +342,11 @@ If so, it installs that pair and requests no further credential.
 
 \subsection{Implementation on NLIP}
 \label{sec:impl}
-We implement the design as one UIUC security extension, registered at UIUC's four hook positions, the entry and exit on the server side and on the client side.\footnote{Code and evaluation artifacts: \url{https://github.com/ronin207/safeose2027.git}. \texttt{docs/reproduction.md} maps each reported result to its command and output file.}
+We implement the design as one UIUC security extension, registered at UIUC's four hook positions, the entry and exit on the server side and on the client side.\footnote{Code and evaluation artifacts: \url{https://github.com/ronin207/safeose2027.git}. \Comment{\texttt{docs/reproduction.md} maps each reported result to its command and output file.}{should cut. Also, we'll use `VulcanLab' repo.}}
 UIUC's client-side exit hook sees only the outgoing session, so our forwarding code inside the agent links the request that an agent received to the request that it sends.
 The sample chat agent that we adapted does not forward a request to another NLIP agent, so we wrote the forwarding agent on top of its model client~\cite{nlip-soln}.
 % source: docs/evidence-ledger.md (nlip_soln, selected files)
-The login server is NLIP's development login server at commit 7b9fa9c with two added applications, one for key status and one for the lifecycle~\cite{nlip-iam}.
+The login server is NLIP's development login server \Comment{at commit 7b9fa9c}{Don't put the commit ID; it makes no sense and looks AI-generated.} with two added applications, one for key status and one for the lifecycle~\cite{nlip-iam}.
 % source: src/nlip_trail/iam_settings.py (nlip-iam, commit 7b9fa9c, with the agent-key and lifecycle applications); results/third_plan.md (header)
 The signed objects travel inside the NLIP message; discovery, status and lifecycle operations use separate HTTPS endpoints.
 The design fixes no algorithm: our implementation signs with Ed25519, hashes with SHA-256 over canonical JSON~\cite{rfc8785}, and reaches login servers over TLS, with the default time limits of Appendix~\ref{app:objects}.
@@ -354,7 +360,7 @@ This agreement covers the static format of the signed objects and messages, and 
 \section{Evaluation}
 \label{sec:evaluation}
 % The variation run is not reported here.
-
+\Suggest{Add a subsection ``Setting'' and explain every detail about the experiments (e.g., used models, the number of parties in the chain, the apps, ...)}
 The evaluation answers RQ1 and RQ2 in turn, in two settings, and then reports runs with NLIP's reference implementation.
 In the \emph{in-process} setting, all parties run in one process with scripted rewrites.
 In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine, with either scripted rewrites or the local model \texttt{qwen3.5:9b} at temperature 0.
@@ -375,7 +381,8 @@ In the lifecycle runs, we enrol parties using one-time codes. In the other exper
 \label{sec:misuse}
 
 \textbf{Checks at the service.}
-Ten misuse cases, run in process against both configurations, show where the extension's checks add to the guideline controls and where they do not. The outcomes follow from how each design is built.
+\Comment{This subsection can be much shorter. Think twice which part is necessary, and which is not.}
+\Comment{Ten misuse cases}{did we explain these before? We should explain them in the Setting section.}, run in process against both configurations, show where the extension's checks add to the guideline controls and where they do not. The outcomes follow from how each design is built.
 % source: results/plan_cases.md (case table, columns "Guidelines: DPoP + detached JWS", "Guidelines: DPoP + RFC 9421" and "Ours"; both guidelines variants give the same column), run of 2026-11-21
 On sender authentication and replay, the extension adds nothing in the tested cases; on revocation, the two differ by status policy (G1, G2, G4). Both configurations refused, before the service acted, a party posing as the client, a stolen login token, an agent posing as the preceding agent, a repeated first message, a copy sent to a different agent and a revoked agent; the extension refused the revoked agent only after the receiver's remembered status for that agent had lapsed (Section~\ref{sec:q3}).
 % source: results/plan_cases.md (cases 1, 2, 3, 6, 7 and 9, and the note on case 9 above the table)
@@ -485,7 +492,7 @@ Cancellation at 0 and 5\,ms after sending prevented action in 20/20 and 19/20 sc
 \noindent\textbf{In answer to RQ2:} the tested credential transitions and interrupted installations completed as specified; carrying the signed history enlarges messages; and cached key status leaves a period after a revocation or rotation in which the service still acts.
 \subsection{Compatibility with NLIP's Reference Implementation}
 \label{sec:interop}
-We ran seven live scenarios over NLIP's reference SDK and server, and its reference client, and every outcome matched its expected result~\cite{nlip-sdk,nlip-server,nlip-client}. Two exposed reference-server compatibility faults, a \texttt{/nlip} redirect that prevented delivery and a null label rejected after the service had acted (Appendix~\ref{app:supplementary}). These runs test transport compatibility only: the reference implementations neither create nor verify our signed objects.
+\Comment{We ran seven live scenarios}{Again, we didn't explain them? We should do so, and put this entire section in Appendix if space matters.} over NLIP's reference SDK and server, and its reference client, and every outcome matched its expected result~\cite{nlip-sdk,nlip-server,nlip-client}. Two exposed reference-server compatibility faults, a \texttt{/nlip} redirect that prevented delivery and a null label rejected after the service had acted (Appendix~\ref{app:supplementary}). These runs test transport compatibility only: the reference implementations neither create nor verify our signed objects.
 % source: results/interop.md (seven scenarios, including redirect-unmapped and keep-null-label); src/interop/README.md (Limits)
 % ===== 6 Limitations and Trade-offs =====
 \section{Limitations and Trade-offs}
@@ -493,7 +500,7 @@ We ran seven live scenarios over NLIP's reference SDK and server, and its refere
 
 \textbf{Limitations.}
 \looseness=-1
-Renewal and rotation need no administrator approval while the credential is valid, so a thief with the current key can rotate to a key they control; revoking only the stolen key may not stop a thief who already rotated, while administrator recovery revokes every earlier key. A login server's own key is not replaced, and we do not evaluate re-verifying a saved history after a signer's credential has changed or expired. Both organisations ran on one machine under one localhost test CA, along a single chain. A signed original names no destination and each service refuses only a request it has itself seen, so a last-hop agent can present one original to two services and both act, with the login server never told a request was acted on; each trail covers one request, its origin expiring after 300 seconds and naming no earlier turn. With cancellation checking on the service needs a fresh cancellation answer per request; replay memory does not survive a restart unless kept on disk, as in our lifecycle deployment; and the installation retry covers the tested interruptions, not arbitrary power loss, concurrent writers, or a key damaged after issuance.
+\Comment{Renewal and rotation need no administrator approval}{This assumption is unrealistic. We should say that admin approval will be required but we didn't include this in this hackathon as it's not the main part. Then we don't have to treat this as a limitation, or at least we don't have to take much space on this.} while the credential is valid, so a thief with the current key can rotate to a key they control; revoking only the stolen key may not stop a thief who already rotated, while administrator recovery revokes every earlier key. A login server's own key is not replaced, and we do not evaluate re-verifying a saved history after a signer's credential has changed or expired. Both organisations ran on one machine under one localhost test CA, along a single chain. A signed original names no destination and each service refuses only a request it has itself seen, so a last-hop agent can present one original to two services and both act, with the login server never told a request was acted on; each trail covers one request, its origin expiring after 300 seconds and naming no earlier turn. With cancellation checking on the service needs a fresh cancellation answer per request; replay memory does not survive a restart unless kept on disk, as in our lifecycle deployment; and the installation retry covers the tested interruptions, not arbitrary power loss, concurrent writers, or a key damaged after issuance.
 % source: src/nlip_trail/lifecycle.py (renew, rotate, recover, policies 4/6); src/nlip_trail/deploy.py (one demo CA); src/nlip_trail/extension.py (per-instance _rid; Directory.state read-only; origin_lifetime=300.0); docs/acceptance-rules.md rules 9/11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py
 
 \textbf{Privacy.}
