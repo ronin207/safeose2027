@@ -51,7 +51,7 @@
 
 \begin{abstract}
 The Natural Language Interaction Protocol (NLIP) lets agents in different organisations pass a user's request along a chain, and the model in each agent may rewrite it, so the service may act on words the user did not write.
-NLIP's guidelines keep the forwarding evidence in each party's signed logs, so in the controls we implemented, a client's own records did not suffice to audit the chain.
+NLIP's guidelines keep the evidence of who rewrote it in each party's signed logs, which a client cannot compel.
 % source: docs/baseline-profile.md (trace propagation and signed audit logs); results/client_only_audit.md
 We present nlip-trail, an NLIP extension that returns that evidence with the reply: the client verifies the declared history and the service's signed receipt from its own records, and the service verifies it before acting.
 We build it on the UIUC NLIP security framework and NLIP's login server, over the credential lifecycle from issuance to recovery.
@@ -505,10 +505,10 @@ Agents can adopt the extension one at a time through an opt-in route. Across six
 \label{sec:conclusion}
 
 \looseness=-1
-nlip-trail returns an NLIP forwarding chain's evidence to the client with the reply: before acting, the service verifies the signed original and the declared history, and the client then checks that history and the service's signed receipt against its own records. This refuses a forged or incomplete history before the service acts and lets the client verify the chain from its own records alone, at about three times the bytes; with all logs disclosed, the two attribute equally. The history covers only the agents that sign, and does not show whether a signed rewrite is faithful to the user.
+nlip-trail returns an NLIP forwarding chain's evidence to the client with the reply: the service verifies the signed original and declared history before acting, and the client then checks that history and the signed receipt against its own records. This refuses a forged or incomplete history before the service acts and lets the client verify the chain from its own records alone; with all logs disclosed, the two attribute equally. The history covers only the agents that sign, not whether a signed rewrite is faithful to the user.
 
 \textbf{Future work.}
-Possible extensions include separate networks, an independent implementation of the signed objects, login-server key replacement, a lost-reply receipt query, and other transport bindings.
+Possible extensions include separate networks, an independent implementation, login-server key replacement, a lost-reply receipt query, and other transport bindings.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{report}
