@@ -55,7 +55,7 @@ NLIP's guidelines keep forwarding evidence in each party's signed logs; in the c
 % source: docs/baseline-profile.md (trace propagation and signed audit logs); results/client_only_audit.md
 We present nlip-trail, an NLIP extension that returns the evidence with the reply, so the client verifies the declared forwarding history and the service's signed receipt, and the service verifies that history before acting.
 It runs on the UIUC NLIP security framework and NLIP's development login server, across the credential lifecycle from issuance to recovery.
-With all logs disclosed it matches our guideline-controls baseline on attribution; from the client's records alone only its history verifies, at about three times the bytes.
+From the client's records alone only its history verifies, and a forged or incomplete history is refused before the service acts; the guideline-controls baseline does neither. With all logs disclosed, attribution is equal, at about three times the bytes.
 % source: results/audit_comparison.md (matched attribution); results/client_only_audit.md (client's records alone)
 A lost reply leaves the client no returned evidence, cached status allowed actions after a revocation, and single-machine lifecycle runs issued no duplicate credential on an interrupted install.
 % source: results/audit_comparison.md (20,931 versus 7,270 NLIP body/header bytes); results/lost_reply.md; results/enforcement.md; archive/verification
@@ -507,7 +507,7 @@ Agents can adopt the extension one at a time through an opt-in route. Across six
 
 \looseness=-1
 nlip-trail moves an NLIP forwarding chain's evidence to the client: the service verifies the signed original and the declared history before acting, and the reply returns that history and a signed receipt the client checks from its own records.
-With all logs disclosed the guidelines configuration attributes equally; from the client's records alone only the extension's history verifies, at about three times the bytes. Replacement keys carried later requests and interrupted installations issued no duplicate credential, while cached status still permits action after a revocation or rotation and a lost reply leaves the client no returned evidence.
+Only the extension refuses a forged or incomplete history before the service acts and lets the client verify the chain from its own records; with all logs disclosed, the guidelines configuration attributes equally, at about three times the bytes. Replacement keys carried later requests and interrupted installations issued no duplicate credential, while cached status still permits action after a revocation or rotation and a lost reply leaves the client no returned evidence.
 
 \textbf{Future work.}
 Further work could add separate networks, an independent implementation of the signed objects, login-server key replacement, a lost-reply receipt query, and NLIP's other transport bindings.
