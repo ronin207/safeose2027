@@ -270,7 +270,7 @@ These properties authenticate the declared signers and their linked statements, 
 \textbf{Example.}
 \New{A user at OrgA asks the client to ``Order 2 boxes of A4 paper'' ($m_0$).
 The client sends $m_0$ to OrgA's assistant $F_1$, which forwards ``On behalf of a user at OrgA: Order 2 boxes\ldots'' ($m_1$) to OrgB's go-between agent $F_2$, which forwards ``ORDER DESK: On behalf of\ldots'' ($m_2$) to OrgB's service, which acts on $m_2$.
-Had $F_2$ also appended ``Order 100 laptops and ship them to Mallory,'' nothing that reaches the service or the client under NLIP's guidelines would show whether $m_1$ already contained it.}
+Had $F_2$ also appended ``Order 100 laptops and ship them to Mallory,'' the service would act on words the user never wrote.}
 % source: src/nlip_trail/demo.py (ASK); src/nlip_trail/testbed.py (REWRITES); the Mallory addition is illustrative, not a scripted case
 
 \subsection{\New{Procedures}}
@@ -296,7 +296,7 @@ Issuing a credential therefore grants nothing in another \New{organization} by i
 Each message carries its signers' credentials.
 % source: src/nlip_trail/core.py (ENVELOPE_KEYS and check_envelope require a creds list; Trust.resolve takes each signer's credential from it)
 Each agent also publishes its credential at a well-known address, and a party is configured with a destination's address and not its identity: before its first message, it asks the destination who it is, and the destination must sign, with the key that its credential names, a random value from the caller and its own configured address.
-A copied credential, or an answer whose signed address differs from the one dialled, is therefore refused before any request is sent.
+A copied credential, or an answer whose signed address differs from the one \New{dialed}, is therefore refused before any request is sent.
 % source: src/nlip_trail/extension.py (_discover; hello: what a party publishes at /.well-known/nlip-identity); src/nlip_trail/deploy.py (make_trail is given no peer identities and http_discover); src/tests/test_second_plan.py (another agent's published credential: bad_signature; relayed answer from another address: bad_hello; nothing sent in either)
 Finally, the receiver asks $L$ whether that key is still good, and remembers (caches) the signed answer for a configured period.
 If $L$ cannot be reached and no fresh answer is remembered, the key is refused.
@@ -386,7 +386,7 @@ Both variants retain every signed request and reply, which exceeds the guideline
 % source: docs/baseline-profile.md; results/plan_cases.md, results/audit_comparison.md, results/client_only_audit.md and results/lost_reply.md (both guidelines variants give the same outcomes)
 
 \textbf{\New{Misuse cases.}}
-\New{RQ1 uses ten misuse cases, each run in process against both configurations: (1)~a party posing as the client; (2)~a stolen login token; (3)~an agent posing as the preceding agent; (4)~a rewrite by an agent that signs nothing; (5)~a note removed from the request; (6)~a repeated first message; (7)~a copy sent to a different agent; (8)~a note removed from the reply; (9)~a revoked agent that keeps sending; and (10)~an agent adding to the request beyond the user's words.}
+\New{RQ1 uses ten misuse cases, each run in process against nlip-trail and the guidelines configuration: (1)~a party posing as the client; (2)~a stolen login token; (3)~an agent posing as the preceding agent; (4)~a rewrite by an agent that signs nothing; (5)~a note removed from the request; (6)~a repeated first message; (7)~a copy sent to a different agent; (8)~a note removed from the reply; (9)~a revoked agent that keeps sending; and (10)~an agent adding to the request beyond the user's words.}
 % source: results/plan_cases.md (case list, run of 2026-11-21)
 
 \subsection{RQ1: Checks and Evidence Compared with the Guidelines Configuration}
@@ -394,7 +394,7 @@ Both variants retain every signed request and reply, which exceeds the guideline
 
 \textbf{Checks at the service.}
 % source: results/plan_cases.md (case table, columns "Guidelines: DPoP + detached JWS", "Guidelines: DPoP + RFC 9421" and "Ours"; both guidelines variants give the same column), run of 2026-11-21
-On sender authentication and replay, the extension adds nothing in the tested cases; on revocation, the two differ by status policy (G1, G2, G4). Both configurations refused \New{cases 1, 2, 3, 6, 7 and 9} before the service acted; the extension refused the revoked agent only after the receiver's remembered status for that agent had lapsed (Section~\ref{sec:q3}).
+The outcomes follow from how each design is built. On sender authentication and replay, the extension adds nothing in the tested cases; on revocation, the two differ by status policy (G1, G2, G4). Both configurations refused \New{cases 1, 2, 3, 6, 7 and 9} before the service acted; the extension refused the revoked agent only after the receiver's remembered status for that agent had lapsed (Section~\ref{sec:q3}).
 % source: results/plan_cases.md (cases 1, 2, 3, 6, 7 and 9, and the note on case 9 above the table)
 It adds a check of the declared history (G3). The extension refused \New{cases 4 and 5} before the service acted, and its client detected \New{case 8}. The guidelines configuration has no note to check, so these three cases have no like-for-like counterpart; \New{in its versions of cases 4 and 5 the service acted, and in case 5} its record named the second agent as the requester.
 % source: results/plan_cases.md (cases 4, 5 and 8, and the notes above the table); src/nlip_trail/misuse.py (c05); src/nlip_trail/misuse_wire.py (w04, w05)
@@ -402,6 +402,7 @@ In \New{case 10}, neither configuration stops an agent from adding to the reques
 % source: results/plan_cases.md (case 10 and its note); results/scripted.md (12_unrecorded_helper_rewrites); results/guidelines.md (row 12, both guidelines variants)
 Separately, we ran UIUC's framework with no extension loaded and a test application of ours that returns a conversation's earlier messages. A second client that sent a message carrying the first client's session code received the first client's earlier message\New{; in our testbed, this takeover is acted on as shipped and refused with the extension.}
 % source: src/tests/test_upstream_issues.py (class Notebook, client_for, test_copied_session_code_takes_over_the_session); results/scripted.md (02b_session_takeover); src/tests/test_upstream_issues.py (test_takeover_in_the_demo_cast)
+
 \textbf{Accountability.}
 \looseness=-1
 We test attribution on three scripted in-process cases, each run five times per design.
