@@ -23,8 +23,8 @@
 \definecolor{revgreen}{rgb}{0.0,0.45,0.15}
 \newcommand{\New}[1]{\textcolor{revgreen}{#1}}
 \newenvironment{newtext}{\color{revgreen}}{}
-% \renewcommand{\New}[1]{#1}
-% \renewenvironment{newtext}{}{}
+\renewcommand{\New}[1]{#1}
+\renewenvironment{newtext}{}{}
 
 % Columns are not stretched to equal height: the class default (\flushbottom) opened gaps above section headings.
 \raggedbottom
@@ -60,15 +60,14 @@
 }
 
 \begin{abstract}
-  The Natural Language Interaction Protocol (NLIP) lets \New{multiple agents} in different \New{organizations} pass a user's request along a chain, and the model in each agent may rewrite it, so the service may act on words the user did not write.
-NLIP's guidelines keep the evidence of who rewrote it in each party's signed logs, which a client cannot compel.
+  The Natural Language Interaction Protocol (NLIP) lets \New{multiple agents} in different \New{organizations} pass a user's request along a chain in which each agent's model may rewrite it, so the service may act on words the user did not write.
+\New{The controls that NLIP's security guidelines recommend authenticate each sender's message and the agents acting for the user, but do not by themselves carry the client's signed original or a linked forwarding history with the request.}
 % source: docs/baseline-profile.md (trace propagation and signed audit logs); results/client_only_audit.md
-We present nlip-trail, an NLIP extension that returns that evidence with the reply.
-\New{The client signs its original request, each forwarding agent adds a signed note linking the hash of the request it received to the hash of the one it sent, and the service signs a receipt for what it acted on; each key is certified by its organization's NLIP login server.}
-We build it on the \New{University of Illinois Urbana-Champaign (UIUC)} NLIP security framework and NLIP's login server, over the credential lifecycle from issuance to recovery.
-\New{We evaluated nlip-trail with two forwarding agents across two organizations, with scripted and model-written rewrites, against a configuration built from NLIP's security guidelines.
-It refused a forged or incomplete history before the service acted, the client verified the chain from its own records alone, and all 87 steps of a credential lifecycle run gave the expected outcome, with a request time within about 2\,ms of that configuration.
-It sends about three times the message bytes, a lost reply leaves the client no returned evidence, and a revoked key stays usable until its cached status expires.}
+\New{In this paper, we propose nlip-trail, an NLIP extension whose key idea is that each request carries its declared history: the client signs its original request, each forwarding agent signs a note with the hashes of the request it received and the one it sent, and the service verifies this history before acting and returns it with its signed receipt; each organization's NLIP login server certifies its parties' keys.
+We build it on the University of Illinois Urbana-Champaign (UIUC) NLIP security framework and cover the credential lifecycle from issuance to recovery.
+We evaluated nlip-trail with two forwarding agents across two organizations against a configuration of the guidelines' controls: it refused an unsigned rewrite and a request with a removed note before the service acted, the client verified the returned history from its own records, the issuers' keys and its rules, and all 87 steps of a credential lifecycle run gave the expected outcome.
+With scripted rewrites, its median request time was within about 2\,ms of that configuration at about three times the message bytes.
+A lost reply leaves the client no returned evidence, and a revoked key can stay usable until its cached status expires.}
 % source: results/audit_comparison.md (matched attribution); results/client_only_audit.md (client's records alone)
 % source: results/audit_comparison.md (20,931 versus 7,270 NLIP body/header bytes); results/lost_reply.md; results/enforcement.md; archive/verification
 % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json; results/guidelines.md (TLS request time)
@@ -80,29 +79,29 @@ It sends about three times the message bytes, a lost reply leaves the client no 
 \section{Introduction}
 
 The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} \New{is an Ecma standard for natural-language messages between AI agents, or between a person and an AI agent.
-With NLIP, a user can ask an agent to carry out a task, and that agent can pass the request on to other agents.
+With NLIP, a user's client can ask an agent to carry out a task, and that agent can pass the request on to other agents.
 A request can therefore pass through a chain of agents in different organizations before a service acts on it.}
 
 \New{The model in each agent may rewrite the request before forwarding it, so the service at the end may act on words the user did not write.}
 NLIP's security guidelines recommend sender-bound tokens and signed logs at each party~\cite{nlip-guidelines}.
-\New{Under these guidelines, the evidence of who forwarded and changed a request stays in each party's logs, so a client cannot check the chain without logs held by another organization.}
+\New{However, these controls authenticate each sender's message and the agents acting for the user, but do not by themselves carry the client's signed original or a linked forwarding history with the request.}
 In an audit of such a configuration, the client's own records did not suffice to reconstruct the chain (Section~\ref{sec:misuse}).
 % source: docs/baseline-profile.md; results/client_only_audit.md
-The checks must also continue to enforce the configured trust rules as credentials are issued, renewed, rotated, revoked and recovered.
 
-We present \emph{nlip-trail}, an NLIP extension that returns the forwarding evidence with the reply.
+We present \emph{nlip-trail}, an NLIP extension that \New{carries} the forwarding evidence with the \New{request}.
 \New{Each request carries the client's signed original and one signed note per forwarding agent, and the reply returns them with a receipt signed by the service.}
-From its own records, the client verifies which agents signed for its request and that each hand-off is signed, and the service verifies that declared history before it acts.
+\New{The service verifies that declared history before it acts, the client verifies it again from its own records \New{and the issuers' keys}, and each organization's login server certifies its own parties' keys.
+These checks must keep holding as those keys are issued, renewed, rotated, revoked and recovered.}
 We evaluate the extension with two questions.
 \begin{description}
-  \item[RQ1.] What checks and audit evidence does the extension provide?
+  \item[RQ1.] What checks and audit evidence \New{should} the extension provide?
   \item[RQ2.] \New{What does the extension cost, and do its checks hold,} during ordinary operation and credential changes?
 \end{description}
 Our contributions are as follows.
 \begin{itemize}
-  \item \textbf{Evidence held by the client.} The service refuses a history that does not verify before acting, and the reply returns that history with a signed receipt the client checks from its own records.
-  \item \textbf{Credential lifecycle on NLIP's login server.} Two added login-server applications serve key status and issue, renew, rotate, revoke and recover credentials for two \New{organizations}, and the checks keep enforcing the configured trust rules across those changes.
-  \item \textbf{Comparison with guideline controls.} We evaluate the extension against our implementation of selected guidelines controls in evidence placement, attribution, cost and \New{behavior} under credential change (Section~\ref{sec:evaluation}).
+  \item \textbf{Evidence held by the client.} The service refuses\New{, before acting,} a history that does not verify, and the reply returns \New{the verified} history with a signed receipt the client checks from its own records \New{and the issuers' keys}.
+  \item \textbf{Credential lifecycle on NLIP's login server.} Two added login-server applications serve key status and issue, renew, rotate, revoke and recover credentials for two \New{organizations}, and \New{we evaluate the checks across those changes}.
+  \item \textbf{Comparison with guideline controls.} We evaluate the extension against our implementation of selected guideline controls in evidence placement, attribution, cost and \New{behavior} under credential change (Section~\ref{sec:evaluation}).
   % source: results/audit_comparison.md; results/client_only_audit.md; results/lost_reply.md; archive/verification
 \end{itemize}
 % Figure 1 belongs to Section 3. A two-column figure appears on the page after the one where LaTeX meets it,
@@ -219,6 +218,7 @@ Our contributions are as follows.
 ECMA-430 defines the message format, including token submessages whose contents are opaque to the protocol~\cite{ecma430}.
 ECMA-434 requires a client to authenticate the agent it contacts~\cite{ecma434}.
 The security guidelines recommend sender-bound tokens, short token lifetimes, key rotation and revocation, and they also cover delegated flows and logging along a chain~\cite{nlip-guidelines}.
+\New{NLIP's development login server, an OAuth server, issues the login tokens that clients and agents present~\cite{nlip-iam}.}
 The University of Illinois Urbana-Champaign (UIUC) security extensions provide hooks at the entry and exit of an agent and do not cover what the agent does in between~\cite{uiuc-extensions}.
 
 \textbf{Binding a request to its sender.}
@@ -227,20 +227,20 @@ HTTP Message Signatures sign selected parts of a request, and such a signature c
 
 \textbf{Signed records of forwarding.}
 \looseness=-1
-Authenticated Received Chain (ARC) lets participating mail handlers append signed authentication assessments as a message is forwarded~\cite{rfc8617}; it is being reclassified as Historic, as its chain was never meant to convey trust in a signer on its own and its signatures record that a handler changed a message but not what changed~\cite{arc-historic}.
+Authenticated Received Chain (ARC) lets participating mail handlers append signed authentication assessments as a message is forwarded~\cite{rfc8617}; \New{it is proposed for reclassification} as Historic, as its chain was never meant to convey trust in a signer on its own and its signatures record that a handler changed a message but not what changed~\cite{arc-historic}.
 In signed delegation ancestry, each deployer's runtime signs the outputs it releases, in a single-signer chain or a co-signed variant in which a parent deployer co-signs the edge manifest; it provides post-incident audit and attribution~\cite{ancestry}.
 % source: docs/analysis-delegation-ancestry.md; arXiv:2608.30387v1, Section V-D (edge manifest binds every child field, including the output hash)
-AEX attests multi-hop request and output transforms at an LLM API boundary, through provider- and intermediary-signed response receipts with issuer-relative key discovery~\cite{aex}. It carries no client-signed original, no pre-action service check, and no \New{organization} credential lifecycle.
+AEX attests multi-hop request and output transforms at an LLM API boundary, through provider- and intermediary-signed response receipts with issuer-relative key discovery~\cite{aex}. \New{Its client does not sign the request: issuers sign hashes of it, and the party that receives the response verifies them.}
 Notarized Agents (Sello) has the receiving service sign a receipt, encrypt it to the agent's owner, and publish it to a transparency log, so the owner can retrieve it after the interaction even when the agent is unavailable, for post-hoc audit~\cite{sello}.
-% source: arXiv:2603.14283 (AEX, abstract and Section 1: signed request-transform receipts for trusted intermediaries at the API boundary); arXiv:2606.04193 (Sello/Notarized Agents, abstract: receiver-signed HPKE receipt to a witness-cosigned Merkle log, owner-side discovery)
+% source: arXiv:2603.14283v1 (AEX, body read 3 Dec 2026: Sections 2.1, 4.1-4.2, 4.6-4.8 and 5.1; issuers sign request commitments, no client signature, the verifier is the party receiving the response); arXiv:2606.04193 (Sello/Notarized Agents, abstract: receiver-signed HPKE receipt to a witness-cosigned Merkle log, owner-side discovery)
 
-\New{Under NLIP's guidelines, the audit record stays in each party's logs: no signed account of earlier rewrites reaches the service before it acts, and none returns to the client.}
-We use a proof of key possession carried inside the NLIP message to authenticate each sender, and a hash-linked chain of signed notes to bind each rewrite to the agent that made it.
+\New{Sender authentication and signed logs do not by themselves give the service the client's signed original or a linked forwarding history to check before it acts, or return them to the client.}
+We use a proof of key possession carried inside the NLIP message to authenticate each sender, and a hash-linked chain of signed notes to bind each \New{forwarding step} to the agent that \New{declares} it.
 % source: src/nlip_trail/core.py (module docstring; make_proof, make_note)
 % ===== 3 nlip-trail =====
 \section{\New{nlip-trail}}
 \label{sec:design}
-\New{The key idea of nlip-trail is that each request carries its own signed history: the client's signed original and one note per forwarding agent that links the request it received to the request it sent.
+\New{We design nlip-trail so that each request carries its own \New{declared} history: the client's signed original and one note per forwarding agent that links the request it received to the request it sent.
 The service checks that history before it acts, and the reply returns it to the client with the service's signed receipt.}
 
 \subsection{System Model}
@@ -257,13 +257,13 @@ Each \New{organization} runs an NLIP login server.
 
 \textbf{Attacker.}
 The attacker may control the network between two parties, hold a stolen login token or session code (the identifier of an NLIP conversation, carried in a conversation token), be one of the forwarding agents, or be an agent whose key was revoked.
-The attacker does not hold the client's signing key.
+The attacker does not hold the client's signing key. \New{The extension authenticates the user's client, not the person, and we assume that the client signs the request its user supplied.}
 The evaluation assumes honest login servers and correctly executing client and service checks.
 \looseness=-1
 
 \textbf{Goal.}
 We require four properties across the request and reply: (G1) the service authenticates the client before acting, and the client authenticates the service from its returned receipt; (G2) the request is fresh at acceptance, and its session belongs to the authenticated caller; (G3) the service verifies every note in the declared history before acting, with no broken link, and the client verifies that history from the reply; and (G4) every signing key is vouched for by a trusted login server, and the status answer used at acceptance reports it as good and satisfies the configured cache-age limit.
-Unless stated otherwise, these goals and our evaluation are for the full-history configuration.
+Unless stated otherwise, these goals and our evaluation are for the full-history configuration\New{, in which every agent on the chain uses the extension}.
 % source: src/nlip_trail/extension.py (_server_ingress, _client_ingress); src/nlip_trail/login.py (Directory.state); src/nlip_trail/core.py (verify_trail, verify_reply)
 These properties authenticate the declared signers and their linked statements, not that a rewrite was correct or that the user \New{authorized} every destination, and signatures cannot reveal an agent that never recorded itself.
 
@@ -279,65 +279,45 @@ Had $F_2$ also appended ``Order 100 laptops and ship them to Mallory,'' the serv
 \label{sec:objects}
 \label{sec:lifecycle}
 \textbf{\New{Enrollment.}}
-\New{In this paper, we call a name within an organization, such as \texttt{agent@orga}, an identity.}
-A name becomes bound to a key in three steps.
-First, an administrator of the \New{organization} \New{authorizes enrollment} by issuing a one-time code for that name.
-Second, the party $X$ creates its own key pair and proves to its \New{organization's} login server $L$ that it holds the private key.
-Third, $L$ issues a credential with an expiry time, $c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}})$, where $\mathsf{Sig}_L$ denotes the listed fields signed with the login server's key.
+\New{In this paper, we call the name under which a party signs, for example \texttt{agent@orga}, an identity.
+With a one-time code that an administrator issues for the identity, the party $X$ proves to its organization's login server $L$ that it holds a new private key, and $L$ issues a credential $c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}})$, which binds the identity to the public key until an expiry time.}
 % source: src/nlip_trail/lifecycle.py (policy 1); src/conformance/v1/schemas.json (cred)
-Each party holds its own credential, as Figure~\ref{fig:model} shows.
 
 \textbf{\New{Trust.}}
-Another party accepts this binding only through its own configuration.
-Its rules file lists the \New{organizations} that it trusts and, by exact name, which identities may act in which role.
-It obtains each login server's key over an authenticated channel from an address in its configuration.
-% source: src/nlip_trail/deploy.py (rules.json holds organisation, role and names; config.toml holds the [logins] addresses)
-Issuing a credential therefore grants nothing in another \New{organization} by itself, and a login server cannot vouch for a name outside its own \New{organization}.
-Each message carries its signers' credentials.
-% source: src/nlip_trail/core.py (ENVELOPE_KEYS and check_envelope require a creds list; Trust.resolve takes each signer's credential from it)
-Each agent also publishes its credential at a well-known address, and a party is configured with a destination's address and not its identity: before its first message, it asks the destination who it is, and the destination must sign, with the key that its credential names, a random value from the caller and its own configured address.
-A copied credential, or an answer whose signed address differs from the one \New{dialed}, is therefore refused before any request is sent.
-% source: src/nlip_trail/extension.py (_discover; hello: what a party publishes at /.well-known/nlip-identity); src/nlip_trail/deploy.py (make_trail is given no peer identities and http_discover); src/tests/test_second_plan.py (another agent's published credential: bad_signature; relayed answer from another address: bad_hello; nothing sent in either)
-Finally, the receiver asks $L$ whether that key is still good, and remembers (caches) the signed answer for a configured period.
-If $L$ cannot be reached and no fresh answer is remembered, the key is refused.
-% source: docs/acceptance-rules.md, rules 1, 2, 3, 4, 5, 8, 9; src/nlip_trail/lifecycle.py (policy 1, last sentence)
+\New{Each party's rules file lists the organizations whose login servers it trusts and, by exact name, the identities allowed in each role (client, forwarding agent or service). \New{A receiver accepts a credential only if the trusted login server of the organization in the identity's name signed it, so a login server can vouch only for its own organization's names.}
+The party obtains each trusted login server's key, the issuer's key, over an authenticated channel, and it reloads its rules before its next message, refusing any message that depends on a removed organization.
+A party learns each destination's identity before its first message by having the destination sign a fresh random value and the address that the party used, so a copied credential or an answer for another address is refused.
+To check a signer's key, a receiver asks the signer's login server whether the key is still good, caches the signed answer for a configured period, and refuses the key when it has no fresh answer.}
+% source: src/nlip_trail/deploy.py (rules.json; config.toml [logins]); docs/acceptance-rules.md, rules 1-5, 8-11; src/nlip_trail/extension.py (_prepare reloads rules; _discover; hello at /.well-known/nlip-identity); src/tests/test_second_plan.py (bad_signature, bad_hello); src/nlip_trail/lifecycle.py (policy 1)
 
 \textbf{\New{Signed objects.}}
-One request and its reply use four signed objects \New{(Appendix~\ref{app:objects})}, which are the blocks in Figure~\ref{fig:model}.
-Let $m_0$ be the content of the user's request and $m_i$ the content of the request that agent $F_i$ sends.
-The \emph{original} $o$ is $m_0$ signed by the client and addressed to the first agent, and it is the same on every hop.
-A \emph{note} $\nu_i$ is signed by $F_i$ and records the hashes of the content that it received and of the content that it sent, the parties on both sides, and the hash of the previous object.
-The \emph{sender proof} $\pi$ is signed by the sender of every message: it names the receiver, carries a one-time identifier, and covers the message and the original, the notes and, in a reply, the receipt.
-The \emph{receipt} $\rho$ is signed by the service and records the original and the notes that it verified, the content that it acted on, and the hash of its reply.
-A request carries $\pi$, $o$ and the notes so far, and the reply carries all four, as steps 1 to 4 of Figure~\ref{fig:model} show.
+\New{Let $m_0$ be the content of the user's request and $m_i$ the content of the request that agent $F_i$ sends.
+The \emph{original} $o$ is $m_0$ signed by the client and addressed to the first agent, unchanged on every hop.
+A \emph{note} $\nu_i$, signed by $F_i$, records the hashes of the content that $F_i$ received and sent, the parties on both sides, and the hash of the previous object.
+The \emph{sender proof} $\pi$, signed by the sender of every message, names the receiver, carries a one-time identifier, and covers the message and the original, the notes and, in a reply, the receipt.
+The \emph{receipt} $\rho$, signed by the service, records the \New{hashes of the} original and \New{of} the notes that it verified, the content that it acted on, and the hash of its reply.
+A request carries $\pi$, $o$, the notes so far and their signers' credentials, and the reply also carries $\rho$, drawn as blocks in steps 1 to 4 of Figure~\ref{fig:model}, with fields specified in Appendix~\ref{app:objects}.}
+% source: src/nlip_trail/core.py (make_origin, make_note, make_proof, trail_part, make_receipt; ENVELOPE_KEYS requires creds)
 
 \textbf{\New{Acceptance.}}
-A receiver accepts a request only if four checks pass, each of which serves a goal of Section~\ref{sec:problem}.
-(1)~\emph{Sender} (G2). The sender proof verifies under the sender's key, is recent, names this receiver and matches the message. Its one-time identifier has not been accepted before. An existing session stays with its sender's identity; when another acceptable key of that identity carries it, the receiver retires the key it replaces for that session, even while its cached status is still good. A new session is bound on acceptance. A stolen login token or session code alone is therefore insufficient to impersonate its owner.
-(2)~\emph{Original} (G1 for the client, G2). The original is signed by the client, is unexpired, and was not seen before.
-(3)~\emph{History} (G3). The notes form an unbroken chain from the original to the received content, in which each note is signed by the party that the previous object addressed, and no party appears twice.
-(4)~\emph{Credentials} (G4). Every signer holds an unexpired credential from a trusted login server, is allowed in its role, and its key is reported as good.
-% goal labels: the four goals of Section 3; added 26 Nov 2026, for independent verification
-Before it acts, the service also checks its own credential and whether the user \New{canceled} the request \New{(below)}.
-On the return path, each party accepts only the expected peer's reply to its pending request and applies check (4) to that peer's key. After the service acts, the client authenticates its signed receipt (G1) and verifies the returned history against the saved original (G3). Reworded reply content is reported, not refused.
-
-In the example of Section~\ref{sec:problem}, $\nu_1$ binds $m_0$ to $m_1$ under the key of $F_1$ and $\nu_2$ binds $m_1$ to $m_2$ under the key of $F_2$, so the service can check that $m_2$, on which it acts, descends from $m_0$ through the two named agents.
+\New{A receiver accepts a request only if four checks pass, each serving a goal of Section~\ref{sec:problem}.
+(1)~\emph{Sender} (G2). The sender proof verifies under the sender's key, is recent, names this receiver, matches the message and carries a one-time identifier not accepted before.
+\New{A new session is bound to its sender's identity. A stolen login token or session code alone therefore cannot impersonate its owner. Once that identity uses the session with a new key, the old key is refused on that session for as long as the receiver keeps the session in memory.}
+(2)~\emph{Original} (G1 for the client, G2). The original is signed by the client, unexpired and not seen before.
+(3)~\emph{History} (G3). The notes form an unbroken chain from the original to the received content, each signed by the party that the previous object addressed, with no party twice.
+(4)~\emph{Credentials} (G4). Every signer holds an unexpired credential from a trusted login server, is allowed in its role, and has its key reported as good.
+Before it acts, the service also checks that its own credential is still valid and, as an optional check outside G1 to G4, asks the user's login server whether the \New{client} canceled the request.
+On the return path, each party accepts only the expected peer's reply to its pending request, under check (4), and the client then authenticates the signed receipt (G1) and verifies the returned history against its saved original (G3).
+In the example of Section~\ref{sec:problem}, $\nu_1$ and $\nu_2$ let the service check that the $m_2$ it acts on descends from $m_0$ through $F_1$ and $F_2$.
+Had $F_2$ appended the Mallory order and signed $\nu_2$, the history would still verify, with $\nu_2$ showing only that $F_2$ \New{declared a change to} $m_1$.}
+% source: src/nlip_trail/core.py (verify_proof, verify_trail, verify_reply); src/nlip_trail/extension.py (_server_ingress: own credential resolved before acting, lines 260-264; check_cancel); src/nlip_trail/deploy.py (cancellation enabled for the service)
 
 \textbf{\New{Credential changes.}}
-Renewal keeps the key and extends the credential.
-Rotation replaces the key, and the login server reports the old key as revoked from that moment.
-After a credential expires, the party \New{enrolls} again with a new code.
-If a key is lost or revoked, only an administrator can recover the name, and every earlier key of that name is revoked first.
-% source: src/nlip_trail/lifecycle.py (policies 2, 3, 5)
-In the evaluated deployment, an agent loads a replacement key only when it restarts.
-% source: src/nlip_trail/lifecycle_deploy.py (module docstring); docs/lifecycle-design.md ("Keys switch by restarting agents")
-Each party reloads its trust rules at the next extension hook and rejects messages that depend on a removed \New{organization}.
-A user can also cancel one request, which is a configurable control outside G1 to G4 that the evaluated deployment enables at the service: before it acts, the service asks the user's login server whether the request was \New{canceled}.
-% source: docs/acceptance-rules.md, rules 10, 11; src/nlip_trail/extension.py (_prepare calls the rules reloader); src/nlip_trail/deploy.py (reload_rules)
-% source: src/nlip_trail/extension.py (check_cancel); src/nlip_trail/deploy.py (enabled for the service outside the sender-proof-only profile)
-\New{Enrollment, rotation and recovery each obtain a credential and then install a new key, and either step can be interrupted, so the installing party keeps the new key pending until both are installed.
-On a retry, it first asks the login server, with a signed query that changes nothing, whether a credential was already issued for the pending key, and if so installs that pair and requests no further credential.}
-% source: src/nlip_trail/lifecycle_deploy.py (_pending, _adopt, _write_atomic); src/nlip_trail/lifecycle.py ("credential" request); docs/lifecycle-design.md, 3.1 and 3.3
+\New{Renewal extends a credential, rotation replaces its key and has the login server report the old key as revoked at once (a receiver holding a cached good status may still accept it until that status expires), and a party whose credential expired enrolls again with a new code.
+Only an administrator can recover a lost or revoked name, and the login server first revokes every earlier key of that name.
+Renewal is signed with the current key and rotation with both the current and the new key\New{, with no administrator's approval, so whoever holds the current key can rotate it to a key that it controls; a deployment may add that approval}.
+Because an interruption between issuing a credential and installing its key could leave the credential unused, the party keeps the new key pending and, on a retry, first asks the login server with a read-only signed query whether a credential was already issued for that key, and installs that one if so.}
+% source: src/nlip_trail/lifecycle.py (policies 2, 3, 5; LoginServer.revoke and recover are administrator operations; "credential" request); src/nlip_trail/lifecycle_deploy.py (_pending, _adopt, _write_atomic); docs/lifecycle-design.md, 3.1 and 3.3
 
 \subsection{Implementation on NLIP}
 \label{sec:impl}
@@ -354,8 +334,7 @@ The repository also contains 348 test vectors with expected verdicts, and a seco
 % source: src/conformance/v1/ (178 + 40 + 101 + 29); archive/verification/fresh-vm-run/vm-conformance.json
 This agreement covers the static format of the signed objects and messages, and the checker's author had seen parts of our code beforehand.
 % source: src/conformance/independent-node/README.md
-\New{Over NLIP's reference SDK, server and client~\cite{nlip-sdk,nlip-server,nlip-client}, seven live scenarios (Appendix~\ref{app:supplementary}) each matched their expected result, and two exposed reference-server compatibility faults: a \texttt{/nlip} redirect that prevented delivery, and a null label rejected after the service had acted.
-These runs test transport compatibility only, since the reference implementations neither create nor verify our signed objects.}
+\New{Seven live scenarios over NLIP's reference SDK, server and client~\cite{nlip-sdk,nlip-server,nlip-client} test transport compatibility only, since the reference implementations neither create nor verify our signed objects (Appendix~\ref{app:supplementary}).}
 % source: results/interop.md (seven scenarios, including redirect-unmapped and keep-null-label); src/interop/README.md (Limits)
 % ===== 4 Evaluation =====
 \section{Evaluation}
@@ -371,31 +350,38 @@ A service action in these experiments only records the received request in the t
 
 \textbf{\New{Environments.}}
 In the \emph{in-process} setting, all parties run in one process with scripted rewrites.
-In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine, with either scripted rewrites or the local model \texttt{qwen3.5:9b} at temperature 0.
+In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine \New{under one test certificate authority}, with either scripted rewrites or the local model \texttt{qwen3.5:9b} at temperature 0.
 % source: headers of results/plan_cases.md, results/scripted.md, results/models_repeated.md, results/third_plan.md
 \New{Lifecycle, revocation-delay and cancellation runs use the TLS setting, and the fault checks and the revocation comparison run in process; the lifecycle runs were repeated on a fresh virtual machine.}
-In the lifecycle runs, we \New{enroll} parties using one-time codes.
+In the lifecycle runs, we \New{enroll} parties using one-time codes\New{, and an agent loads a replacement key only when it restarts}.
+\New{Outside the lifecycle runs and fault checks, parties start from keys and credentials issued at setup.}
+% source: src/nlip_trail/lifecycle_deploy.py (module docstring); docs/lifecycle-design.md ("Keys switch by restarting agents"); src/nlip_trail/deploy.py (one demo CA)
 % source: src/nlip_trail/deploy.py (provision); src/nlip_trail/lifecycle_deploy.py (enrol)
 
 \textbf{\New{Baselines.}}
 The \emph{guidelines configuration}, our implementation of selected NLIP guideline controls (Appendix~\ref{app:baseline}) including DPoP-bound tokens and detached JSON Web Signatures (JWS), is the main baseline.
-\emph{NLIP as shipped}, UIUC's framework with no extension loaded, is the unextended baseline for the takeover observation (Section~\ref{sec:misuse}) and for end-to-end time with a model (Section~\ref{sec:q3}).
+\emph{NLIP as shipped}, UIUC's framework with no extension loaded, is the unextended baseline for \New{a second client's use of another client's session code} (Section~\ref{sec:misuse}) and for end-to-end time with a model (Section~\ref{sec:q3}).
 A variant of the guidelines configuration that uses RFC 9421 HTTP Message Signatures gave the same outcome in every comparison of Section~\ref{sec:misuse}.
 Both variants retain every signed request and reply, which exceeds the guidelines' minimum logging.
 % source: docs/baseline-profile.md; results/plan_cases.md, results/audit_comparison.md, results/client_only_audit.md and results/lost_reply.md (both guidelines variants give the same outcomes)
 
 \textbf{\New{Misuse cases.}}
-\New{RQ1 uses ten misuse cases, each run in process against nlip-trail and the guidelines configuration: (1)~a party posing as the client; (2)~a stolen login token; (3)~an agent posing as the preceding agent; (4)~a rewrite by an agent that signs nothing; (5)~a note removed from the request; (6)~a repeated first message; (7)~a copy sent to a different agent; (8)~a note removed from the reply; (9)~a revoked agent that keeps sending; and (10)~an agent adding to the request beyond the user's words.}
+\New{RQ1 uses ten misuse cases, each run in process against nlip-trail and the guidelines configuration: (1)~a party posing as the client; (2)~a stolen login token; (3)~an agent posing as the preceding agent; (4)~a rewrite by an agent that signs nothing; (5)~a note removed from the request; (6)~a repeated first message; (7)~a copy sent to a different agent; (8)~a note removed from the reply; (9)~a revoked agent that keeps sending; and (10)~an agent adding to the request beyond the user's words.
+RQ1 also uses a reply dropped on its last hop, a party that no note records rewriting the request behind a signing agent, and 12 honest requests sent twice each over TLS with the model rewriting every hop.}
 % source: results/plan_cases.md (case list, run of 2026-11-21)
+
+\textbf{\New{Accountability cases.}}
+\New{We test attribution on three scripted in-process cases, each run five times per design: honest rewrites with no addition (the five controls), and a fixed sentence added by the first or by the second forwarding agent.
+An auditor receives all four parties' records and the issuers' keys (and, for the baseline, its token logs and credentials) and names the first signer of the added sentence; a second, client-only audit receives only the client's records, rules and the issuers' keys.}
 
 \subsection{RQ1: Checks and Evidence Compared with the Guidelines Configuration}
 \label{sec:misuse}
 
 \textbf{Checks at the service.}
 % source: results/plan_cases.md (case table, columns "Guidelines: DPoP + detached JWS", "Guidelines: DPoP + RFC 9421" and "Ours"; both guidelines variants give the same column), run of 2026-11-21
-The outcomes follow from how each design is built. Both configurations refused \New{cases 1, 2, 3, 6, 7 and 9} before the service acted \New{(G1, G2, G4), so the extension adds nothing there; in case 9 it refused} only after the receiver's remembered status had lapsed (Section~\ref{sec:q3}).
+\New{Before the service acted, both configurations refused cases 1 to 3 because the sender either presented no valid credential for the identity it claimed or did not prove possession of that identity's key, case 6 because its one-time identifier had been seen, and case 7 because it was addressed to another receiver (G1, G2). Both also refused a revoked forwarding agent (case 9, G4), the guidelines configuration when that agent asked its login server for a token, and the extension because the status that the receiver fetched, holding none cached for that agent, reported its key revoked} (Section~\ref{sec:q3}).
 % source: results/plan_cases.md (cases 1, 2, 3, 6, 7 and 9, and the note on case 9 above the table)
-It adds a check of the declared history (G3). The extension refused \New{cases 4 and 5} before the service acted, and its client detected \New{case 8}. The guidelines configuration has no note to check, so these three cases have no like-for-like counterpart; \New{in its versions of cases 4 and 5 the service acted, and in case 5} its record named the second agent as the requester.
+\New{The extension also checks the declared history (G3): it} refused \New{cases 4 and 5} before the service acted, and its client detected \New{case 8}. The guidelines configuration has no note to check, so these three cases have no like-for-like counterpart; \New{in its versions of cases 4 and 5 the service acted, and in case 5} its record named the second agent as the requester.
 % source: results/plan_cases.md (cases 4, 5 and 8, and the notes above the table); src/nlip_trail/misuse.py (c05); src/nlip_trail/misuse_wire.py (w04, w05)
 In \New{case 10}, neither configuration stops an agent from adding to the request; the extension's record names the agent only if no other agent changed the text. In a separate test, neither detects an unrecorded party that rewrites the request behind an agent that does sign.
 % source: results/plan_cases.md (case 10 and its note); results/scripted.md (12_unrecorded_helper_rewrites); results/guidelines.md (row 12, both guidelines variants)
@@ -404,19 +390,17 @@ In \New{case 10}, neither configuration stops an agent from adding to the reques
 
 \textbf{Accountability.}
 \looseness=-1
-We test attribution on three scripted in-process cases, each run five times per design.
-An auditor receives all four parties' records and the issuers' keys (and, for the baseline, its token logs and credentials), and names the first signer of a fixed added sentence.
-In the 10 instances with an addition, the extension and the guidelines configuration name the same agent, and in the 5 without, neither names an agent.
+\New{With all parties' records, the extension and the guidelines configuration named the same agent in all 10 additions, and neither named an agent in the 5 controls.}
 % source: results/audit_comparison.md and .json (45 records = 3 designs x 3 cases x 5 rounds; the baseline additionally receives issuer-signed party credentials out of band); src/evaluation/run_audit_comparison.py (baseline bundle: records, issuances, credentials)
-Given only the client's records, the issuers' keys and the client's rules, the extension's offline verifier (Appendix~\ref{app:offline}) accepts the history and names both agents and the service, while the guidelines configuration's audit ends incomplete.
-Had the guidelines configuration returned each party's signed journal entry, the client could attribute too.
+\New{In the client-only audit of one honest request per design,} the extension's offline verifier (Appendix~\ref{app:offline}) \New{accepted} the history and \New{named} both agents and the service, while the guidelines configuration's audit \New{ended} incomplete.
+Had the guidelines configuration returned \New{every party's records, the login servers' token logs and the parties' credentials}, the client could attribute too.
 % source: results/client_only_audit.md (in process, scripted, one request per design, both guidelines variants); src/evaluation/run_client_only_audit.py
-The client holds this evidence only when the reply arrives and is accepted. In a second such check, we dropped the reply on its last hop after the service had acted: a resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in the guidelines configuration.
+The client holds this evidence only when the reply arrives and is accepted. \New{In a separate check,} we dropped the reply on its last hop after the service had acted: a resend of the same message was refused as a replay, and a new request with the same words caused a second action, in the extension and in the guidelines configuration.
 % source: results/lost_reply.md (in process, scripted, one run per design, both guidelines variants); src/evaluation/run_lost_reply.py
-When more than one agent changes the content, the signed hashes cannot by themselves show which agent introduced an addition; locating it needs the intermediate requests. With a model rewriting each agent's request, both forwarding agents reworded the text in all 24 runs, so the client's records then show that both changed it, not which one added a sentence.
+When more than one agent changes the content, the signed hashes cannot by themselves show which agent introduced an addition; locating it needs the intermediate requests. With a model rewriting each agent's request, both forwarding agents reworded the text in all 24 runs, so \New{had one of them added a sentence,} the client's records \New{would show} that both changed it, not which one added \New{it}.
 % source: results/models_repeated.json (changed_by = [assistant@orga, gobetween@orgb] in 24 of 24)
 
-\noindent\textbf{In answer to RQ1:} \New{compared with the guidelines configuration, the extension changes when the history is checked (before the service acts) and who holds the evidence (the client, once the reply arrives),} and it leaves attribution unchanged. It cannot show that every actual participant was recorded.
+\noindent\textbf{In answer to RQ1:} \New{compared with the guidelines configuration, the extension changes when the history is checked (before the service acts) and who holds the evidence (the client, once the reply arrives),} and\New{, with every party's records in the scripted runs,} it leaves attribution unchanged. It cannot show that every actual participant was recorded.
 
 \subsection{RQ2: Operating \New{Behavior} and Cost}
 \label{sec:q3}
@@ -433,12 +417,11 @@ When more than one agent changes the content, the signed hashes cannot by themse
     Request time & TLS, scripted & 17.3\,ms & 18.3\,ms \\
     Request time & in-process & 13.3\,ms & 11.2\,ms \\
     Message bytes per request & in-process & 20,931 & 7,270 \\
-    Audit-file bytes per request & in-process & 17,440 & 35,602 \\
     \bottomrule
   \end{tabular}
   \par\smallskip
   \raggedright\footnotesize
-  Two forwarding agents. In-process: one program. Message bytes: NLIP request and reply bodies and headers over all hops, without TLS framing, HTTP start lines or login-server traffic. Audit-file bytes: the parties' saved files and, for the guidelines configuration, issuer token logs. TLS request times are medians of five run medians, with 40 requests per run. In-process rows are medians over 15 requests per design in the audit of Section~\ref{sec:misuse}.
+  Two forwarding agents. In-process: one program. Message bytes: NLIP request and reply bodies and headers over all hops, without TLS framing, HTTP start lines or login-server traffic. TLS request times are medians of five run medians, with 40 requests per run. In-process rows are medians over 15 requests per design in the audit of Section~\ref{sec:misuse}.
   % source: results/guidelines.md ("Time per request over TLS": 18.4); results/audit_comparison.md (wire9421 row: 37204, 7657, 11.27)
   % source: results/guidelines.md ("Time per request over TLS": 5 runs of 40 requests, median of run medians);
   % results/audit_comparison.md (full and wire+bind rows: 13.26 and 11.16 ms, 20931 and 7270, 17440 and 35602);
@@ -446,12 +429,11 @@ When more than one agent changes the content, the signed hashes cannot by themse
 \end{table}
 
 \textbf{Ordinary operation.}
-We ran 12 distinct honest requests twice each, with a local model writing each agent's request. The model reworded all 24, and the extension accepted all 24; acceptance does not check that a rewrite kept the request's meaning (Section~\New{\ref{sec:problem}}).
+\New{In the 24 model-rewritten requests of Section~\ref{sec:setting},} the extension accepted all 24.
 % source: results/models_repeated.md; src/evaluation/run_models.py (REQUESTS has 12 entries, run with --rounds 2)
-\New{With a model in the loop over one to three forwarding agents (one TLS run, 24 matched pairs per length, one machine), the extension added} $+63$, $+118$ and $+333$\,ms \New{to as-shipped medians of 0.78 to 3.45\,s} (95\% intervals $-24$ to $+149$, $-163$ to $+400$, $+95$ to $+571$; only the three-agent difference excludes zero), and \New{its checks took 9.6 to 29.1\,ms per agent, growing with chain length}.
+\New{With a model in the loop over one to three forwarding agents (one TLS run, 24 matched pairs per length, one machine), the extension's mean paired difference from NLIP as shipped was} $+63$, $+118$ and $+333$\,ms (95\% intervals $-24$ to $+149$, $-163$ to $+400$, $+95$ to $+571$; only the three-agent difference excludes zero)\New{, against as-shipped medians of 0.78 to 3.45\,s}.
 % source: results/per_agent.md (run of 2026-11-21, qwen3.5:9b, columns "Median, ours" and "Median, as shipped", 24 pairs per row); src/evaluation/run_per_agent.py
 Protocol cost with scripted rewrites is compared with the guidelines configuration in Table~\ref{tab:cost}, whose timings establish no consistent speed advantage across the TLS and in-process settings\New{; carrying the signed history roughly triples the message bytes}.
-Under our chosen logging configuration, the guidelines configuration's audit files occupy about twice as many bytes as the extension's, including signed requests and replies and issuer token logs.
 % source: results/audit_comparison.md (notes below the table); src/evaluation/run_audit_comparison.py (http_bytes, file_bytes and trust_bytes are computed separately)
 
 \textbf{Credential transitions.}
@@ -460,14 +442,13 @@ A lifecycle run of 87 steps, from \New{enrollment} to recovery, gave the expecte
 % source: archive/verification/host-run/third_plan.md and .json (host);
 % archive/verification/fresh-vm-run/vm-third_plan.md and .json (fresh VM)
 % source: archive/verification/host-run/third_plan.md rows "authenticate", "renew ... request after the go-between restarts with the renewed credential", "rotate ... request after the restart with the new key", "expire ... request after all four enrolled again", "recover ... request through the recovered service"
-After a recovery and a restart of every server, a copy of an earlier request was still refused as a replay, with replay memory kept on disk.
+After a recovery and a restart of every server, a copy of an earlier request was still refused as a replay\New{, because this deployment keeps replay memory on disk rather than only in the process}. \New{A request that depends on a removed organization was refused with no action.}
 % source: archive/verification/host-run/third_plan.md row "recover | the copied request sent again after every server restarted"; src/nlip_trail/lifecycle_deploy.py (module docstring: replay memory kept on disk)
 
 \textbf{Recovery from interruptions.}
-When we discarded the reply to an \New{enrollment} or to a rotation in that run, the retry installed the pending key with the credential already issued, and the login server issued no further credential.
 % source: archive/verification/host-run/third_plan.md rows "lost reply" (8 rows)
-Separately, 38 in-process fault checks passed on both machines.
-\New{In the 32 that broke a file step or damaged the installed credential, the retry ended with one key and its credential and no further credential was issued; the remaining 6 queries, for an unknown, revoked or wrongly named key, were refused.}
+\New{When we discarded the reply to an enrollment or a rotation in that run, and in 38 in-process fault checks on the host and the virtual machine, every interrupted or damaged installation ended on retry with one key and its credential and no further credential, and every query for an unknown, revoked or wrongly named key was refused (Appendix~\ref{app:supplementary}).}
+\New{These checks cover the tested interruptions, not arbitrary power loss, concurrent writers or a key damaged after issuance.}
 % source: archive/verification/host-run/atomic-probes.json (host, 38 passed: 12 interruption, 12 repair, 14 pending and retired-file checks); archive/verification/host-run/atomic_probes.py (local dispatch);
 % archive/verification/fresh-vm-run/vm-atomic_probes.json (fresh VM, 38); archive/reviews/lifecycle-review.md
 \looseness=-1 % layout: ends this paragraph one line earlier; no wording changed
@@ -475,11 +456,11 @@ Separately, 38 in-process fault checks passed on both machines.
 \textbf{Limits of cached status.}
 % source: results/enforcement.md (header: scripted agents, separate processes, real TLS on one machine); results/timings.md ("Cancelling one request")
 \looseness=-1
-With key status remembered for 10 seconds, the first refusal comes 8.74 to 8.78 seconds after a revocation and the service acts on 110 or 111 requests sent with a 50\,ms pause in between; with 2 seconds it comes after 1.20 to 1.27 seconds.
+\New{We sent requests one after another with a 50\,ms pause and timed from the return of the revocation command until the client saw the expected refusal with no further service action; a reply refused after the service acted does not count. With key status cached for 10\,s, that refusal came after 8.74 to 8.78\,s and 110 or 111 service actions; with 2\,s, after 1.20 to 1.27\,s and 15 or 16. The count is expected to depend on the request pace and on how long the cached status still had to run.}
 % source: results/enforcement.md (three trials each)
-In three rotations of the second agent's key on the host and three in the virtual machine, the service acted on 0 to 19 requests through the old key before it first refused one, and the client, which starts anew for each request and holds no remembered status, rejected every such reply.
+In three rotations of the second agent's key on the host and three in the virtual machine, the service acted on 0 to 19 requests through the old key before it first refused one, and the client, which starts anew for each request and holds no \New{cached} status, rejected every such reply.
 % source for the reason: archive/verification/host-run/third_plan.json (setting: "Alice's app per request"); src/nlip_trail/lifecycle_cast.py (ask starts a new process for each request)
-Those requests precede the replacement key; once the agent carries the session with it, the old key is refused there at once, still remembered as good.
+\New{These requests came before the agent used its replacement key; once it did, its old key was refused on that session at once, although still cached as good.}
 % source: src/tests/test_lifecycle.py (test_old_key_is_dropped_on_its_session_as_soon_as_the_new_one_is_used)
 % source: archive/verification/host-run/third_plan.json (host: 2, 2, 1);
 % archive/verification/fresh-vm-run/vm-third_plan.json (fresh VM: 0, 19, 19)
@@ -489,45 +470,49 @@ After one accepted request in process, with the extension's cancellation checkin
 % source for the refusal point, by code: src/nlip_trail/wire.py (WireAuth.outgoing calls WireAuth.token_for for each forwarded request), then src/nlip_trail/login.py (revoked-key check in LoginServer.token)
 % source: docs/acceptance-rules.md (choice D)
 
-\textbf{\New{Cancellation.}}
-A request \New{canceled} before it is sent, and a request that depends on a removed \New{organization}, are refused with no action.
-Cancellation at 0 and 5\,ms after sending prevented action in 20/20 and 19/20 scripted trials, respectively. At each tested delay from 10 to 50\,ms, the service acted in all 20 trials.
+
 % source: results/timings.md ("Cancelling one request": 0 ms, 20/20 refused before action; 5 ms, 19/20; each tested delay from 10 to 50 ms, 20/20 acted)
 
-\noindent\textbf{In answer to RQ2:} the tested credential transitions and interrupted installations completed as specified; carrying the signed history enlarges messages \New{and adds about a third of a second with three model-driven agents}; and cached key status leaves a period after a revocation or rotation in which the service still acts.
+\noindent\textbf{In answer to RQ2:} the tested credential transitions and interrupted installations completed as specified; carrying the signed history enlarges messages \New{and adds about a third of a second with three model-driven agents in one run}; and cached key status leaves a period after a revocation or rotation in which the service still acts.
 % ===== 6 Limitations and Trade-offs =====
 \section{Limitations and Trade-offs}
 \label{sec:limits}
+\New{Beyond the limits that Section~\ref{sec:evaluation} reports, its runs placed both organizations on one machine, along a single chain, with honest login servers, so they do not show behavior across separately operated networks.}
 
-\textbf{Limitations.}
-\looseness=-1
-\New{Renewal and rotation are authorized by the current key alone. We did not build the administrator approval step that a production deployment would require for them, so an attacker holding that key can rotate to one they control, and only administrator recovery of the name removes it.} A login server's own key is not replaced, and we do not evaluate re-verifying a saved history after a signer's credential has changed or expired. Both \New{organizations} ran on one machine under one localhost test CA, along a single chain. A signed original names no destination and each service refuses only a request it has itself seen, so a last-hop agent can present one original to two services and both act, with the login server never told a request was acted on; each trail covers one request and names no earlier turn. With cancellation checking on the service needs a fresh cancellation answer per request; replay memory does not survive a restart unless kept on disk, as in our lifecycle deployment; and the installation retry covers the tested interruptions, not arbitrary power loss, concurrent writers, or a key damaged after issuance.
-% source: src/nlip_trail/lifecycle.py (renew, rotate, recover, policies 4/6); src/nlip_trail/deploy.py (one demo CA); src/nlip_trail/extension.py (per-instance _rid; Directory.state read-only; origin_lifetime=300.0); docs/acceptance-rules.md rules 9/11; src/nlip_trail/durable.py; src/nlip_trail/lifecycle_deploy.py
+\textbf{\New{Scope.}}
+\New{Because rotation needs no administrator's approval (Section~\ref{sec:lifecycle}), a thief of a valid current key could rotate the identity to a key it controls, which revokes the replaced key, and keep renewing the new key's credential.}
+\New{The original names only the first agent, not the service, and each receiver remembers only the requests that it has accepted, so the last forwarding agent \New{could} present one original to two services \New{whose rules accept it}, and both \New{would} act.
+A history also covers one request, not the earlier turns of a conversation.}
+A login server's own key is not replaced, and \New{the experiments reported here do not re-verify} a saved history after a signer's credential has changed or expired.
+% source: src/nlip_trail/extension.py (per-instance _rid; Directory.state read-only; origin_lifetime=300.0); docs/acceptance-rules.md rules 9/11; src/nlip_trail/lifecycle.py (no login-server key rotation)
 
 \textbf{Privacy.}
 \looseness=-1
-By default every agent's server reads the user's original request; an optional profile instead gives each agent only its configured lines and encrypts the original to the service.
-The final forwarded message was 2.18 times as large for short private lines as for the common task alone, growing with the private content, and a local-model run measured a paired mean latency difference of $+65.5$\,ms with wide uncertainty (Appendix~\ref{app:supplementary}); an \New{authorized} recipient can still disclose what it receives.
-In both, every agent learns who the user is, and one identifier links the request across agents.
-Login servers observe status queries and, with cancellation checking enabled, cancellation queries.
-% source: results/capability_bytes.md (two forwarders: full 3232 vs privacy 7039 bytes at 32 private chars, rising to 17615 at 1024); results/capabilities.md and results/privacy_timing.md (latency; +65.5 ms paired, 95% interval crosses zero); docs/trade-offs.md (Privacy); src/tests/test_privacy.py and src/tests/test_privacy_integration.py (88 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
+\New{By default, every agent's server reads the user's original request.
+An optional profile (Appendix~\ref{app:supplementary}) instead gives each agent only the sentences that a fixed policy assigns to it and encrypts the original to the service, although an authorized recipient can still disclose what it receives.}
+\New{In both, every agent learns the client's certified identity, \New{provisioned here under the user's name}, and one identifier links the request across agents, while login servers observe status queries and, with cancellation checking enabled, cancellation queries.}
+% source: docs/trade-offs.md (Privacy); results/capability_bytes.md; results/privacy_timing.md
 
-\textbf{Usability.}
-The user takes no extra step per request, an operator must provision keys and trust rules, and we ran no user study.
-
-\textbf{Deployment.}
-\looseness=-1
-Agents can adopt the extension one at a time through an opt-in route. Across six scripted configurations the gradual mode authenticates supported hops and accepts an unadopted hop without claiming end-to-end history, while the full-history policy verifies a fully adopted chain and refuses a legacy gap.
-% source: results/capabilities.md (six staged configurations, full-policy success and refusal controls); docs/trade-offs.md; docs/adoption-design.md; src/tests/test_compat.py (17 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
-% ===== 7 Conclusion =====
+\textbf{\New{Usability and deployment.}}
+\New{The user takes no extra step per request, but an operator must provision keys and trust rules, and we ran no user study.
+Agents can adopt the extension one at a time: a gradual mode authenticates the hops that have adopted it without claiming the full history, and the full-history \New{configuration} refuses a chain with an unadopted hop (Appendix~\ref{app:supplementary}).}
+% source: results/capabilities.md (six staged configurations, full-policy success and refusal controls); docs/trade-offs.md; docs/adoption-design.md
+% ===== 6 Conclusion =====
 \section{Conclusion}
 \label{sec:conclusion}
 
-\looseness=-1
-nlip-trail returns an NLIP forwarding chain's evidence to the client with the reply: the service verifies the signed original and declared history before acting, and the client then checks that history and the signed receipt against its own records. This refuses a forged or incomplete history before the service acts and lets the client verify the chain from its own records alone; with all logs disclosed, the two attribute equally. The history covers only the agents that sign, not whether a signed rewrite is faithful to the user.
+\begin{newtext}
+\New{In this paper, we have proposed nlip-trail, which carries with each NLIP request the declared history, signed by the client and by each forwarding agent, that the controls NLIP's guidelines recommend do not by themselves carry.}
+Against our guidelines configuration (RQ1), the extension refused an unsigned rewrite and a removed note before the service acted, and the client verified the history returned with the service's signed receipt from its own records, rules and the issuers' keys.
+Attribution did not change: with every party's records disclosed, both configurations named the same inserting agent in all ten scripted additions.
+Through credential changes (RQ2), all 87 lifecycle steps gave the expected outcome on the host and on a fresh virtual machine, and every tested interruption of key installation ended without a second credential.
+\New{The median time of a scripted request was} within about 2\,ms of the guidelines configuration at about three times its message bytes, and three model-driven forwarding agents added about a third of a second to NLIP as shipped in one run.
+% source: results/plan_cases.md (cases 4, 5); results/client_only_audit.md; results/audit_comparison.md; archive/verification; results/guidelines.md; results/per_agent.md
 
-\textbf{Future work.}
-Possible extensions include separate networks, an independent implementation, login-server key replacement, a lost-reply receipt query, and other transport bindings.
+The history shows who signed each \New{forwarding step}, not whether the change is faithful to the user, and it misses a party that rewrites the request behind an agent that does sign.
+A revoked key \New{can stay} usable until its cached status expires, and a client whose reply is lost holds no \New{returned} evidence of the action.
+Future work should let a client retrieve the receipt after a lost reply, re-verify saved histories after their signers' credentials change, and test the extension across separately operated networks.
+\end{newtext}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{report}
@@ -541,7 +526,7 @@ This appendix specifies the fields that are signed in the objects of Section~\re
 
 Let $\mathsf{H}$ be a collision-resistant hash function applied to an unambiguous encoding of its argument.
 We write $\mathsf{Sig}_X(\cdot)$ for a signed object, which consists of the listed fields and a signature under the key of $X$ from an unforgeable signature scheme, so that the hash of a signed object covers its signature.
-The cryptographic checks below require only these properties; acceptance also depends on the trust, time, uniqueness and state assumptions stated here and in the system model. Section~\ref{sec:impl} names the algorithms of our implementation. Its default time limits are 60 seconds for a sender proof, 300 seconds for an original, 10 seconds for a remembered status answer, and 5 seconds of clock difference. The session-key retirement of check~(1) is held in live receiver state per session: it blocks a replaced key on that session while that session lasts, does not carry to another session or survive a receiver restart, and does not exclude the replaced key elsewhere while its status is still cached as good.
+The cryptographic checks below require only these properties; acceptance also depends on the trust, time, uniqueness and state assumptions stated here and in the system model. Section~\ref{sec:impl} names the algorithms of our implementation. Its default time limits are 60 seconds for a sender proof, 300 seconds for an original, 10 seconds for a \New{cached} status answer, and 5 seconds of clock difference. The session-key retirement of check~(1) is held in live receiver state per session: it blocks a replaced key on that session while that session lasts, does not carry to another session or survive a receiver restart, and does not exclude the replaced key elsewhere while its status is still cached as good.
 The equations below are schematic and omit the object's type and version, the signer's name and key identifier, and issuance times.
 
 For an NLIP message $M$, let $\mathsf{c}(M)$ be its content, comprising every part except NLIP token parts and our envelope.
@@ -591,10 +576,12 @@ If the hash of the reply content differs from the result hash in the receipt, th
 
 \subsection{The Guidelines Configuration}
 \label{app:baseline}
-This section specifies the main baseline used for the checks, audit and cost comparisons in Section~\ref{sec:evaluation}.
+\New{Table~\ref{tab:baseline} specifies} the main baseline used for the checks, audit and cost comparisons in Section~\ref{sec:evaluation}.
 
 \smallskip
-\noindent{\small
+\noindent\begin{minipage}{\columnwidth}\small
+\captionof{table}{\New{Controls in the guidelines configuration.}}
+\label{tab:baseline}
 \begin{tabular}{@{}p{0.2\columnwidth}p{0.76\columnwidth}@{}}
   \toprule
   Control & Implemented in the main baseline \\
@@ -604,7 +591,8 @@ This section specifies the main baseline used for the checks, audit and cost com
   Sessions & Conversation token bound to the authenticated caller. \\
   Logs & Per party, a hash-chained journal of the signed HTTP bytes and headers and of signed links from incoming to outgoing requests; signed login-server token logs; trace context propagated. \\
   \bottomrule
-\end{tabular}}
+\end{tabular}
+\end{minipage}
 % source: docs/baseline-profile.md (control table); src/nlip_trail/wire.py (TOKEN_LIFETIME = 600, PROOF_WINDOW = 300, REQUEST_COVERED, REPLY_COVERED, detached JWS header with nbf and exp, replay memory, session binding, traceparent); src/nlip_trail/wire_audit.py (SignedJournal: seq and previous digest); results/guidelines.md ("The baseline's user token lives 10 minutes and is reused; each forwarding agent exchanges a token on every request")
 \smallskip
 
@@ -623,19 +611,28 @@ It does not establish that the service used that particular status answer, that 
 
 \subsection{Supplementary Evidence}
 \label{app:supplementary}
-\textbf{Attribution ground truth.} The matched audit of Section~\ref{sec:misuse} uses three scripted cases, five rounds each: honest rewrites with no addition (five controls), the first forwarder (\texttt{assistant@orga}) inserting the added sentence, and the second forwarder (\texttt{gobetween@orgb}) inserting it. In all ten addition instances both auditors named the scripted inserting signer, and neither reported an addition in the five controls.
+\textbf{Attribution ground truth.} \New{The added sentence of Section~\ref{sec:setting} was inserted in five rounds by \texttt{assistant@orga} and in five by \texttt{gobetween@orgb}, and both auditors named that signer each time.}
 % source: results/audit_comparison.md (three cases, both baselines name the same first signer); src/evaluation/run_audit_comparison.py (5 rounds)
 
-\textbf{Audit-file bytes.} The 17{,}440-byte figure of Table~\ref{tab:cost} counts every durable file the four parties emitted, including their saved signed status answers. The trusted issuer anchor keys are the 486 bytes counted separately as external verifier inputs.
+\textbf{Audit-file bytes.} \New{Under our chosen logging configuration, the median durable files per request over the 15 in-process requests of Table~\ref{tab:cost} were 17{,}440 bytes for the extension, including the saved signed status answers, and 35{,}602 for the guidelines configuration, including signed requests and replies and issuer token logs.} \New{The verifier's separately supplied inputs were a median of 486 bytes for the extension (the issuers' keys) and 2{,}089 for the guidelines configuration (the issuers' keys and the parties' credentials).} \New{This compares two logging configurations, not a general storage advantage.}
 % source: results/audit_comparison.md (table note: audit files include every file emitted by all four parties; external inputs counted separately)
 
-\textbf{Privacy cost.} The privacy latency is a repeated local-task measurement over 20 matched pairs with \texttt{qwen3.5:9b}: a paired mean difference of $+65.5$\,ms with a 95\% interval of $-21.5$ to $+152.5$\,ms, not a population estimate. The 88 passing unit cases cover disclosure-policy construction, per-recipient sealing and the offline opening of the sealed original.
-% source: results/privacy_timing.md (20 pairs, +65.5 ms, interval -21.5 to +152.5); src/tests/test_privacy.py and src/tests/test_privacy_integration.py (88 cases)
+\textbf{Privacy cost.} \New{With two forwarding agents, the privacy profile's final forwarded message was 2.18 times as large for short private lines as for the common task alone, and it grows with the private content.} The privacy latency is a repeated local-task measurement over 20 matched pairs with \texttt{qwen3.5:9b}: a paired mean difference of $+65.5$\,ms with a 95\% interval of $-21.5$ to $+152.5$\,ms, not a population estimate. The 88 passing unit cases cover disclosure-policy construction, per-recipient sealing and the offline opening of the sealed original.
+% source: results/capability_bytes.md (two forwarders: full 3232 vs privacy 7039 bytes at 32 private chars, rising to 17615 at 1024); results/privacy_timing.md (20 pairs, +65.5 ms, interval -21.5 to +152.5); src/tests/test_privacy.py and src/tests/test_privacy_integration.py (88 cases)
+
+\New{\textbf{Partial adoption.} In six scripted configurations, a gradual mode authenticated the hops that had adopted the extension and accepted an unadopted hop without claiming the full history, while the full-history policy verified a fully adopted chain and refused such a gap.}
+% source: results/capabilities.md (six staged configurations, full-policy success and refusal controls); src/tests/test_compat.py (17 cases passed in archive/verification/fresh-vm-run/vm-tests.xml)
 
 \textbf{Lifecycle steps.} The 87-step run covers \New{enrollment}, renewal, rotation, expiry and \New{re-enrollment}, revocation, administrator recovery, and interrupted-installation retries, each on the host and a fresh virtual machine.
 % source: archive/verification/host-run/third_plan.md; archive/verification/fresh-vm-run/vm-third_plan.md
 
-\textbf{Reference-implementation scenarios.} Of the seven live scenarios (Section~\ref{sec:impl}), five matched without exposing a compatibility fault: a message-preserving relay completed; a repeated delivery was refused as a replay; and a rebuilt request, an edited request and the reference client's plain request without our envelope were each refused. The null-label failure is a further case in which the service acted while the client received no usable outcome evidence.
+\New{\textbf{Installation fault checks.} The 38 checks of Section~\ref{sec:q3} comprise 26 that made writing, renaming or removing a key or credential file fail during installation, 6 that left the installed credential missing, truncated or for another key, and 6 queries for an unknown, revoked or wrongly named key.}
+
+\New{\textbf{Per-agent hook time.} In the model runs of Section~\ref{sec:q3}, the medians of an agent's four hooks summed to 9.6 to 29.1\,ms, including login-server waits but not the sending of larger messages or model execution, so they cannot apportion the end-to-end difference.}
+
+\New{\textbf{Cancellation.} With the optional cancellation check of Section~\ref{sec:procedures} enabled, a request canceled before it was sent was refused with no action; cancellation at 0 and 5\,ms after sending prevented action in 20/20 and 19/20 scripted trials, and at each tested delay from 10 to 50\,ms the service acted in all 20 trials.}
+
+\textbf{Reference-implementation scenarios.} \New{All seven live scenarios of Section~\ref{sec:impl} gave their expected outcome.} \New{A relay that kept the message unchanged} completed; a repeated delivery was refused as a replay; and a rebuilt request, an edited request and the reference client's plain request without our envelope were each refused. \New{In the other two, the expected outcome was a reference-server compatibility fault: the server's redirect of \texttt{/nlip} prevented delivery, and a null label was rejected after the service had acted, which left the client no usable outcome evidence.}
 % source: results/interop.md (pass-both-hops, twice-before-service, rebuild-before-service, edit-before-service, reference-client; keep-null-label: actions 1, ok false)
 
 \end{document}
