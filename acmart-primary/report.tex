@@ -60,14 +60,15 @@
 }
 
 \begin{abstract}
-  The Natural Language Interaction Protocol (NLIP) lets \New{multiple agents} in different \New{organizations} pass a user's request along a chain in which each agent's model may rewrite it, so the service may act on words the user did not write.
-\New{The controls that NLIP's security guidelines recommend authenticate each sender's message and the agents acting for the user, but do not by themselves carry the client's signed original or a linked forwarding history with the request.}
+  The Natural Language Interaction Protocol (NLIP) lets multiple agents in different organizations pass a user's request along a chain in which each agent's model may rewrite it, so the service may act on words the user did not write.
+The controls that NLIP's security guidelines recommend authenticate each sender's message and the agents acting for the user, but do not by themselves carry the client's signed original or a linked forwarding history with the request.
 % source: docs/baseline-profile.md (trace propagation and signed audit logs); results/client_only_audit.md
-\New{In this paper, we propose nlip-trail, an NLIP extension whose key idea is that each request carries its declared history: the client signs its original request, each forwarding agent signs a note with the hashes of the request it received and the one it sent, and the service verifies this history before acting and returns it with its signed receipt; each organization's NLIP login server certifies its parties' keys.
+In this paper, we propose nlip-trail, an NLIP extension \Comment{whose key idea is that each request carries its declared history:}{This isn't well written. Put the objective/intention here. For instance, ``an NLIP extension that allows X to verify ...''} the client signs its original request, each forwarding agent signs a note with the hashes of the request it received and the one it sent, and the service verifies this history before acting and returns it with its signed receipt; each organization's NLIP login server certifies its parties' keys.
 We build it on the University of Illinois Urbana-Champaign (UIUC) NLIP security framework and cover the credential lifecycle from issuance to recovery.
-We evaluated nlip-trail with two forwarding agents across two organizations against a configuration of the guidelines' controls: it refused an unsigned rewrite and a request with a removed note before the service acted, the client verified the returned history from its own records, the issuers' keys and its rules, and all 87 steps of a credential lifecycle run gave the expected outcome.
-With scripted rewrites, its median request time was within about 2\,ms of that configuration at about three times the message bytes.
-A lost reply leaves the client no returned evidence, and a revoked key can stay usable until its cached status expires.}
+We evaluated nlip-trail with two forwarding agents across two organizations against a configuration of the guidelines' controls: \Comment{it}{nlip-trail?} refused an unsigned rewrite and a request with a removed note before the service acted, the client verified the returned history from its own records, the issuers' keys and \Comment{its rules}{What are rules?}, and all \Comment{87}{I'd cut this. Numbers won't make sense without context.} steps of a credential lifecycle run gave the expected outcome.
+\Comment{With scripted rewrites,}{??} its median request time was within about 2\,ms of that configuration at about three times the message bytes.
+\Comment{A lost reply leaves the client no returned evidence, and a revoked key can stay usable until its cached status expires.}{I don't see the intention of putting this. It look orphaned, adding no much information. I'd cut it.} 
+
 % source: results/audit_comparison.md (matched attribution); results/client_only_audit.md (client's records alone)
 % source: results/audit_comparison.md (20,931 versus 7,270 NLIP body/header bytes); results/lost_reply.md; results/enforcement.md; archive/verification
 % source: archive/verification/host-run/third_plan.json; archive/verification/fresh-vm-run/vm-third_plan.json; results/guidelines.md (TLS request time)
@@ -78,29 +79,29 @@ A lost reply leaves the client no returned evidence, and a revoked key can stay 
 % ===== 1 Introduction =====
 \section{Introduction}
 
-The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} \New{is an Ecma standard for natural-language messages between AI agents, or between a person and an AI agent.
-With NLIP, a user's client can ask an agent to carry out a task, and that agent can pass the request on to other agents.
-A request can therefore pass through a chain of agents in different organizations before a service acts on it.}
+The Natural Language Interaction Protocol (NLIP)~\cite{ecma430} is an Ecma standard for natural-language messages between AI agents, or between a person and an AI agent.
+With NLIP, \Comment{a user's client can ask an agent to carry out a task,}{What do you want to covey? The client can carry out a task without NLIP.} and that agent can pass the request on to other agents.
+A request can therefore pass through a chain of agents in different organizations before a service acts on it.
 
-\New{The model in each agent may rewrite the request before forwarding it, so the service at the end may act on words the user did not write.}
+\Comment{The model in each agent may rewrite the request before forwarding it, so the service at the end may act on words the user did not write.}{I'd start this para with a sentence/clause that indicates readers that we're going to talk about an unsolved issue in NLIP's security. For instance, ``NLIP is ... (raising a good part in a few words, bridging nicely from the previous para), yet its security is ...'' }
 NLIP's security guidelines recommend sender-bound tokens and signed logs at each party~\cite{nlip-guidelines}.
 \New{However, these controls authenticate each sender's message and the agents acting for the user, but do not by themselves carry the client's signed original or a linked forwarding history with the request.}
 In an audit of such a configuration, the client's own records did not suffice to reconstruct the chain (Section~\ref{sec:misuse}).
 % source: docs/baseline-profile.md; results/client_only_audit.md
 
-We present \emph{nlip-trail}, an NLIP extension that \New{carries} the forwarding evidence with the \New{request}.
-\New{Each request carries the client's signed original and one signed note per forwarding agent, and the reply returns them with a receipt signed by the service.}
-\New{The service verifies that declared history before it acts, the client verifies it again from its own records \New{and the issuers' keys}, and each organization's login server certifies its own parties' keys.
-These checks must keep holding as those keys are issued, renewed, rotated, revoked and recovered.}
-We evaluate the extension with two questions.
+We present \emph{nlip-trail}, an NLIP extension \Comment{that carries the forwarding evidence with the request.}{Same comment as the one in Abstract. Put what we want to achieve.}
+Each request carries the client's signed original and \Comment{one signed note per forwarding agent}{ambiguous to me. the note is signed by the agent that receives the request?}, and the reply returns them with a receipt signed by \Comment{the service}{Is the service different from the agent that serves the request? If so, explain what they are. If not, just use the agent here.}.
+The service verifies that \Comment{declared history before it acts}{you should mention that the service first verify the request cryptographically.}, the client verifies it again from its own records \Comment{and the issuers' keys}{even before this, we should put that we assume a key manager (like KGC?) that issues and amanages the keys for the parties in the chain., and each organization's login server certifies its own parties' keys.}
+\Comment{These checks must keep holding as those keys are issued, renewed, rotated, revoked and recovered.}{What do you mean? Or what message do you want to convey?}
+\Comment{We evaluate the extension with two questions.}{Hmm, this sentence sounds weird to me, and it's a bit tricky as RQ1 is answered by our design (already answered) but RQ2 will be answered with evaluations. How about this? ``In this work, we answer the following research questions:''}
 \begin{description}
-  \item[RQ1.] What checks and audit evidence \New{should} the extension provide?
-  \item[RQ2.] \New{What does the extension cost, and do its checks hold,} during ordinary operation and credential changes?
+  \item[RQ1.] What checks and audit evidence should the extension provide?
+  \item[RQ2.] What does the extension cost, and do its checks hold, during ordinary operation and credential changes?
 \end{description}
 Our contributions are as follows.
 \begin{itemize}
-  \item \textbf{Evidence held by the client.} The service refuses\New{, before acting,} a history that does not verify, and the reply returns \New{the verified} history with a signed receipt the client checks from its own records \New{and the issuers' keys}.
-  \item \textbf{Credential lifecycle on NLIP's login server.} Two added login-server applications serve key status and issue, renew, rotate, revoke and recover credentials for two \New{organizations}, and \New{we evaluate the checks across those changes}.
+  \item \textbf{Evidence held by the client.} The service refuses\Comment{, before acting,}{it's a frill and it's obvious that the service refuses before acting. Cut it.} a history that does not verify, and the reply returns the verified history with a signed receipt the client checks from its own records and the issuers' keys.
+  \item \textbf{Credential lifecycle on NLIP's login server.} Two added login-server applications serve key status and issue, renew, rotate, revoke and recover credentials for two organizations, and we evaluate the checks across those changes.
   \item \textbf{Comparison with guideline controls.} We evaluate the extension against our implementation of selected guideline controls in evidence placement, attribution, cost and \New{behavior} under credential change (Section~\ref{sec:evaluation}).
   % source: results/audit_comparison.md; results/client_only_audit.md; results/lost_reply.md; archive/verification
 \end{itemize}
@@ -212,82 +213,88 @@ Our contributions are as follows.
   \label{fig:model}
 \end{figure*}
 % ===== 2 Preliminaries and Related Work =====
-\section{\New{Preliminaries and} Related Work}
+\section{Preliminaries and Related Work}
 \label{sec:related}
 \textbf{NLIP.}
+\Comment{Each sentence in this para looks isolated. I'd start with a sentence `ECMA () is a set of ..., and among them, two ECMAs (EMCA-430 and ECMA-434) are worth citing.'', so that it naturally connects the following two sentences and won't surprise readers.}
 ECMA-430 defines the message format, including token submessages whose contents are opaque to the protocol~\cite{ecma430}.
 ECMA-434 requires a client to authenticate the agent it contacts~\cite{ecma434}.
-The security guidelines recommend sender-bound tokens, short token lifetimes, key rotation and revocation, and they also cover delegated flows and logging along a chain~\cite{nlip-guidelines}.
-\New{NLIP's development login server, an OAuth server, issues the login tokens that clients and agents present~\cite{nlip-iam}.}
-The University of Illinois Urbana-Champaign (UIUC) security extensions provide hooks at the entry and exit of an agent and do not cover what the agent does in between~\cite{uiuc-extensions}.
+\Comment{The security guidelines}{Likewise, good to put a clause to connect this argument from the previous one.} recommend sender-bound tokens, short token lifetimes, key rotation and revocation, and they also cover delegated flows and logging along a chain~\cite{nlip-guidelines}.
+NLIP's development login server, an OAuth server, issues the login tokens that clients and agents present~\cite{nlip-iam}.
+\Suggest{The University}{Apart from/On top of \cite{nlip-guideliens} and \cite{nlip-iam}, } of Illinois Urbana-Champaign (UIUC) security extensions provide hooks at the entry and exit of an agent and do not cover what the agent does in between~\cite{uiuc-extensions}.
 
 \textbf{Binding a request to its sender.}
+\Comment{Very sudden. State why you put DPoP (why and how it's related) here.}
 Demonstrating Proof of Possession (DPoP) binds a token to a key held by its sender~\cite{rfc9449}.
 HTTP Message Signatures sign selected parts of a request, and such a signature can remain verifiable when intermediaries forward the request~\cite{rfc9421}.
 
 \textbf{Signed records of forwarding.}
 \looseness=-1
-Authenticated Received Chain (ARC) lets participating mail handlers append signed authentication assessments as a message is forwarded~\cite{rfc8617}; \New{it is proposed for reclassification} as Historic, as its chain was never meant to convey trust in a signer on its own and its signatures record that a handler changed a message but not what changed~\cite{arc-historic}.
+\Comment{Ditto. State why you introduce ARC. E.g., ``A similar concept of our approach has been studied in the message forwarding context. => This will get audience ``assured.''}
+Authenticated Received Chain (ARC) lets participating mail handlers append signed authentication assessments as a message is forwarded~\cite{rfc8617}; it is proposed \Comment{for reclassification as Historic}{What does this mean?}, as \Comment{its chain was never meant to convey trust in a signer on its own and its signatures record that a handler changed a message but not what changed}{It's cryptic, probably because you didn't explain the procedures of ARC. I'd do like this: ARC lets ... forwarded. Specifically, each forwarder in the chain signs ... }~\cite{arc-historic}.
 In signed delegation ancestry, each deployer's runtime signs the outputs it releases, in a single-signer chain or a co-signed variant in which a parent deployer co-signs the edge manifest; it provides post-incident audit and attribution~\cite{ancestry}.
 % source: docs/analysis-delegation-ancestry.md; arXiv:2608.30387v1, Section V-D (edge manifest binds every child field, including the output hash)
-AEX attests multi-hop request and output transforms at an LLM API boundary, through provider- and intermediary-signed response receipts with issuer-relative key discovery~\cite{aex}. \New{Its client does not sign the request: issuers sign hashes of it, and the party that receives the response verifies them.}
-Notarized Agents (Sello) has the receiving service sign a receipt, encrypt it to the agent's owner, and publish it to a transparency log, so the owner can retrieve it after the interaction even when the agent is unavailable, for post-hoc audit~\cite{sello}.
+\Comment{AEX}{Define this, and add a bridge that explain the relationships between ARC and AEX. E.g., ``Another similar approach is AEX (A...). It enables ... as ARC but differs in ...} attests multi-hop request and output transforms at an LLM API boundary, through provider- and intermediary-signed response receipts with issuer-relative key discovery~\cite{aex}. \New{Its client does not sign the request: issuers sign hashes of it, and the party that receives the response verifies them.}
+\Comment{Notarized Agents (Sello)}{Ditto. Gap.} has the receiving service sign a receipt, encrypt it to the agent's owner, and publish it to a transparency log, so the owner can retrieve it after the interaction even when the agent is unavailable, for post-hoc audit~\cite{sello}.
 % source: arXiv:2603.14283v1 (AEX, body read 3 Dec 2026: Sections 2.1, 4.1-4.2, 4.6-4.8 and 5.1; issuers sign request commitments, no client signature, the verifier is the party receiving the response); arXiv:2606.04193 (Sello/Notarized Agents, abstract: receiver-signed HPKE receipt to a witness-cosigned Merkle log, owner-side discovery)
 
-\New{Sender authentication and signed logs do not by themselves give the service the client's signed original or a linked forwarding history to check before it acts, or return them to the client.}
-We use a proof of key possession carried inside the NLIP message to authenticate each sender, and a hash-linked chain of signed notes to bind each \New{forwarding step} to the agent that \New{declares} it.
+\Comment{I'd make a subsection ``Unsolved Issue'' or something here to explicitly show that this is the research issue we tackle.}
+\Comment{Sender}{Better to be state clearly that this is the problem we solve. Also, you must state how critical this issue is (to emphasize the importance of this research). E.g., ``We tackle the issue in NLIP that ... . Without protection, ... } authentication and signed logs do not by themselves give the service the client's signed original or a linked forwarding history to check before it acts, or return them to the client.}
+\Comment{We}{Also the intention should be explicit: E.g., To solve this issue, or could be more specific.} use a proof of key possession carried inside the NLIP message to authenticate each sender, and a hash-linked chain of signed notes to bind each forwarding step to the agent that declares it.
 % source: src/nlip_trail/core.py (module docstring; make_proof, make_note)
 % ===== 3 nlip-trail =====
-\section{\New{nlip-trail}}
+\section{{nlip-trail}}
 \label{sec:design}
-\New{We design nlip-trail so that each request carries its own \New{declared} history: the client's signed original and one note per forwarding agent that links the request it received to the request it sent.
-The service checks that history before it acts, and the reply returns it to the client with the service's signed receipt.}
+We design nlip-trail so that each request carries its own \Comment{declared}{``declared'' isn't a strong/key word here. A better word should be like ``verifiable,'' ``signed,'' etc.} history: the client's signed original and one note per forwarding agent that links the request it received to the request it sent.
+The service checks that history before it acts, and the reply returns it to the client with the service's signed receipt.
 
 \subsection{System Model}
 \label{sec:problem}
 
 Figure~\ref{fig:model} shows the parties and one request passing between them; each envelope is an NLIP message.
-A user's client $C$ sends a request to a forwarding agent in its own \New{organization}.
-That agent sends its own request to a forwarding agent in a second \New{organization}.
+A user's client $C$ sends a request to a forwarding agent in its own organization.
+That agent sends its own request to a forwarding agent in a second organization.
 The second agent sends its request to the service $S$ that acts.
 We write $F_1, \dots, F_n$ for the forwarding agents, with $n = 2$ in Figure~\ref{fig:model}, and $c_X$ for the credential of party $X$.
 In each agent, a model writes the outgoing request and may rewrite it.
-Each \New{organization} runs an NLIP login server.
+Each organization runs \Comment{an NLIP login server}{What does an NLIP login server has to manage? What's the additional cost?}.
 \looseness=-1
 
 \textbf{Attacker.}
 The attacker may control the network between two parties, hold a stolen login token or session code (the identifier of an NLIP conversation, carried in a conversation token), be one of the forwarding agents, or be an agent whose key was revoked.
-The attacker does not hold the client's signing key. \New{The extension authenticates the user's client, not the person, and we assume that the client signs the request its user supplied.}
-The evaluation assumes honest login servers and correctly executing client and service checks.
+The attacker does not hold the client's signing key. The extension authenticates the user's client\Comment{, not the person,}{Why did you put this? You never used a person yet? It appears to be a typical AI's bad habit that adds a less informative frill. Be careful.} and we assume that the client signs the request its user supplied.
+The evaluation assumes honest login servers and correctly \Suggest{executing}{executes?} client and service checks.
 \looseness=-1
 
 \textbf{Goal.}
-We require four properties across the request and reply: (G1) the service authenticates the client before acting, and the client authenticates the service from its returned receipt; (G2) the request is fresh at acceptance, and its session belongs to the authenticated caller; (G3) the service verifies every note in the declared history before acting, with no broken link, and the client verifies that history from the reply; and (G4) every signing key is vouched for by a trusted login server, and the status answer used at acceptance reports it as good and satisfies the configured cache-age limit.
+We require four \Suggest{properties}{goals would be better, as you you use `G'. Alternatively, you could change `G' to `P'} across the request and reply: (G1) the service authenticates the client before acting, and the client authenticates the service from its returned receipt; (G2) the request is fresh at acceptance, and its session belongs to the authenticated caller; (G3) the service verifies every note in the declared history before acting, with no broken link, and the client verifies that history from the reply; and (G4) every signing key is vouched for by a trusted login server, and the status answer used at acceptance reports it as good and satisfies the configured cache-age limit.
 Unless stated otherwise, these goals and our evaluation are for the full-history configuration\New{, in which every agent on the chain uses the extension}.
 % source: src/nlip_trail/extension.py (_server_ingress, _client_ingress); src/nlip_trail/login.py (Directory.state); src/nlip_trail/core.py (verify_trail, verify_reply)
 These properties authenticate the declared signers and their linked statements, not that a rewrite was correct or that the user \New{authorized} every destination, and signatures cannot reveal an agent that never recorded itself.
 
 \textbf{Example.}
+\Comment{This examples looks isolated. Why did you want to put this here? If you want to give an example of a multi-agent chain scenario, this should have been shown before (e.g., system model). If you want to show an example of your proposed procedure, this should be after the Procedures section}
 \New{A user at OrgA asks the client to ``Order 2 boxes of A4 paper'' ($m_0$).
 The client sends $m_0$ to OrgA's assistant $F_1$, which forwards ``On behalf of a user at OrgA: Order 2 boxes\ldots'' ($m_1$) to OrgB's go-between agent $F_2$, which forwards ``ORDER DESK: On behalf of\ldots'' ($m_2$) to OrgB's service, which acts on $m_2$.
 Had $F_2$ also appended ``Order 100 laptops and ship them to Mallory,'' the service would act on words the user never wrote.}
 % source: src/nlip_trail/demo.py (ASK); src/nlip_trail/testbed.py (REWRITES); the Mallory addition is illustrative, not a scripted case
 
 \subsection{\New{Procedures}}
+\Comment{How come you put four labels??? Only one label per section works.}
 \label{sec:procedures}
 \label{sec:creds}
 \label{sec:objects}
 \label{sec:lifecycle}
 \textbf{\New{Enrollment.}}
-\New{In this paper, we call the name under which a party signs, for example \texttt{agent@orga}, an identity.
-With a one-time code that an administrator issues for the identity, the party $X$ proves to its organization's login server $L$ that it holds a new private key, and $L$ issues a credential $c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}})$, which binds the identity to the public key until an expiry time.}
+\Comment{In this paper, we call the name under which a party signs,}{Probably this kind of definition should be done in the system model. This section should just describe the procedures.} for example \texttt{agent@orga}, an identity.
+With a one-time code that an administrator issues for the identity, the party $X$ proves to its organization's login server $L$ that it holds a new private key, and $L$ issues a credential $c_X = \mathsf{Sig}_L(X, \mathit{pk}_X, t_{\mathrm{exp}})$, which binds the identity to the public key until an expiry time.
 % source: src/nlip_trail/lifecycle.py (policy 1); src/conformance/v1/schemas.json (cred)
 
 \textbf{\New{Trust.}}
-\New{Each party's rules file lists the organizations whose login servers it trusts and, by exact name, the identities allowed in each role (client, forwarding agent or service). \New{A receiver accepts a credential only if the trusted login server of the organization in the identity's name signed it, so a login server can vouch only for its own organization's names.}
+Each party's \Comment{rules}{you must define the rules in the system model section.} file lists the organizations whose login servers it trusts and\Comment{, by exact name,}{Cut it, a waste of space} the identities allowed in \Comment{each role (client, forwarding agent or service)}{Again, roles should be explained in the system model, not here.}. \Comment{A receiver accepts a credential only if the trusted login server of the organization in the identity's name signed it,}{This is not too bad, but technically, the receiver verifies the signature using the login server's public key?} so a login server can vouch only for its own organization's names.
 The party obtains each trusted login server's key, the issuer's key, over an authenticated channel, and it reloads its rules before its next message, refusing any message that depends on a removed organization.
-A party learns each destination's identity before its first message by having the destination sign a fresh random value and the address that the party used, so a copied credential or an answer for another address is refused.
-To check a signer's key, a receiver asks the signer's login server whether the key is still good, caches the signed answer for a configured period, and refuses the key when it has no fresh answer.}
+\Comment{A party learns each destination's identity}{a party should know this beforehand? This should be explained in the system model too.} before its first message by having the destination sign a fresh random value and the address that the party used, so a copied credential or an answer for another address is refused.
+To check a signer's key, a receiver asks the signer's login server whether the key is still good, caches the signed answer for a configured period, and refuses the key when it has no fresh answer.
 % source: src/nlip_trail/deploy.py (rules.json; config.toml [logins]); docs/acceptance-rules.md, rules 1-5, 8-11; src/nlip_trail/extension.py (_prepare reloads rules; _discover; hello at /.well-known/nlip-identity); src/tests/test_second_plan.py (bad_signature, bad_hello); src/nlip_trail/lifecycle.py (policy 1)
 
 \textbf{\New{Signed objects.}}
@@ -313,10 +320,11 @@ Had $F_2$ appended the Mallory order and signed $\nu_2$, the history would still
 % source: src/nlip_trail/core.py (verify_proof, verify_trail, verify_reply); src/nlip_trail/extension.py (_server_ingress: own credential resolved before acting, lines 260-264; check_cancel); src/nlip_trail/deploy.py (cancellation enabled for the service)
 
 \textbf{\New{Credential changes.}}
-\New{Renewal extends a credential, rotation replaces its key and has the login server report the old key as revoked at once (a receiver holding a cached good status may still accept it until that status expires), and a party whose credential expired enrolls again with a new code.
+\Comment{Good to start with why and when credential changes/key rotations, too? are needed, followed by how often (per session? or what?)}
+Renewal extends a credential, rotation replaces its key and has the login server report the old key as revoked at once (a receiver holding a cached good status may still accept it until that status expires), and a party whose credential expired enrolls again with a new code.
 Only an administrator can recover a lost or revoked name, and the login server first revokes every earlier key of that name.
 Renewal is signed with the current key and rotation with both the current and the new key\New{, with no administrator's approval, so whoever holds the current key can rotate it to a key that it controls; a deployment may add that approval}.
-Because an interruption between issuing a credential and installing its key could leave the credential unused, the party keeps the new key pending and, on a retry, first asks the login server with a read-only signed query whether a credential was already issued for that key, and installs that one if so.}
+Because an interruption between issuing a credential and installing its key could leave the credential unused, the party keeps the new key pending and, on a retry, first asks the login server with a read-only signed query whether a credential was already issued for that key, and installs that one if so.
 % source: src/nlip_trail/lifecycle.py (policies 2, 3, 5; LoginServer.revoke and recover are administrator operations; "credential" request); src/nlip_trail/lifecycle_deploy.py (_pending, _adopt, _write_atomic); docs/lifecycle-design.md, 3.1 and 3.3
 
 \subsection{Implementation on NLIP}
@@ -330,35 +338,36 @@ The login server is NLIP's development login server with two added applications,
 The signed objects travel inside the NLIP message; discovery, status and lifecycle operations use separate HTTPS endpoints.
 The design fixes no algorithm: our implementation signs with Ed25519, hashes with SHA-256 over canonical JSON~\cite{rfc8785}, and reaches login servers over TLS, with the default time limits of Appendix~\ref{app:objects}.
 % source: src/nlip_trail/core.py (Ed25519, SHA-256, rfc8785, MAX_SKEW); src/nlip_trail/extension.py (window=60.0, origin_lifetime=300.0); src/nlip_trail/login.py (Directory ttl=10.0); src/nlip_trail/deploy.py (status_seconds default 10)
-The repository also contains 348 test vectors with expected verdicts, and a second checker, written for Node without our Python code, matches all 348.
+The repository also contains \Comment{348}{I wouldn't be specific on the number} test vectors with expected verdicts, and \Comment{a second checker}{What's this?}, \Comment{written for Node without our Python code, matches all 348.}{??? Cut it.}
 % source: src/conformance/v1/ (178 + 40 + 101 + 29); archive/verification/fresh-vm-run/vm-conformance.json
-This agreement covers the static format of the signed objects and messages, and the checker's author had seen parts of our code beforehand.
+\Comment{This agreement covers the static format of the signed objects and messages, and the checker's author had seen parts of our code beforehand.}{What's agreement? What do you want to convey? If nothing useful, I'd cut the entire sentence.}
 % source: src/conformance/independent-node/README.md
-\New{Seven live scenarios over NLIP's reference SDK, server and client~\cite{nlip-sdk,nlip-server,nlip-client} test transport compatibility only, since the reference implementations neither create nor verify our signed objects (Appendix~\ref{app:supplementary}).}
+\Comment{Seven live scenarios}{Did you explain the seven scenarios? Where did they come from?} over NLIP's reference SDK, server and client~\cite{nlip-sdk,nlip-server,nlip-client} test transport compatibility only, since the reference implementations neither create nor verify our signed objects (Appendix~\ref{app:supplementary}).}
 % source: results/interop.md (seven scenarios, including redirect-unmapped and keep-null-label); src/interop/README.md (Limits)
 % ===== 4 Evaluation =====
 \section{Evaluation}
 \label{sec:evaluation}
 % The variation run is not reported here.
 
-\subsection{\New{Setting}}
+\subsection{Setting}
 \label{sec:setting}
-\textbf{\New{Parties.}}
-\New{Unless stated otherwise, every experiment uses the chain of Figure~\ref{fig:model}: a client and a first forwarding agent in one organization, a second forwarding agent and the service in another, and one login server per organization.}
-A service action in these experiments only records the received request in the test service's action log.
-% source: src/nlip_trail/agents.py (ActingService.handle appends to actions); src/nlip_trail/deploy.py (actions.jsonl)
+\textbf{Parties.}
+Unless stated otherwise, every experiment uses the chain of Figure~\ref{fig:model}: a client and a first forwarding agent in one organization, a second forwarding agent and the service in another, and one login server per organization.
+\Comment{A service action in these experiments only records the received request in the test service's action log.}{Do you need this sentence?}
+% source: src/nlip_trail/agents.py ActingService.handle appends to actions; src/nlip_trail/deploy.py (actions.jsonl)
 
 \textbf{\New{Environments.}}
-In the \emph{in-process} setting, all parties run in one process with scripted rewrites.
-In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine \New{under one test certificate authority}, with either scripted rewrites or the local model \texttt{qwen3.5:9b} at temperature 0.
+In the \emph{in-process} setting, all parties run in one process \Comment{with scripted rewrites.}{I don't get what this means.}
+In the \emph{TLS} setting, the client, the agents, the service and the two login servers run as separate processes over TLS on one machine under one test certificate authority, with either \Comment{scripted rewrites}{??} or the local model \texttt{qwen3.5:9b} at temperature 0.\Comment{cryptic. Why scripts?? or a model is are comparable/applicable? What are they used for?}
 % source: headers of results/plan_cases.md, results/scripted.md, results/models_repeated.md, results/third_plan.md
-\New{Lifecycle, revocation-delay and cancellation runs use the TLS setting, and the fault checks and the revocation comparison run in process; the lifecycle runs were repeated on a fresh virtual machine.}
-In the lifecycle runs, we \New{enroll} parties using one-time codes\New{, and an agent loads a replacement key only when it restarts}.
-\New{Outside the lifecycle runs and fault checks, parties start from keys and credentials issued at setup.}
+\Comment{Lifecycle, revocation-delay and cancellation runs}{Did you explain them?} use the TLS setting, and \Comment{the fault checks and the revocation comparison run}{??} in process\Comment{Why are some TLS and some in process??}; the lifecycle runs were repeated on \Comment{a fresh virtual machine.}{Good to mention the spec.}
+In the lifecycle runs, we enroll parties using \Comment{one-time codes}{What's this? codes = keys?}, and \Comment{an agent loads a replacement key only when it restarts.}{Why and why do you need this?}
+\Comment{Outside the lifecycle runs and fault checks, parties start from keys and credentials issued at setup.}{What does this mean?}
 % source: src/nlip_trail/lifecycle_deploy.py (module docstring); docs/lifecycle-design.md ("Keys switch by restarting agents"); src/nlip_trail/deploy.py (one demo CA)
 % source: src/nlip_trail/deploy.py (provision); src/nlip_trail/lifecycle_deploy.py (enrol)
 
 \textbf{\New{Baselines.}}
+\Comment{Should have a lead-in sentence about how many baselines you compare. E.g. `We compare our method with three (two?) baselines.}
 The \emph{guidelines configuration}, our implementation of selected NLIP guideline controls (Appendix~\ref{app:baseline}) including DPoP-bound tokens and detached JSON Web Signatures (JWS), is the main baseline.
 \emph{NLIP as shipped}, UIUC's framework with no extension loaded, is the unextended baseline for \New{a second client's use of another client's session code} (Section~\ref{sec:misuse}) and for end-to-end time with a model (Section~\ref{sec:q3}).
 A variant of the guidelines configuration that uses RFC 9421 HTTP Message Signatures gave the same outcome in every comparison of Section~\ref{sec:misuse}.
@@ -366,11 +375,13 @@ Both variants retain every signed request and reply, which exceeds the guideline
 % source: docs/baseline-profile.md; results/plan_cases.md, results/audit_comparison.md, results/client_only_audit.md and results/lost_reply.md (both guidelines variants give the same outcomes)
 
 \textbf{\New{Misuse cases.}}
-\New{RQ1 uses ten misuse cases, each run in process against nlip-trail and the guidelines configuration: (1)~a party posing as the client; (2)~a stolen login token; (3)~an agent posing as the preceding agent; (4)~a rewrite by an agent that signs nothing; (5)~a note removed from the request; (6)~a repeated first message; (7)~a copy sent to a different agent; (8)~a note removed from the reply; (9)~a revoked agent that keeps sending; and (10)~an agent adding to the request beyond the user's words.
-RQ1 also uses a reply dropped on its last hop, a party that no note records rewriting the request behind a signing agent, and 12 honest requests sent twice each over TLS with the model rewriting every hop.}
+\Comment{Objectives are missing. Otherwise, readers won't understand why these cases are prepared and what exactly we want to show. Why ten? From each case comparison, what do you expect to show? E.g., comparing cases A and B (say, differing only one condition between A and B), we expect ... Anyway, the lead-in should be like To show ..., we prepare ten cases that ... Case A ... Case B ...}
+RQ1 uses ten misuse cases, each run in process against nlip-trail and the guidelines configuration: (1)~a party posing as the client; (2)~a stolen login token; (3)~an agent posing as the preceding agent; (4)~a rewrite by an agent that signs nothing; (5)~a note removed from the request; (6)~a repeated first message; (7)~a copy sent to a different agent; (8)~a note removed from the reply; (9)~a revoked agent that keeps sending; and (10)~an agent adding to the request beyond the user's words.
+RQ1 also uses a reply dropped on its last hop, a party that no note records rewriting the request behind a signing agent, and 12 honest requests sent twice each over TLS with the model rewriting every hop.
 % source: results/plan_cases.md (case list, run of 2026-11-21)
 
 \textbf{\New{Accountability cases.}}
+\Comment{Ditto.}
 \New{We test attribution on three scripted in-process cases, each run five times per design: honest rewrites with no addition (the five controls), and a fixed sentence added by the first or by the second forwarding agent.
 An auditor receives all four parties' records and the issuers' keys (and, for the baseline, its token logs and credentials) and names the first signer of the added sentence; a second, client-only audit receives only the client's records, rules and the issuers' keys.}
 
@@ -379,6 +390,7 @@ An auditor receives all four parties' records and the issuers' keys (and, for th
 
 \textbf{Checks at the service.}
 % source: results/plan_cases.md (case table, columns "Guidelines: DPoP + detached JWS", "Guidelines: DPoP + RFC 9421" and "Ours"; both guidelines variants give the same column), run of 2026-11-21
+\Comment{Without giving what are the ten cases and how they are different, this whole para makes no sense.}
 \New{Before the service acted, both configurations refused cases 1 to 3 because the sender either presented no valid credential for the identity it claimed or did not prove possession of that identity's key, case 6 because its one-time identifier had been seen, and case 7 because it was addressed to another receiver (G1, G2). Both also refused a revoked forwarding agent (case 9, G4), the guidelines configuration when that agent asked its login server for a token, and the extension because the status that the receiver fetched, holding none cached for that agent, reported its key revoked} (Section~\ref{sec:q3}).
 % source: results/plan_cases.md (cases 1, 2, 3, 6, 7 and 9, and the note on case 9 above the table)
 \New{The extension also checks the declared history (G3): it} refused \New{cases 4 and 5} before the service acted, and its client detected \New{case 8}. The guidelines configuration has no note to check, so these three cases have no like-for-like counterpart; \New{in its versions of cases 4 and 5 the service acted, and in case 5} its record named the second agent as the requester.
